@@ -27,27 +27,30 @@ export default function Home() {
         <div className="chrome-grain pointer-events-none absolute inset-0" />
         <div className="pointer-events-none absolute inset-0 bg-black/10" />
 
-        <form
-          onSubmit={handleSubmit}
-          className="relative z-10 flex flex-col items-center gap-3 rounded-2xl border border-white/25 bg-black/30 px-10 py-8 shadow-2xl backdrop-blur-2xl"
-        >
-          <input
-            type="password"
-            autoFocus
-            value={password}
-            onChange={(e) => {
-              setPassword(e.target.value);
-              setError(false);
-            }}
-            placeholder="Enter Password"
-            className="w-64 rounded-full border border-white/40 bg-white/5 px-5 py-3 text-center text-sm tracking-[0.2em] text-white placeholder:text-white/60 focus:border-white/80 focus:outline-none focus:ring-2 focus:ring-white/30"
-          />
-          {error && (
-            <p className="text-xs tracking-wide text-red-300">
-              Incorrect password
-            </p>
-          )}
-        </form>
+        <div className="relative z-10 rounded-2xl p-[1.5px] shadow-2xl">
+          <div className="metallic-ring pointer-events-none absolute inset-0 rounded-2xl" />
+          <form
+            onSubmit={handleSubmit}
+            className="relative flex flex-col items-center gap-3 rounded-2xl bg-black/50 px-10 py-8 backdrop-blur-2xl"
+          >
+            <input
+              type="password"
+              autoFocus
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(false);
+              }}
+              placeholder="Enter Password"
+              className="input-metallic-border w-64 rounded-full bg-white/5 px-5 py-3 text-center text-sm tracking-[0.2em] text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/40"
+            />
+            {error && (
+              <p className="text-xs tracking-wide text-red-300">
+                Incorrect password
+              </p>
+            )}
+          </form>
+        </div>
       </div>
     );
   }

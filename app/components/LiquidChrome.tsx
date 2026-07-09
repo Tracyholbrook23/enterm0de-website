@@ -59,20 +59,29 @@ void main() {
   );
   float f = fbm(p + 3.6 * r);
 
-  float shade = smoothstep(0.15, 0.85, f);
-  shade = pow(shade, 1.6);
+  float shade = smoothstep(0.08, 0.72, f);
+  shade = pow(shade, 2.2);
 
-  float band = fbm(p * 1.5 + r * 2.0 + t * 2.0);
-  float highlight = smoothstep(0.72, 0.95, band) * smoothstep(0.3, 0.9, f);
-  float hotspot = smoothstep(0.9, 0.99, band) * 1.2;
+  float band = fbm(p * 1.7 + r * 2.4 + t * 2.2);
+  float highlight = smoothstep(0.6, 0.86, band) * smoothstep(0.2, 0.95, f);
 
-  vec3 dark = vec3(0.01, 0.01, 0.015);
-  vec3 mid = vec3(0.45, 0.46, 0.5);
-  vec3 bright = vec3(0.92, 0.93, 0.97);
+  float streakField = fbm(p * 4.2 + r * 3.2 - t * 3.0);
+  float streaks = smoothstep(0.76, 0.84, streakField) * smoothstep(0.35, 1.0, f);
+
+  float hotspot = smoothstep(0.87, 0.97, band) * 1.4;
+  float sparkle = smoothstep(0.89, 0.95, streakField) * 1.6;
+
+  vec3 dark = vec3(0.004, 0.004, 0.007);
+  vec3 mid = vec3(0.36, 0.37, 0.42);
+  vec3 bright = vec3(0.96, 0.97, 1.0);
 
   vec3 color = mix(dark, mid, shade);
-  color = mix(color, bright, highlight);
-  color += hotspot * vec3(1.0);
+  color = mix(color, bright, clamp(highlight + streaks * 0.75, 0.0, 1.0));
+  color += (hotspot + sparkle) * vec3(1.0);
+
+  float coolAmount = 1.0 - smoothstep(0.0, 0.35, shade);
+  color = mix(color, color * vec3(0.9, 0.95, 1.08), coolAmount * 0.5);
+
   color = clamp(color, 0.0, 1.0);
 
   gl_FragColor = vec4(color, 1.0);
