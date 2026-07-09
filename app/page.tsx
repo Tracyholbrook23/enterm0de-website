@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, FormEvent } from "react";
+import LiquidChrome from "./components/LiquidChrome";
 
 const PASSWORD = "m0de";
 
@@ -22,10 +23,9 @@ export default function Home() {
   if (!entered) {
     return (
       <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
-        <div className="liquid-chrome absolute inset-0" />
-        <div className="chrome-shine pointer-events-none absolute -inset-1/2 h-[200%] w-[200%]" />
+        <LiquidChrome />
         <div className="chrome-grain pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-black/25" />
+        <div className="pointer-events-none absolute inset-0 bg-black/10" />
 
         <form
           onSubmit={handleSubmit}
