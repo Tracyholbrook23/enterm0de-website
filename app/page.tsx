@@ -21,47 +21,33 @@ export default function Home() {
 
   if (!entered) {
     return (
-      <div className="flex flex-1 flex-col items-center justify-center bg-black text-white">
-        <div className="flex flex-col items-center gap-8 text-center px-6">
-          <h1 className="text-4xl sm:text-6xl font-bold tracking-widest">
-            ENTERM0DE
-          </h1>
-          <p className="max-w-sm text-sm text-zinc-400 tracking-wide">
-            Site under construction. Placeholder content only.
-          </p>
-          <button
-            onClick={() => setEntered(true)}
-            className="rounded-full border border-white/30 px-8 py-3 text-sm font-medium tracking-widest transition-colors hover:bg-white hover:text-black"
-          >
-            ENTER
-          </button>
-          <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-zinc-500">
-            <span className="h-px w-8 bg-zinc-700" />
-            or enter password
-            <span className="h-px w-8 bg-zinc-700" />
-          </div>
-          <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
-            <input
-              type="password"
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError(false);
-              }}
-              placeholder="password"
-              className="w-48 rounded-full border border-white/20 bg-transparent px-4 py-2 text-center text-sm tracking-widest text-white placeholder:text-zinc-600 focus:border-white/50 focus:outline-none"
-            />
-            {error && (
-              <p className="text-xs text-red-400">Incorrect password</p>
-            )}
-            <button
-              type="submit"
-              className="text-xs tracking-widest text-zinc-400 hover:text-white"
-            >
-              SUBMIT
-            </button>
-          </form>
-        </div>
+      <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
+        <div className="liquid-chrome absolute inset-0" />
+        <div className="chrome-shine pointer-events-none absolute -inset-1/2 h-[200%] w-[200%]" />
+        <div className="chrome-grain pointer-events-none absolute inset-0" />
+        <div className="pointer-events-none absolute inset-0 bg-black/25" />
+
+        <form
+          onSubmit={handleSubmit}
+          className="relative z-10 flex flex-col items-center gap-3 rounded-2xl border border-white/25 bg-black/30 px-10 py-8 shadow-2xl backdrop-blur-2xl"
+        >
+          <input
+            type="password"
+            autoFocus
+            value={password}
+            onChange={(e) => {
+              setPassword(e.target.value);
+              setError(false);
+            }}
+            placeholder="Enter Password"
+            className="w-64 rounded-full border border-white/40 bg-white/5 px-5 py-3 text-center text-sm tracking-[0.2em] text-white placeholder:text-white/60 focus:border-white/80 focus:outline-none focus:ring-2 focus:ring-white/30"
+          />
+          {error && (
+            <p className="text-xs tracking-wide text-red-300">
+              Incorrect password
+            </p>
+          )}
+        </form>
       </div>
     );
   }
