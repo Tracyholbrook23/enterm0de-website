@@ -1,65 +1,106 @@
-import Image from "next/image";
+"use client";
+
+import { useState, FormEvent } from "react";
+
+const PASSWORD = "m0de";
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+  const [entered, setEntered] = useState(false);
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState(false);
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    if (password.toLowerCase() === PASSWORD) {
+      setEntered(true);
+      setError(false);
+    } else {
+      setError(true);
+    }
+  };
+
+  if (!entered) {
+    return (
+      <div className="flex flex-1 flex-col items-center justify-center bg-black text-white">
+        <div className="flex flex-col items-center gap-8 text-center px-6">
+          <h1 className="text-4xl sm:text-6xl font-bold tracking-widest">
+            ENTERM0DE
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="max-w-sm text-sm text-zinc-400 tracking-wide">
+            Site under construction. Placeholder content only.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={() => setEntered(true)}
+            className="rounded-full border border-white/30 px-8 py-3 text-sm font-medium tracking-widest transition-colors hover:bg-white hover:text-black"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            ENTER
+          </button>
+          <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-zinc-500">
+            <span className="h-px w-8 bg-zinc-700" />
+            or enter password
+            <span className="h-px w-8 bg-zinc-700" />
+          </div>
+          <form onSubmit={handleSubmit} className="flex flex-col items-center gap-3">
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                setError(false);
+              }}
+              placeholder="password"
+              className="w-48 rounded-full border border-white/20 bg-transparent px-4 py-2 text-center text-sm tracking-widest text-white placeholder:text-zinc-600 focus:border-white/50 focus:outline-none"
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {error && (
+              <p className="text-xs text-red-400">Incorrect password</p>
+            )}
+            <button
+              type="submit"
+              className="text-xs tracking-widest text-zinc-400 hover:text-white"
+            >
+              SUBMIT
+            </button>
+          </form>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex flex-1 flex-col bg-zinc-50 text-black dark:bg-black dark:text-white">
+      <header className="flex items-center justify-between px-6 py-6 sm:px-12">
+        <span className="text-lg font-semibold tracking-widest">
+          ENTERM0DE
+        </span>
+        <button
+          onClick={() => setEntered(false)}
+          className="text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
+        >
+          Exit
+        </button>
+      </header>
+
+      <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
+        <h2 className="text-3xl sm:text-5xl font-bold">Coming Soon</h2>
+        <p className="max-w-md text-zinc-600 dark:text-zinc-400">
+          This is placeholder content. Real sections — about, work, contact —
+          go here.
+        </p>
+        <div className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
+          {["About", "Work", "Contact"].map((label) => (
+            <div
+              key={label}
+              className="rounded-lg border border-zinc-200 p-6 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"
+            >
+              {label} placeholder
+            </div>
+          ))}
         </div>
       </main>
+
+      <footer className="px-6 py-6 text-center text-xs text-zinc-400 dark:text-zinc-600">
+        © 2026 Enterm0de
+      </footer>
     </div>
   );
 }
