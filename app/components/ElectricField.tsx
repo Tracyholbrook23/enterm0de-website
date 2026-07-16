@@ -10,9 +10,42 @@ type Particle = {
   r: number;
 };
 
+type Bolt = {
+  points: { x: number; y: number }[];
+  life: number;
+};
+
 const LINK_DIST = 150;
 const MOUSE_RADIUS = 220;
 const PARTICLE_COUNT = 90;
+
+function buildBolt(x1: number, y1: number, x2: number, y2: number) {
+  const segments = 9;
+  const points: { x: number; y: number }[] = [{ x: x1, y: y1 }];
+  for (let i = 1; i < segments; i++) {
+    const t = i / segments;
+    const jitter = (1 - Math.abs(t - 0.5) * 1.4) * 55 + 10;
+    points.push({
+      x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * jitter,
+      y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * jitter,
+    });
+  }
+  points.push({ x: x2, y: y2 });
+  return points;
+}
+
+function buildBranch(points: { x: number; y: number }[]) {
+  const from = Math.floor(points.length * (0.3 + Math.random() * 0.3));
+  const start = points[from];
+  const angle = Math.random() * Math.PI * 2;
+  const len = 40 + Math.random() * 70;
+  return buildBolt(
+    start.x,
+    start.y,
+    start.x + Math.cos(angle) * len,
+    start.y + Math.sin(angle) * len,
+  );
+}
 
 export default function ElectricField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -82,6 +115,8 @@ export default function ElectricField() {
     let raf = 0;
     let flashTimer = 0;
     let flash = 0;
+    let boltTimer = 90;
+    const bolts: Bolt[] = [];
 
     function draw() {
       ctx!.fillStyle = "#050505";
@@ -111,6 +146,23 @@ export default function ElectricField() {
       }
       flash *= 0.9;
 
+      // Electric show: an actual lightning bolt strikes across the screen
+      // every few seconds, with a chance of a small branch off it.
+      boltTimer -= 1;
+      if (boltTimer <= 0) {
+        const x1 = Math.random() * width;
+        const y1 = -20;
+        const x2 = x1 + (Math.random() - 0.5) * width * 0.6;
+        const y2 = height * (0.45 + Math.random() * 0.5);
+        const main = buildBolt(x1, y1, x2, y2);
+        bolts.push({ points: main, life: 1 });
+        if (Math.random() < 0.6) {
+          bolts.push({ points: buildBranch(main), life: 0.8 });
+        }
+        flash = Math.max(flash, 0.9);
+        boltTimer = 260 + Math.random() * 400;
+      }
+
       for (const p of particles) {
         p.x += p.vx;
         p.y += p.vy;
@@ -136,6 +188,24 @@ export default function ElectricField() {
         if (p.y < 0) p.y = height;
         if (p.y > height) p.y = 0;
       }
+
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const bolt = bolts[i];
+        ctx!.strokeStyle = `rgba(255, 250, 220, ${bolt.life})`;
+        ctx!.shadowColor = "rgba(245, 217, 10, 0.95)";
+        ctx!.shadowBlur = 22;
+        ctx!.lineWidth = 2;
+        ctx!.beginPath();
+        bolt.points.forEach((p, idx) => {
+          if (idx === 0) ctx!.moveTo(p.x, p.y);
+          else ctx!.lineTo(p.x, p.y);
+        });
+        ctx!.stroke();
+
+        bolt.life *= 0.8;
+        if (bolt.life < 0.04) bolts.splice(i, 1);
+      }
+      ctx!.shadowBlur = 0;
 
       for (let i = 0; i < particles.length; i++) {
         for (let j = i + 1; j < particles.length; j++) {
