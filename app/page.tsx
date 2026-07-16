@@ -1,8 +1,14 @@
 import Image from "next/image";
-import ElectricField from "./components/ElectricField";
 import IntroSequence from "./components/IntroSequence";
-import DimensionCard, { type Dimension } from "./components/DimensionCard";
+import { type Dimension } from "./components/DimensionCard";
 import InstagramFeed from "./components/InstagramFeed";
+import HeroHeadline from "./components/home/HeroHeadline";
+import ScrollCue from "./components/home/ScrollCue";
+import HeroParallax from "./components/home/HeroParallax";
+import StatementSection from "./components/home/StatementSection";
+import DimensionGrid from "./components/home/DimensionGrid";
+import Marquee from "./components/home/Marquee";
+import CtaSection from "./components/home/CtaSection";
 
 const dimensions: Dimension[] = [
   {
@@ -48,45 +54,40 @@ export default function Home() {
   return (
     <IntroSequence>
       <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-void-black">
-        <ElectricField />
         <div className="chrome-grain pointer-events-none absolute inset-0 opacity-20" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void-black/30 via-transparent to-void-black" />
 
-        <main className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 px-4 py-14 text-center sm:gap-10 sm:px-12 sm:py-20">
-          <Image
-            src="/images/mode-logo-primary.png"
-            alt="MØDE"
-            width={1536}
-            height={1024}
-            priority
-            className="h-28 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-40 md:h-52 lg:h-60"
-          />
+        <main className="relative z-10 flex flex-1 flex-col items-center text-center">
+          <section className="relative flex min-h-screen w-full flex-col items-center justify-center gap-8 px-4 py-14 text-center sm:gap-10 sm:px-12 sm:py-20">
+            <HeroParallax>
+              <div className="flex flex-col items-center gap-8 sm:gap-10">
+                <Image
+                  src="/images/mode-logo-primary.png"
+                  alt="MØDE"
+                  width={1536}
+                  height={1024}
+                  priority
+                  className="h-28 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-40 md:h-52 lg:h-60"
+                />
 
-          <div className="flex flex-col items-center gap-4">
-            <h1 className="font-display text-4xl font-bold tracking-[0.08em] text-electric-white sm:text-6xl">
-              ENTER M<span className="text-electric-yellow">Ø</span>DE
-            </h1>
-            <p className="max-w-xl font-display text-sm font-semibold tracking-[0.35em] text-voltage-gold sm:text-base">
-              MORE OPPORTUNITIES DETERMINE EVERYTHING
-            </p>
-            <p className="max-w-md font-body text-sm text-electric-white/70 sm:text-base">
-              One realm. Multiple lanes. Choose your dimension.
-            </p>
-          </div>
+                <div className="flex flex-col items-center gap-4">
+                  <HeroHeadline />
+                  <p className="max-w-xl font-display text-sm font-semibold tracking-[0.35em] text-voltage-gold sm:text-base">
+                    MORE OPPORTUNITIES DETERMINE EVERYTHING
+                  </p>
+                  <p className="max-w-md font-body text-sm text-electric-white/70 sm:text-base">
+                    One realm. Multiple lanes. Choose your dimension.
+                  </p>
+                </div>
+              </div>
+            </HeroParallax>
+            <ScrollCue />
+          </section>
 
-          <div
-            className="grid w-full gap-[clamp(12px,3vw,20px)]"
-            style={{
-              gridTemplateColumns:
-                "repeat(auto-fit, minmax(min(230px, 100%), 1fr))",
-              maxWidth: "1240px",
-              marginTop: "8px",
-            }}
-          >
-            {dimensions.map((d, i) => (
-              <DimensionCard key={d.name} d={d} i={i} />
-            ))}
-          </div>
+          <StatementSection />
+          <DimensionGrid dimensions={dimensions} />
+          <Marquee />
+          <CtaSection />
 
           <InstagramFeed />
         </main>

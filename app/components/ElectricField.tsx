@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useMotion } from "./motion/MotionProvider";
 
 type Particle = {
   x: number;
@@ -17,7 +18,7 @@ type Bolt = {
 
 const LINK_DIST = 150;
 const MOUSE_RADIUS = 220;
-const PARTICLE_COUNT = 90;
+const BASE_PARTICLE_COUNT = 90;
 
 function buildBolt(x1: number, y1: number, x2: number, y2: number) {
   const segments = 9;
@@ -47,8 +48,15 @@ function buildBranch(points: { x: number; y: number }[]) {
   );
 }
 
-export default function ElectricField() {
+export default function ElectricField({
+  fixed = false,
+}: {
+  /** Render as a fixed full-viewport layer behind everything (the shared
+   * global background) instead of absolutely filling its parent. */
+  fixed?: boolean;
+}) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { boldness } = useMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -61,6 +69,7 @@ export default function ElectricField() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const mouse = { x: -9999, y: -9999 };
     const particles: Particle[] = [];
+    const particleCount = Math.max(20, Math.round(BASE_PARTICLE_COUNT * boldness));
 
     function resize() {
       if (!canvas) return;
@@ -73,7 +82,7 @@ export default function ElectricField() {
 
     function init() {
       particles.length = 0;
-      for (let i = 0; i < PARTICLE_COUNT; i++) {
+      for (let i = 0; i < particleCount; i++) {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
@@ -164,7 +173,7 @@ export default function ElectricField() {
         strike();
         if (Math.random() < 0.4) strike();
         flash = Math.max(flash, 0.9);
-        boltTimer = 90 + Math.random() * 160;
+        boltTimer = (90 + Math.random() * 160) / Math.max(0.4, boldness);
       }
 
       for (const p of particles) {
@@ -253,12 +262,19 @@ export default function ElectricField() {
       document.removeEventListener("mouseleave", onLeave);
       window.removeEventListener("touchend", onLeave);
     };
-  }, []);
+    // Re-running on `boldness` change re-inits the particle count and
+    // picks up the new lightning frequency (matches the design's "Subtle"
+    // toggle reducing amplitude, not just future frames).
+  }, [boldness]);
 
   return (
     <canvas
       ref={canvasRef}
-      className="absolute inset-0 h-full w-full"
+      className={
+        fixed
+          ? "pointer-events-none fixed inset-0 z-0 h-full w-full"
+          : "pointer-events-none absolute inset-0 h-full w-full"
+      }
       aria-hidden="true"
     />
   );

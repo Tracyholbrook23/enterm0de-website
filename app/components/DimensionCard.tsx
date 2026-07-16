@@ -1,7 +1,9 @@
 "use client";
 
 import { useState, type CSSProperties } from "react";
-import Link from "next/link";
+import { playTone } from "../lib/audio";
+import { useMotion } from "./motion/MotionProvider";
+import TLink from "./motion/TLink";
 
 export type Dimension = {
   name: string;
@@ -17,8 +19,8 @@ export type Dimension = {
   index: string;
 };
 
-const VOID = "#050505";
 const GRAPHITE = "#171717";
+const TILT_MAX_DEG = 18;
 
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
@@ -42,63 +44,103 @@ function rgba(hex: string, a: number) {
 export default function DimensionCard({
   d,
   i,
+  revealed = true,
 }: {
   d: Dimension;
   i: number;
+  /** Whether the parent grid has scrolled into view — gates the initial
+   * fade/rise-in entrance. Defaults to true so the card still works
+   * standalone. */
+  revealed?: boolean;
 }) {
-  const [hovered, setHovered] = useState(false);
+  const [fx, setFx] = useState({ rx: 0, ry: 0, mx: 150, my: 150, hover: false });
+  const { boldness } = useMotion();
   const clickable = !d.locked || d.teaser === true;
-  const isHover = clickable && hovered;
+  const isHover = clickable && fx.hover;
 
-  const baseBg = d.image
-    ? `linear-gradient(180deg, ${rgba(VOID, 0.72)}, ${rgba(VOID, 0.93)}), url(${d.image}) center/cover no-repeat, ${GRAPHITE}`
-    : `radial-gradient(circle at 30% 20%, ${rgba(d.accent, 0.16)}, transparent 65%), ${GRAPHITE}`;
-  const hoverBg = d.image
-    ? `linear-gradient(180deg, ${rgba(VOID, 0.45)}, ${rgba(VOID, 0.85)}), url(${d.image}) center/cover no-repeat, ${GRAPHITE}`
-    : `radial-gradient(circle at 30% 20%, ${rgba(d.accent, 0.32)}, transparent 65%), ${GRAPHITE}`;
+  const handleMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (!clickable) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const deg = TILT_MAX_DEG * boldness;
+    setFx({
+      rx: -((my - cy) / cy) * deg,
+      ry: ((mx - cx) / cx) * deg,
+      mx,
+      my,
+      hover: true,
+    });
+  };
+  const handleLeave = () => setFx((prev) => ({ ...prev, rx: 0, ry: 0, hover: false }));
+  const handleEnter = () => clickable && playTone(560 + i * 70, 0.06, 0.045);
+
+  const baseBg = d.locked
+    ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), ${GRAPHITE}`
+    : isHover
+      ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), ${GRAPHITE}`
+      : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), ${GRAPHITE}`;
+
+  const borderColor = d.locked
+    ? "rgba(255,255,255,0.08)"
+    : isHover
+      ? d.accent
+      : rgba(d.accent, 0.55);
+
+  const boxShadow = isHover
+    ? `0 28px 55px -16px ${rgba(d.accent, 0.65)}, 0 0 0 1px ${rgba(d.accent, 0.3)} inset`
+    : `0 18px 40px -22px ${rgba(d.accent, 0.5)}`;
+
+  const glowBackground = `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(d.accent, 0.45)}, transparent 60%)`;
+
+  const restTransform = `translateY(${70 * boldness}px)`;
+  const activeTransform = `perspective(800px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${isHover ? 40 : 0}px) scale(${isHover ? 1.04 : 1})`;
 
   const cardStyle: CSSProperties = {
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    minHeight: "clamp(200px, 40vw, 252px)",
+    minHeight: "clamp(200px, 40vw, 270px)",
     padding: "clamp(18px, 4vw, 26px) clamp(16px, 4vw, 22px) clamp(16px, 4vw, 22px)",
-    borderRadius: "18px",
-    border: `1px solid ${
-      isHover
-        ? rgba(d.accent, 0.7)
-        : d.locked
-          ? "rgba(255,255,255,0.08)"
-          : rgba(d.accent, 0.28)
-    }`,
-    background: isHover ? hoverBg : baseBg,
+    borderRadius: "20px",
+    border: `1px solid ${borderColor}`,
+    background: baseBg,
     textDecoration: "none",
     overflow: "hidden",
-    filter: d.locked ? "saturate(0.35) brightness(0.75)" : "none",
-    opacity: d.locked ? 0.75 : 1,
+    opacity: revealed ? (d.locked ? 0.75 : 1) : 0,
     cursor: clickable ? "pointer" : "not-allowed",
     pointerEvents: clickable ? "auto" : "none",
-    boxShadow: isHover
-      ? `0 20px 45px -18px ${rgba(d.accent, 0.55)}, 0 0 0 1px ${rgba(d.accent, 0.15)} inset`
-      : "0 0 0 rgba(0,0,0,0)",
-    transform: isHover ? "translateY(-8px)" : "translateY(0)",
-    transition:
-      "transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease",
-    animation: `cardFadeUp 0.6s ease ${0.15 + i * 0.08}s both`,
+    boxShadow,
+    transform: revealed ? activeTransform : restTransform,
+    transition: `transform 0.5s cubic-bezier(.2,.8,.2,1) ${i * 0.1}s, opacity 0.6s ease ${i * 0.1}s, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease`,
   };
 
   const content = (
     <>
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          inset: 0,
+          pointerEvents: "none",
+          background: glowBackground,
+          opacity: isHover ? 1 : 0,
+          transition: "opacity 0.3s ease",
+        }}
+      />
       <span
         style={{
           position: "absolute",
           top: 16,
           right: 18,
           fontFamily: "var(--font-display)",
-          fontWeight: 600,
+          fontWeight: 700,
           fontSize: 13,
           letterSpacing: "0.1em",
-          color: d.locked ? "rgba(245,245,245,0.25)" : rgba(d.accent, 0.85),
+          color: d.locked ? "rgba(245,245,245,0.25)" : d.accent,
+          textShadow: d.locked ? "none" : `0 0 12px ${d.accent}`,
         }}
       >
         {d.index}
@@ -109,10 +151,11 @@ export default function DimensionCard({
           top: 0,
           left: 0,
           right: 0,
-          height: 3,
+          height: 4,
           background: d.locked
             ? "rgba(255,255,255,0.12)"
             : `linear-gradient(90deg, transparent, ${d.accent}, transparent)`,
+          boxShadow: d.locked ? "none" : `0 0 16px ${d.accent}`,
         }}
       />
       <div
@@ -156,11 +199,12 @@ export default function DimensionCard({
           style={{
             fontFamily: "var(--font-display)",
             fontWeight: 700,
-            fontSize: 20,
+            fontSize: 21,
             letterSpacing: "0.1em",
             color: "#F5F5F5",
             margin: 0,
             lineHeight: 1.25,
+            textShadow: d.locked ? "none" : `0 0 22px ${d.accent}`,
           }}
         >
           {d.name}
@@ -244,13 +288,14 @@ export default function DimensionCard({
   }
 
   return (
-    <Link
+    <TLink
       href={d.href}
       style={cardStyle}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      onMouseEnter={handleEnter}
     >
       {content}
-    </Link>
+    </TLink>
   );
 }

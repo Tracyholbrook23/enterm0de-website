@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import Reveal from "../components/motion/Reveal";
+import TLink from "../components/motion/TLink";
+import { CornerTag, GhostNumeral, VerticalDivider } from "../components/motion/RealmChrome";
+import Lanes from "./Lanes";
 
 export const metadata: Metadata = {
   title: "1House — The Opportunity Realm",
@@ -8,20 +11,9 @@ export const metadata: Metadata = {
     "An interactive streaming and community platform covering financial markets, business strategy, e-commerce, real estate, credit, culinary, and sports education.",
 };
 
-const LANES = [
-  "Financial Markets",
-  "Business Strategy",
-  "E-Commerce / TikTok Shop",
-  "Content / Branding",
-  "Real Estate",
-  "Credit / Wealth Education",
-  "Culinary",
-  "Sports Education",
-];
-
 const PRICING = [
   { price: "$99", period: "/month" },
-  { price: "$199", period: "/month" },
+  { price: "$199", period: "/month", popular: true },
 ];
 
 const FAQ = [
@@ -78,104 +70,124 @@ const ACCENT = "#3ddc84";
 
 export default function OneHousePage() {
   return (
-    <div className="flex min-h-screen flex-1 flex-col items-center gap-14 bg-void-black px-4 py-24 text-center sm:px-12">
-      <div className="flex flex-col items-center gap-4">
-        <div className="relative h-20 w-20 overflow-hidden rounded-2xl border border-white/10 sm:h-24 sm:w-24">
-          <Image
-            src="/images/1houselogo.jpeg"
-            alt="1House"
-            fill
-            className="object-cover"
-          />
-        </div>
-        <span
-          className="font-body text-xs font-medium tracking-[0.3em]"
-          style={{ color: ACCENT }}
-        >
-          THE OPPORTUNITY REALM
-        </span>
-        <h1 className="font-display text-4xl font-bold tracking-[0.08em] text-electric-white sm:text-6xl">
-          1HOUSE
-        </h1>
-        <p className="max-w-xl font-body text-sm leading-relaxed text-electric-white/70 sm:text-base">
-          An interactive streaming and community platform.
-        </p>
-      </div>
-
-      <div className="w-full max-w-3xl">
-        <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
-          LANES
-        </h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          {LANES.map((lane) => (
-            <div
-              key={lane}
-              className="rounded-lg border border-white/10 bg-white/[0.03] px-3 py-4 font-body text-xs text-electric-white/75 sm:text-sm"
-            >
-              {lane}
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div className="w-full max-w-2xl">
-        <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
-          MEMBERSHIP
-        </h2>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {PRICING.map((tier) => (
-            <div
-              key={tier.price}
-              className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-8"
-            >
-              <span className="font-display text-3xl font-bold text-electric-white">
-                {tier.price}
-              </span>
-              <span className="font-body text-sm text-electric-white/60">
-                {tier.period}
-              </span>
-            </div>
-          ))}
-        </div>
-        <a
-          href="https://subscribe.1houseglobal.com/moniang"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-6 inline-block rounded-full border px-8 py-3 font-body text-sm font-semibold tracking-[0.2em] transition-colors"
-          style={{ borderColor: ACCENT, color: ACCENT }}
-        >
-          SUBSCRIBE →
-        </a>
-        <p className="mt-3 font-body text-xs text-electric-white/40">
-          Pricing and terms subject to change — confirm current terms at
-          checkout.
-        </p>
-      </div>
-
-      <div className="w-full max-w-2xl">
-        <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
-          FAQ
-        </h2>
-        <div className="flex flex-col gap-4 text-left">
-          {FAQ.map((item) => (
-            <div key={item.q}>
-              <p className="font-body text-sm font-semibold text-electric-white">
-                {item.q}
-              </p>
-              <p className="mt-1 font-body text-sm text-electric-white/60">
-                {item.a}
-              </p>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <Link
-        href="/"
-        className="font-body text-sm tracking-[0.2em] text-voltage-gold hover:text-electric-yellow"
+    <div className="flex min-h-screen flex-1 flex-col bg-void-black">
+      <Reveal
+        as="section"
+        y={0}
+        className="relative flex min-h-[80vh] items-center overflow-hidden"
+        style={{
+          background:
+            "radial-gradient(circle at 78% 30%, rgba(61,220,132,.14), transparent 60%), #050505",
+        }}
       >
-        ← BACK TO THE REALM
-      </Link>
+        <GhostNumeral text="01" color="rgba(61,220,132,0.05)" />
+        <VerticalDivider color="rgba(61,220,132,0.5)" />
+
+        <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-6 py-24 text-left sm:px-[6vw]">
+          <div className="h-[72px] w-[72px] overflow-hidden rounded-2xl border border-white/10">
+            <Image
+              src="/images/1houselogo.jpeg"
+              alt="1House"
+              width={144}
+              height={144}
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <span
+            className="font-body text-xs font-medium tracking-[0.3em]"
+            style={{ color: ACCENT }}
+          >
+            THE OPPORTUNITY REALM
+          </span>
+          <h1
+            className="font-display font-bold leading-[0.95] tracking-[0.04em] text-electric-white"
+            style={{ fontSize: "clamp(52px, 10vw, 130px)" }}
+          >
+            1HOUSE
+          </h1>
+          <p className="max-w-xl font-body text-[15px] leading-relaxed text-electric-white/75">
+            An interactive streaming and community platform.
+          </p>
+        </div>
+
+        <CornerTag text="01 / THE OPPORTUNITY REALM" />
+      </Reveal>
+
+      <div className="mx-auto flex w-full max-w-5xl flex-col items-center gap-16 px-4 py-20 text-center sm:px-[6vw] sm:py-24">
+        <Reveal className="w-full max-w-3xl">
+          <h2 className="mb-2 font-display text-lg font-bold tracking-[0.15em] text-electric-white">
+            LANES
+          </h2>
+          <p className="mb-6 font-body text-xs text-electric-white/40">
+            Tap a lane to spotlight it
+          </p>
+          <Lanes />
+        </Reveal>
+
+        <Reveal className="w-full max-w-2xl">
+          <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white">
+            MEMBERSHIP
+          </h2>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            {PRICING.map((tier) => (
+              <div
+                key={tier.price}
+                className="relative rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-8"
+              >
+                {tier.popular && (
+                  <span className="absolute -top-[11px] left-1/2 -translate-x-1/2 rounded-full bg-electric-white/90 px-3 py-1 font-display text-[10px] font-bold tracking-[0.15em] text-void-black">
+                    MOST POPULAR
+                  </span>
+                )}
+                <span className="font-display text-3xl font-bold text-electric-white">
+                  {tier.price}
+                </span>
+                <span className="font-body text-sm text-electric-white/60">
+                  {tier.period}
+                </span>
+              </div>
+            ))}
+          </div>
+          <a
+            href="https://subscribe.1houseglobal.com/moniang"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-block rounded-full border px-8 py-3 font-body text-sm font-semibold tracking-[0.2em] transition-colors"
+            style={{ borderColor: ACCENT, color: ACCENT }}
+          >
+            SUBSCRIBE →
+          </a>
+          <p className="mt-3 font-body text-xs text-electric-white/40">
+            Pricing and terms subject to change — confirm current terms at
+            checkout.
+          </p>
+        </Reveal>
+
+        <Reveal className="w-full max-w-2xl text-left">
+          <h2 className="mb-5 text-center font-display text-lg font-bold tracking-[0.15em] text-electric-white">
+            FAQ
+          </h2>
+          <div className="flex flex-col gap-4">
+            {FAQ.map((item) => (
+              <div key={item.q}>
+                <p className="font-body text-sm font-semibold text-electric-white">
+                  {item.q}
+                </p>
+                <p className="mt-1 font-body text-sm text-electric-white/60">
+                  {item.a}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
+        <TLink
+          href="/"
+          className="font-body text-sm tracking-[0.2em] text-voltage-gold hover:text-electric-yellow"
+        >
+          ← BACK TO THE REALM
+        </TLink>
+      </div>
     </div>
   );
 }

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { playTone } from "../lib/audio";
+import TLink from "./motion/TLink";
 
 const LINKS: { name: string; href: string; locked?: boolean }[] = [
   { name: "1HOUSE", href: "/1house" },
@@ -12,13 +13,15 @@ const LINKS: { name: string; href: string; locked?: boolean }[] = [
   { name: "ABOUT", href: "/about" },
 ];
 
+const navHover = () => playTone(760, 0.05, 0.032);
+
 export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-void-black/60 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
-        <Link href="/" className="flex items-center gap-2" aria-label="MØDE — Home">
+        <TLink href="/" className="flex items-center gap-2" aria-label="MØDE — Home">
           <Image
             src="/images/mode-logo-primary.png"
             alt=""
@@ -26,7 +29,7 @@ export default function Nav() {
             height={1024}
             className="h-7 w-auto"
           />
-        </Link>
+        </TLink>
 
         <nav className="hidden items-center gap-7 sm:flex">
           {LINKS.map((link) =>
@@ -38,21 +41,23 @@ export default function Nav() {
                 {link.name}
               </span>
             ) : (
-              <Link
+              <TLink
                 key={link.name}
                 href={link.href}
+                onMouseEnter={navHover}
                 className="font-body text-xs tracking-[0.2em] text-electric-white/70 transition-colors hover:text-electric-yellow"
               >
                 {link.name}
-              </Link>
+              </TLink>
             ),
           )}
-          <Link
+          <TLink
             href="/contact"
+            onMouseEnter={navHover}
             className="rounded-full border border-voltage-gold/40 px-4 py-1.5 font-body text-xs tracking-[0.2em] text-voltage-gold transition-colors hover:border-electric-yellow hover:text-electric-yellow"
           >
             CONTACT
-          </Link>
+          </TLink>
         </nav>
 
         <button
@@ -82,23 +87,23 @@ export default function Nav() {
                 {link.name}
               </span>
             ) : (
-              <Link
+              <TLink
                 key={link.name}
                 href={link.href}
                 onClick={() => setOpen(false)}
                 className="py-2 font-body text-xs tracking-[0.2em] text-electric-white/70 hover:text-electric-yellow"
               >
                 {link.name}
-              </Link>
+              </TLink>
             ),
           )}
-          <Link
+          <TLink
             href="/contact"
             onClick={() => setOpen(false)}
             className="py-2 font-body text-xs tracking-[0.2em] text-voltage-gold"
           >
             CONTACT
-          </Link>
+          </TLink>
         </nav>
       )}
     </header>

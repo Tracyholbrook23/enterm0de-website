@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;}
+  body{margin:0;background:#050505;color:#f5f5f5;}
+  ::selection{background:#f5d90a;color:#050505;}
+  a{color:#d9a900;text-decoration:none;}
+  a:hover{color:#f5d90a;}
+  @keyframes letterIn{from{opacity:0;transform:translateY(28px) scale(.9);filter:blur(8px);}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0);}}
+  @keyframes chevronBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(10px);}}
+  @keyframes marqueeScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+</style>
+</helmet>
+<div style="position:relative;background:#050505;min-height:100vh;font-family:'Montserrat',Arial,sans-serif;overflow-x:hidden;">
+
+  <canvas ref="{{ canvasRef }}" style="position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:{{ particleOpacity }};transition:opacity .6s ease;"></canvas>
+
+  <div style="position:fixed;top:0;left:0;height:3px;width:{{ progressPct }}%;background:linear-gradient(90deg,#d9a900,#f5d90a);z-index:60;box-shadow:0 0 12px rgba(245,217,10,.7);"></div>
+
+  <button onClick="{{ motionToggleClick }}" onMouseEnter="{{ motionToggleHover }}" style="position:fixed;right:20px;bottom:20px;z-index:70;display:flex;align-items:center;gap:8px;border:1px solid rgba(217,169,0,.4);background:rgba(5,5,5,.7);backdrop-filter:blur(8px);border-radius:999px;padding:9px 16px;font-family:'Rajdhani',sans-serif;font-size:11px;font-weight:600;letter-spacing:.15em;color:#d9a900;cursor:pointer;">
+    <span style="width:7px;height:7px;border-radius:50%;background:#d9a900;box-shadow:0 0 8px #d9a900;"></span>
+    {{ motionToggleLabel }}
+  </button>
+
+  <header style="position:fixed;left:0;right:0;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(5,5,5,.6);backdrop-filter:blur(10px);">
+    <div style="max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:12px 32px;">
+      <img onClick="{{ headerLogoClick }}" src="assets/mode-logo-primary.png" alt="MØDE" style="height:26px;width:auto;cursor:{{ headerLogoCursor }};" />
+      <nav style="display:flex;align-items:center;gap:28px;">
+        <span onClick="{{ navClicks.house }}" onMouseEnter="{{ navHover }}" style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:{{ navColor.house }};cursor:pointer;">1HOUSE</span>
+        <span onClick="{{ navClicks.trading }}" onMouseEnter="{{ navHover }}" style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:{{ navColor.trading }};cursor:pointer;">TRADING</span>
+        <span onClick="{{ navClicks.performance }}" onMouseEnter="{{ navHover }}" style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:{{ navColor.performance }};cursor:pointer;">PERFORMANCE</span>
+        <span style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:rgba(245,245,245,.25);cursor:not-allowed;">SENEGAL</span>
+        <span onClick="{{ navClicks.about }}" onMouseEnter="{{ navHover }}" style="font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:{{ navColor.about }};cursor:pointer;">ABOUT</span>
+        <span style="border:1px solid rgba(217,169,0,.4);border-radius:999px;padding:6px 16px;font-size:12px;letter-spacing:.2em;color:#d9a900;font-family:'Rajdhani',sans-serif;">CONTACT</span>
+      </nav>
+    </div>
+  </header>
+
+  <div style="display:{{ homeDisplay }};opacity:{{ fadeOpacity }};transition:opacity .28s ease;">
+  <section style="position:relative;z-index:10;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:120px 24px 60px;">
+    <div style="opacity:{{ heroOpacity }};transform:{{ heroTransform }};">
+      <img src="assets/mode-logo-primary.png" alt="MØDE" style="height:clamp(90px,14vw,160px);width:auto;filter:drop-shadow(0 0 40px rgba(245,217,10,.4));margin-bottom:28px;" />
+      <h1 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(40px,7vw,88px);letter-spacing:.06em;margin:0 0 20px;line-height:1;">
+        <span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) 0s both;">E</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .04s both;">N</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .08s both;">T</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .12s both;">E</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .16s both;">R</span><span style="display:inline-block;width:0.35em;"> </span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .24s both;">M</span><span style="display:inline-block;color:#f5d90a;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .28s both;">Ø</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .32s both;">D</span><span style="display:inline-block;animation:letterIn .6s cubic-bezier(.2,.8,.2,1) .36s both;">E</span>
+      </h1>
+      <p style="max-width:640px;margin:0 auto 14px;font-family:'Rajdhani',sans-serif;font-size:clamp(13px,1.8vw,17px);font-weight:600;letter-spacing:.35em;color:#d9a900;">MORE OPPORTUNITIES DETERMINE EVERYTHING</p>
+      <p style="max-width:420px;margin:0 auto;font-size:clamp(13px,1.6vw,16px);color:rgba(245,245,245,.7);">One realm. Multiple lanes. Choose your dimension.</p>
+    </div>
+    <div style="opacity:{{ scrollCueOpacity }};position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;">
+      <span style="font-family:'Rajdhani',sans-serif;font-size:11px;letter-spacing:.3em;color:rgba(245,245,245,.4);">SCROLL</span>
+      <span style="display:inline-block;animation:chevronBounce 1.6s ease-in-out infinite;color:#d9a900;font-size:18px;">⌄</span>
+    </div>
+  </section>
+
+  <section ref="{{ sec2Ref }}" style="position:relative;z-index:10;min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:80px 24px;">
+    <div style="max-width:900px;opacity:{{ section2Opacity }};transform:{{ section2Transform }};transition:opacity .8s ease, transform .8s ease;">
+      <p style="font-family:'Rajdhani',sans-serif;font-size:13px;letter-spacing:.35em;color:#d9a900;margin:0 0 18px;">CHOOSE YOUR DIMENSION</p>
+      <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(28px,5vw,54px);margin:0;line-height:1.15;">Four lanes. One realm.<br/>Pick where you enter.</h2>
+    </div>
+  </section>
+
+  <section ref="{{ sec3Ref }}" style="position:relative;z-index:10;padding:40px 24px 120px;">
+    <div style="max-width:1240px;margin:0 auto;display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));">
+      <sc-for list="{{ cards }}" as="card" hint-placeholder-count="4">
+        <div
+          onMouseMove="{{ card.onMouseMove }}"
+          onMouseLeave="{{ card.onMouseLeave }}"
+          onMouseEnter="{{ card.onMouseEnter }}"
+          onClick="{{ card.onClick }}"
+          style="position:relative;display:flex;flex-direction:column;min-height:270px;padding:26px 22px;border-radius:20px;overflow:hidden;perspective:800px;cursor:{{ card.cursor }};border:1px solid {{ card.borderColor }};background:{{ card.background }};box-shadow:{{ card.boxShadow }};opacity:{{ card.opacity }};transform:{{ card.transform }};transition:{{ card.transition }};"
+        >
+          <div style="position:absolute;inset:0;pointer-events:none;background:{{ card.glowBackground }};opacity:{{ card.glowOpacity }};transition:opacity .3s ease;"></div>
+          <div style="position:absolute;top:0;left:0;right:0;height:5px;background:{{ card.accentLine }};box-shadow:0 0 16px {{ card.indexColor }};"></div>
+          <span style="position:absolute;top:16px;right:18px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:14px;letter-spacing:.1em;color:{{ card.indexColor }};text-shadow:0 0 12px {{ card.indexColor }};">{{ card.index }}</span>
+          <div style="position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;flex:1;">
+            <h3 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:21px;letter-spacing:.1em;margin:0;color:#f5f5f5;text-shadow:0 0 22px {{ card.indexColor }};">{{ card.name }}</h3>
+            <p style="font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(245,245,245,.6);margin:0;">{{ card.tagline }}</p>
+            <sc-if value="{{ card.subline }}"><p style="font-family:'Montserrat',sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;color:{{ card.sublineColor }};margin:0;">{{ card.subline }}</p></sc-if>
+            <span style="margin-top:10px;font-family:'Montserrat',sans-serif;font-size:12px;font-weight:600;letter-spacing:.18em;color:{{ card.ctaColor }};">{{ card.cta }}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:10;padding:50px 0;border-top:1px solid rgba(255,255,255,.06);border-bottom:1px solid rgba(255,255,255,.06);overflow:hidden;">
+    <div style="display:flex;white-space:nowrap;animation:marqueeScroll 20s linear infinite;">
+      <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(26px,5vw,58px);letter-spacing:.05em;color:rgba(245,245,245,.06);-webkit-text-stroke:1px rgba(245,217,10,.45);padding-right:60px;">MORE OPPORTUNITIES DETERMINE EVERYTHING • MORE OPPORTUNITIES DETERMINE EVERYTHING • </span>
+      <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(26px,5vw,58px);letter-spacing:.05em;color:rgba(245,245,245,.06);-webkit-text-stroke:1px rgba(245,217,10,.45);padding-right:60px;">MORE OPPORTUNITIES DETERMINE EVERYTHING • MORE OPPORTUNITIES DETERMINE EVERYTHING • </span>
+    </div>
+  </section>
+
+  <section style="position:relative;z-index:10;padding:100px 24px;display:flex;flex-direction:column;align-items:center;gap:26px;text-align:center;">
+    <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(24px,4vw,40px);margin:0;">Ready to enter?</h2>
+    <button
+      onMouseMove="{{ ctaMouseMove }}"
+      onMouseLeave="{{ ctaMouseLeave }}"
+      onMouseEnter="{{ ctaHover }}"
+      style="font-family:'Rajdhani',sans-serif;font-size:14px;letter-spacing:.2em;color:#050505;background:linear-gradient(90deg,#d9a900,#f5d90a);border:none;border-radius:999px;padding:16px 40px;cursor:pointer;transform:{{ ctaTransform }};transition:transform .15s ease-out;box-shadow:0 10px 40px -10px rgba(245,217,10,.5);"
+    >CONTACT US →</button>
+  </section>
+  </div>
+
+  <div style="display:{{ pageDisplay.house }};opacity:{{ fadeOpacity }};transition:opacity .28s ease;">
+    <div style="position:relative;z-index:10;">
+      <div ref="{{ revealRefs.h1_hero }}" style="position:relative;min-height:80vh;display:flex;align-items:center;overflow:hidden;background:radial-gradient(circle at 78% 30%, rgba(61,220,132,.14), transparent 60%), #050505;{{ r.h1_hero }}">
+        <span style="position:absolute;top:50%;right:2vw;transform:translateY(-50%);font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(220px,32vw,440px);line-height:1;color:rgba(61,220,132,.05);pointer-events:none;">01</span>
+        <div style="position:absolute;top:130px;left:6vw;width:3px;height:calc(100% - 260px);background:linear-gradient(180deg, transparent, rgba(61,220,132,.5), transparent);"></div>
+        <div style="position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 6vw;text-align:left;display:flex;flex-direction:column;align-items:flex-start;gap:18px;">
+          <div style="width:72px;height:72px;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);">
+            <img src="assets/1houselogo.jpeg" alt="1House" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.3em;color:#3ddc84;">THE OPPORTUNITY REALM</span>
+          <h1 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(52px,10vw,130px);letter-spacing:.04em;line-height:.95;margin:0;">1HOUSE</h1>
+          <p style="max-width:520px;margin:0;font-size:15px;line-height:1.6;color:rgba(245,245,245,.75);">An interactive streaming and community platform.</p>
+        </div>
+        <div style="position:absolute;bottom:28px;right:6vw;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:rgba(245,245,245,.35);">01 / THE OPPORTUNITY REALM</div>
+      </div>
+
+      <div style="max-width:1200px;margin:0 auto;padding:110px 6vw 100px;display:flex;flex-direction:column;align-items:center;gap:70px;">
+        <div ref="{{ revealRefs.h1_lanes }}" style="width:100%;max-width:820px;{{ r.h1_lanes }}">
+          <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;letter-spacing:.15em;margin:0 0 24px;text-align:center;">LANES</h2>
+          <p style="margin:0 0 16px;text-align:center;font-family:'Montserrat',sans-serif;font-size:12px;color:rgba(245,245,245,.4);">Tap a lane to spotlight it</p>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px 12px;perspective:800px;">
+            <sc-for list="{{ laneItems }}" as="lane" hint-placeholder-count="8">
+              <div
+                onMouseMove="{{ lane.onMouseMove }}"
+                onMouseLeave="{{ lane.onMouseLeave }}"
+                onMouseEnter="{{ lane.onMouseEnter }}"
+                onClick="{{ lane.onClick }}"
+                style="position:relative;overflow:hidden;cursor:pointer;border:1px solid {{ lane.borderColor }};background:{{ lane.background }};box-shadow:{{ lane.boxShadow }};border-radius:8px;padding:16px 14px;transform:{{ lane.transform }};transition:transform .2s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;text-align:left;"
+              >
+                <span style="position:absolute;bottom:-10px;right:-4px;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:52px;color:rgba(245,245,245,.05);pointer-events:none;">{{ lane.num }}</span>
+                <span style="position:relative;display:block;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:11px;letter-spacing:.15em;color:rgba(245,245,245,.4);margin-bottom:4px;">{{ lane.num }}</span>
+                <span style="position:relative;font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(245,245,245,.85);">{{ lane.name }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div ref="{{ revealRefs.h1_membership }}" style="width:100%;max-width:640px;text-align:center;{{ r.h1_membership }}">
+          <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;letter-spacing:.15em;margin:0 0 20px;">MEMBERSHIP</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+            <div style="border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:32px 24px;">
+              <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:30px;">$99</span><span style="font-size:14px;color:rgba(245,245,245,.6);">/month</span>
+            </div>
+            <div style="position:relative;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:32px 24px;">
+              <span style="position:absolute;top:-11px;left:50%;transform:translateX(-50%);background:rgba(245,245,245,.9);color:#050505;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:10px;letter-spacing:.15em;padding:4px 12px;border-radius:999px;">MOST POPULAR</span>
+              <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:30px;">$199</span><span style="font-size:14px;color:rgba(245,245,245,.6);">/month</span>
+            </div>
+          </div>
+          <a href="https://subscribe.1houseglobal.com/moniang" target="_blank" rel="noopener noreferrer" style="display:inline-block;margin-top:24px;border:1px solid #3ddc84;color:#3ddc84;border-radius:999px;padding:12px 32px;font-family:'Montserrat',sans-serif;font-size:13px;font-weight:600;letter-spacing:.2em;">SUBSCRIBE →</a>
+          <p style="margin:12px 0 0;font-size:11px;color:rgba(245,245,245,.4);">Pricing and terms subject to change — confirm current terms at checkout.</p>
+        </div>
+
+        <div ref="{{ revealRefs.h1_faq }}" style="width:100%;max-width:640px;text-align:left;{{ r.h1_faq }}">
+          <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;letter-spacing:.15em;margin:0 0 20px;text-align:center;">FAQ</h2>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <sc-for list="{{ houseFaq }}" as="item" hint-placeholder-count="5">
+              <div>
+                <p style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;">{{ item.q }}</p>
+                <p style="margin:4px 0 0;font-family:'Montserrat',sans-serif;font-size:14px;color:rgba(245,245,245,.6);">{{ item.a }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <span onClick="{{ goHomeClick }}" style="cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:#d9a900;">← BACK TO THE REALM</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:{{ pageDisplay.trading }};opacity:{{ fadeOpacity }};transition:opacity .28s ease;">
+    <div style="position:relative;z-index:10;">
+      <div ref="{{ revealRefs.tr_hero }}" style="position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden;{{ r.tr_hero }}">
+        <img src="assets/trading-chart-1.jpg" alt="MØDE Trading chart" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.7) brightness(.45);" />
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg, #050505 8%, rgba(5,5,5,.6) 45%, rgba(5,5,5,.2) 75%), linear-gradient(90deg, rgba(5,5,5,.8) 0%, transparent 55%);"></div>
+        <div style="position:absolute;top:130px;right:6vw;width:3px;height:calc(100% - 260px);background:linear-gradient(180deg, transparent, rgba(34,211,238,.55), transparent);"></div>
+        <div style="position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 6vw 72px;text-align:left;">
+          <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.3em;color:#22d3ee;">THE MARKET DIMENSION</span>
+          <h1 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(48px,10vw,130px);letter-spacing:.03em;line-height:.95;margin:14px 0 0;">MØDE<br/>TRADING</h1>
+          <p style="margin:20px 0 0;font-family:'Rajdhani',sans-serif;font-size:clamp(13px,1.8vw,17px);font-weight:600;letter-spacing:.25em;color:rgba(245,245,245,.85);">LEARN WITH MO. GROW WITH THE COMMUNITY.</p>
+        </div>
+        <div style="position:absolute;bottom:28px;right:6vw;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:rgba(245,245,245,.35);">02 / THE MARKET REALM</div>
+      </div>
+
+      <div style="max-width:1100px;margin:0 auto;padding:110px 6vw 100px;display:flex;flex-direction:column;align-items:center;gap:70px;">
+        <div style="width:100%;display:flex;flex-wrap:wrap;gap:28px;align-items:stretch;">
+          <p ref="{{ revealRefs.tr_intro }}" style="flex:1 1 380px;margin:0;text-align:left;font-size:15px;line-height:1.7;color:rgba(245,245,245,.7);{{ r.tr_intro }}">MØDE Trading documents Mo Niang's journey as a student of the markets while learning from experienced traders and high-earning entrepreneurs within his network. Rather than positioning himself as a financial advisor or promising results, Mo invites others to learn alongside him as he develops his skills, studies market structure, strengthens his discipline, and shares educational insights from his journey.</p>
+
+          <blockquote ref="{{ revealRefs.tr_quote }}" style="flex:1 1 300px;margin:0;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:22px 26px;text-align:left;font-size:14px;font-style:italic;line-height:1.65;color:rgba(245,245,245,.85);{{ r.tr_quote }}">
+            "I'm not here to pretend I know everything. I'm a student of the game, learning from people operating at levels I aspire to reach. MØDE Trading is where I document that journey and invite others who are serious about learning to grow alongside me."
+            <footer style="margin-top:14px;font-size:11px;font-style:normal;letter-spacing:.2em;color:rgba(245,245,245,.5);">— MO NIANG</footer>
+          </blockquote>
+        </div>
+
+        <div ref="{{ revealRefs.tr_focus }}" style="width:100%;max-width:780px;{{ r.tr_focus }}">
+          <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:18px;letter-spacing:.12em;margin:0 0 20px;text-align:center;">GOLD (XAUUSD) — AREAS OF FOCUS</h2>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;text-align:left;perspective:800px;">
+            <sc-for list="{{ focusItems }}" as="item" hint-placeholder-count="7">
+              <div
+                onMouseMove="{{ item.onMouseMove }}"
+                onMouseLeave="{{ item.onMouseLeave }}"
+                onMouseEnter="{{ item.onMouseEnter }}"
+                onClick="{{ item.onClick }}"
+                style="position:relative;overflow:hidden;cursor:pointer;border:1px solid {{ item.borderColor }};background:{{ item.background }};box-shadow:{{ item.boxShadow }};border-radius:8px;padding:14px 16px;transform:{{ item.transform }};transition:transform .2s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;"
+              >
+                <span style="font-family:'Montserrat',sans-serif;font-size:13px;color:rgba(245,245,245,.8);">{{ item.text }}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div ref="{{ revealRefs.tr_images }}" style="width:100%;max-width:820px;display:grid;grid-template-columns:1.3fr 1fr;gap:18px;{{ r.tr_images }}">
+          <div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transform:rotate(-1deg);box-shadow:0 30px 55px -25px rgba(0,0,0,.6);">
+            <img src="assets/trading-chart-1.jpg" alt="MØDE Trading chart" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div style="aspect-ratio:4/3;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transform:rotate(1.3deg);box-shadow:0 20px 45px -20px rgba(0,0,0,.55);">
+            <img src="assets/trading-chart-2.jpg" alt="MØDE Trading chart" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+        </div>
+
+        <div ref="{{ revealRefs.tr_faq }}" style="width:100%;max-width:640px;text-align:left;{{ r.tr_faq }}">
+          <h2 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:19px;letter-spacing:.15em;margin:0 0 20px;text-align:center;">FAQ</h2>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <sc-for list="{{ tradingFaq }}" as="item" hint-placeholder-count="4">
+              <div>
+                <p style="margin:0;font-family:'Montserrat',sans-serif;font-size:14px;font-weight:600;">{{ item.q }}</p>
+                <p style="margin:4px 0 0;font-family:'Montserrat',sans-serif;font-size:14px;color:rgba(245,245,245,.6);">{{ item.a }}</p>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+
+        <div ref="{{ revealRefs.tr_closing }}" style="max-width:640px;text-align:center;{{ r.tr_closing }}">
+          <div style="border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.02);border-radius:12px;padding:18px 20px;font-size:12px;line-height:1.7;color:rgba(245,245,245,.5);text-align:left;">MØDE Trading isn't a signals service and isn't personalized financial advice — it's a window into the process: the discipline, the study, the setups, and the mindset behind long-term consistency in the markets. Trading and investing involve risk, including the possible loss of capital. Past performance does not guarantee future results.</div>
+          <p style="margin:24px 0 0;font-family:'Rajdhani',sans-serif;font-weight:600;font-size:14px;letter-spacing:.35em;color:rgba(245,245,245,.7);">LEARN. STUDY. EXECUTE. EVOLVE.</p>
+        </div>
+
+        <span onClick="{{ goHomeClick }}" style="cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:#d9a900;">← BACK TO THE REALM</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:{{ pageDisplay.performance }};opacity:{{ fadeOpacity }};transition:opacity .28s ease;">
+    <div style="position:relative;z-index:10;">
+      <div ref="{{ revealRefs.pf_hero }}" style="position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;{{ r.pf_hero }}">
+        <img src="assets/basketball-photo-1.jpg" alt="MØDE Performance training" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.62);" />
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg, #050505 8%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.15) 75%), linear-gradient(90deg, rgba(5,5,5,.75) 0%, transparent 55%);"></div>
+        <div style="position:absolute;top:130px;right:6vw;width:3px;height:calc(100% - 260px);background:linear-gradient(180deg, transparent, rgba(245,166,35,.55), transparent);"></div>
+        <div style="position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 6vw 72px;text-align:left;">
+          <span style="display:inline-block;margin-bottom:18px;border:1px solid rgba(245,166,35,.4);border-radius:999px;padding:6px 14px;font-family:'Montserrat',sans-serif;font-size:10px;font-weight:500;letter-spacing:.2em;color:#f5a623;">ACTIVATING SOON</span>
+          <h1 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(52px,11vw,150px);letter-spacing:.02em;line-height:0.92;margin:0;">MØDE<br/>PERFORMANCE</h1>
+          <p style="margin:20px 0 0;font-family:'Rajdhani',sans-serif;font-size:clamp(14px,2vw,20px);font-weight:600;letter-spacing:.3em;color:#f5a623;">TRAIN. PERFORM. DOMINATE.</p>
+          <p style="max-width:520px;margin:22px 0 0;font-size:15px;line-height:1.6;color:rgba(245,245,245,.75);">Basketball training and athletic performance — skills and drills, athlete development, performance mindset, and camps &amp; clinics. Built different. Trained different. Performed different.</p>
+        </div>
+        <div style="position:absolute;bottom:28px;right:6vw;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:rgba(245,245,245,.35);">03 / THE PERFORMANCE REALM</div>
+      </div>
+
+      <div style="max-width:1200px;margin:0 auto;padding:110px 6vw 60px;display:flex;flex-direction:column;align-items:center;gap:70px;">
+        <div ref="{{ revealRefs.pf_images }}" style="width:100%;max-width:920px;display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;gap:18px;{{ r.pf_images }}">
+          <div style="grid-row:1 / 3;position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transform:rotate(-1.2deg);box-shadow:0 30px 60px -25px rgba(0,0,0,.6);">
+            <img src="assets/basketball-photo-2.jpg" alt="MØDE Performance training" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.92);" />
+            <div style="position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg, transparent, #f5a623, transparent);"></div>
+          </div>
+          <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transform:rotate(1.4deg);box-shadow:0 20px 45px -20px rgba(0,0,0,.55);">
+            <img src="assets/basketball-jersey.jpg" alt="MØDE Performance jersey" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.92);" />
+          </div>
+          <div style="position:relative;border-radius:16px;overflow:hidden;border:1px solid rgba(255,255,255,.1);transform:rotate(-0.6deg);box-shadow:0 20px 45px -20px rgba(0,0,0,.55);">
+            <img src="assets/basketball-photo-1.jpg" alt="MØDE Performance training" style="width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85) brightness(.92);" />
+          </div>
+        </div>
+
+        <div ref="{{ revealRefs.pf_closing }}" style="display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;{{ r.pf_closing }}">
+          <p style="max-width:440px;margin:0;font-size:12px;letter-spacing:.02em;color:rgba(245,245,245,.5);">The full MØDE Performance realm — programs, pricing, and booking — is launching soon.</p>
+          <span onClick="{{ goHomeClick }}" style="cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:#d9a900;">← BACK TO THE REALM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display:{{ pageDisplay.about }};opacity:{{ fadeOpacity }};transition:opacity .28s ease;">
+    <div style="position:relative;z-index:10;">
+      <div ref="{{ revealRefs.ab_hero }}" style="position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden;{{ r.ab_hero }}">
+        <img src="assets/mo-headshot.jpg" alt="Mo Niang" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.75) brightness(.5);" />
+        <div style="position:absolute;inset:0;background:linear-gradient(0deg, #050505 10%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.15) 78%), linear-gradient(90deg, rgba(5,5,5,.78) 0%, transparent 55%);"></div>
+        <div style="position:absolute;top:130px;right:6vw;width:3px;height:calc(100% - 260px);background:linear-gradient(180deg, transparent, rgba(217,169,0,.55), transparent);"></div>
+        <div style="position:relative;z-index:1;width:100%;max-width:1200px;margin:0 auto;padding:0 6vw 72px;text-align:left;">
+          <span style="font-family:'Montserrat',sans-serif;font-size:12px;font-weight:500;letter-spacing:.3em;color:#d9a900;">THE PERSON BEHIND THE REALM</span>
+          <h1 style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:clamp(48px,10vw,130px);letter-spacing:.03em;line-height:.95;margin:14px 0 0;">ABOUT<br/>MØDE</h1>
+        </div>
+        <div style="position:absolute;bottom:28px;right:6vw;font-family:'Rajdhani',sans-serif;font-weight:700;font-size:13px;letter-spacing:.2em;color:rgba(245,245,245,.35);">MO NIANG</div>
+      </div>
+
+      <div style="max-width:1000px;margin:0 auto;padding:110px 6vw 100px;display:flex;flex-direction:column;align-items:center;gap:70px;">
+        <div ref="{{ revealRefs.ab_bio }}" style="max-width:640px;text-align:left;display:flex;flex-direction:column;gap:18px;font-size:15px;line-height:1.7;color:rgba(245,245,245,.7);{{ r.ab_bio }}">
+          <p style="margin:0;">Mo Niang is an entrepreneur, trader and basketball player whose life has been shaped by movement, opportunity and proximity.</p>
+          <p style="margin:0;">Born in Baltimore, raised across Senegal and Milwaukee, and exposed to different environments from an early age, Mo learned that the people you meet, the rooms you enter and the opportunities you're exposed to can completely change the direction of your life.</p>
+          <p style="margin:0;">Basketball became one of his first doors. Through AAU and high-level competition, he traveled across all 50 states, experienced different cultures and environments, and built relationships with athletes competing at the highest levels. Training with NBA players and growing alongside people he had known since childhood reinforced something that would later become central to his philosophy: proximity matters.</p>
+          <p style="margin:0;">His journey has never followed one traditional path. From basketball and financial markets to entrepreneurship, partnerships, education, travel and his connection to Senegal, each chapter has opened another world.</p>
+          <p style="margin:0;">Rather than choosing one lane, Mo began connecting them.</p>
+          <p style="margin:0;">MØDE was created to bring those worlds together under one realm — a growing ecosystem built around access, performance, culture, community and opportunity.</p>
+          <p style="margin:0;">Because to Mo, More Opportunities Determine Everything isn't just a slogan. It's the principle his life has continuously proven.</p>
+        </div>
+
+        <div ref="{{ revealRefs.ab_principles }}" style="width:100%;max-width:720px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;perspective:800px;{{ r.ab_principles }}">
+          <sc-for list="{{ principleItems }}" as="item" hint-placeholder-count="3">
+            <div
+              onMouseMove="{{ item.onMouseMove }}"
+              onMouseLeave="{{ item.onMouseLeave }}"
+              onMouseEnter="{{ item.onMouseEnter }}"
+              onClick="{{ item.onClick }}"
+              style="position:relative;overflow:hidden;cursor:pointer;text-align:left;border:1px solid {{ item.borderColor }};background:{{ item.background }};box-shadow:{{ item.boxShadow }};border-radius:10px;padding:20px 18px;transform:{{ item.transform }};transition:transform .2s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease;"
+            >
+              <span style="font-family:'Rajdhani',sans-serif;font-weight:700;font-size:15px;letter-spacing:.06em;line-height:1.4;color:rgba(245,245,245,.9);">{{ item.text }}</span>
+            </div>
+          </sc-for>
+        </div>
+
+        <blockquote ref="{{ revealRefs.ab_quote }}" style="max-width:600px;margin:0;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);border-radius:16px;padding:28px;text-align:left;font-size:15px;font-style:italic;line-height:1.7;color:rgba(245,245,245,.85);{{ r.ab_quote }}">
+          This is the person behind the realm.<br/>This is MØDE. ⚡
+          <footer style="margin-top:14px;font-size:12px;font-style:normal;letter-spacing:.2em;color:rgba(245,245,245,.5);">MORE OPPORTUNITIES DETERMINE EVERYTHING.</footer>
+        </blockquote>
+
+        <p ref="{{ revealRefs.ab_closing }}" style="max-width:560px;margin:0;text-align:center;font-size:14px;line-height:1.7;color:rgba(245,245,245,.6);{{ r.ab_closing }}">MØDE exists to create, connect, and showcase opportunities across multiple realms while encouraging people to move with purpose, develop themselves, build freedom, and create a legacy.</p>
+
+        <span onClick="{{ goHomeClick }}" style="cursor:pointer;font-family:'Rajdhani',sans-serif;font-size:12px;letter-spacing:.2em;color:#d9a900;">← BACK TO THE REALM</span>
+      </div>
+    </div>
+  </div>
+
+  <footer style="position:relative;z-index:10;padding:40px 24px;text-align:center;border-top:1px solid rgba(255,255,255,.06);">
+    <img src="assets/mode-mark.png" alt="" style="height:28px;width:auto;opacity:.7;margin-bottom:16px;" />
+    <p style="font-family:'Montserrat',sans-serif;font-size:12px;color:rgba(245,245,245,.35);margin:0;">© 2026 MØDE — ENTERM0DE.COM (motion concept)</p>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1600,&quot;height&quot;:1100},&quot;motionIntensity&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;default&quot;:&quot;bold&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;options&quot;:[&quot;subtle&quot;,&quot;bold&quot;],&quot;section&quot;:&quot;Motion&quot;},&quot;enableParticles&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Motion&quot;},&quot;tiltStrength&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:18,&quot;min&quot;:0,&quot;max&quot;:28,&quot;step&quot;:1,&quot;section&quot;:&quot;Motion&quot;,&quot;tsType&quot;:&quot;number&quot;}}">
+function rgba(hex, a) {
+  const h = hex.replace('#', '');
+  const n = parseInt(h, 16);
+  const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
+
+const DIMENSIONS = [
+  { name: '1HOUSE', tagline: 'The Opportunity Realm', index: '01', accent: '#3ddc84', cta: 'Enter →', locked: false },
+  { name: 'TRADING', tagline: 'The Market Realm', index: '02', accent: '#22d3ee', cta: 'Enter →', locked: false },
+  { name: 'MØDE PERFORMANCE', tagline: 'Train. Perform. Dominate.', subline: 'Basketball Training & Performance', index: '03', accent: '#f5a623', cta: 'Enter →', locked: false },
+  { name: 'SENEGAL MARKETPLACE', tagline: 'The Culture Realm', index: '04', accent: '#e6483c', cta: 'Activating Soon', locked: true },
+];
+const CARD_PAGES = ['1house', 'trading', 'performance', 'senegal'];
+const PAGE_ACCENTS = { home: '#d9a900', '1house': '#3ddc84', trading: '#22d3ee', performance: '#f5a623', about: '#d9a900' };
+
+const LANE_NAMES = ['Financial Markets', 'Business Strategy', 'E-Commerce / TikTok Shop', 'Content / Branding', 'Real Estate', 'Credit / Wealth Education', 'Culinary', 'Sports Education'];
+const LANES = LANE_NAMES.map((name, i) => ({ name, num: String(i + 1).padStart(2, '0'), offsetY: i % 2 === 0 ? 0 : 16 }));
+const HOUSE_FAQ = [
+  { q: 'What topics can I learn?', a: 'Financial markets, business strategy, e-commerce/TikTok Shop, content and branding, real estate, credit and wealth education, culinary, and sports education.' },
+  { q: 'How does it work?', a: '1House is an interactive streaming and community platform — live sessions, masterminds, and a network of creators and educators across every lane.' },
+  { q: 'How do I interact with creators and other members?', a: 'Through live streams, community discussions, and events hosted directly on the platform.' },
+  { q: 'Where can I access 1House?', a: 'The platform is accessible on mobile devices via the App Store and online.' },
+  { q: 'How do I connect with the community?', a: 'You can monitor updates, upcoming masterminds, and events by checking out the 1House Instagram.' },
+];
+const TRADING_FOCUS = ['Market education and analysis', 'Price action and market structure', 'Risk management', 'Trading psychology and discipline', 'Live learning and community', 'Lessons and insights from experienced traders and high-level earners', 'Documenting the journey from student to mastery'];
+const TRADING_FAQ = [
+  { q: 'Is this financial advice?', a: "No. This is Mo's personal trading journey and commentary, shared for educational/informational purposes only — not personalized financial advice." },
+  { q: 'What does Mo trade?', a: 'Primarily Gold/XAUUSD.' },
+  { q: "Can I copy Mo's trades?", a: "No. Trading involves risk, including possible loss of capital. Individual outcomes vary and past performance doesn't guarantee future results." },
+  { q: "Is this different from 1House's trading rooms?", a: "Yes — this is Mo's personal trading content. 1House's broader trading education (forex, futures, options, stocks) is a separate, wider ecosystem you can access through the 1House Gateway." },
+];
+const PRINCIPLES = ['Different environments change perspective.', 'The right relationships open doors.', 'One opportunity can change an entire trajectory.'];
+const REVEAL_KEYS = ['h1_hero', 'h1_lanes', 'h1_membership', 'h1_faq', 'tr_hero', 'tr_intro', 'tr_quote', 'tr_focus', 'tr_images', 'tr_faq', 'tr_closing', 'pf_hero', 'pf_images', 'pf_closing', 'ab_hero', 'ab_bio', 'ab_principles', 'ab_quote', 'ab_closing'];
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.canvasRef = React.createRef();
+    this.sec2Ref = React.createRef();
+    this.sec3Ref = React.createRef();
+    this.revealRefs = {};
+    REVEAL_KEYS.forEach((k) => { this.revealRefs[k] = React.createRef(); });
+    this.state = {
+      scrollY: 0,
+      scrollMax: 1,
+      revealed: { sec2: false, sec3: false },
+      cardFx: [
+        { rx: 0, ry: 0, mx: 150, my: 150, hover: false },
+        { rx: 0, ry: 0, mx: 150, my: 150, hover: false },
+        { rx: 0, ry: 0, mx: 150, my: 150, hover: false },
+        { rx: 0, ry: 0, mx: 150, my: 150, hover: false },
+      ],
+      ctaFx: { x: 0, y: 0 },
+      view: 'home',
+      fadeIn: true,
+      motionOverride: null,
+      laneFx: LANE_NAMES.map(() => ({ rx: 0, ry: 0, hover: false })),
+      activeLane: null,
+      focusFx: TRADING_FOCUS.map(() => ({ rx: 0, ry: 0, hover: false })),
+      activeFocus: null,
+      principleFx: PRINCIPLES.map(() => ({ rx: 0, ry: 0, hover: false })),
+      activePrinciple: null,
+    };
+  }
+
+  handlePrincipleMove(i, e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const ry = ((mx - cx) / cx) * 6;
+    const rx = -((my - cy) / cy) * 6;
+    this.setState((s) => {
+      const principleFx = s.principleFx.slice();
+      principleFx[i] = { rx, ry, hover: true };
+      return { principleFx };
+    });
+  }
+
+  handlePrincipleLeave(i) {
+    this.setState((s) => {
+      const principleFx = s.principleFx.slice();
+      principleFx[i] = { rx: 0, ry: 0, hover: false };
+      return { principleFx };
+    });
+  }
+
+  handlePrincipleClick(i) {
+    this.setState((s) => ({ activePrinciple: s.activePrinciple === i ? null : i }));
+    this.playTone(500 + i * 40, 0.05, 0.032);
+  }
+
+  handleFocusMove(i, e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const ry = ((mx - cx) / cx) * 6;
+    const rx = -((my - cy) / cy) * 6;
+    this.setState((s) => {
+      const focusFx = s.focusFx.slice();
+      focusFx[i] = { rx, ry, hover: true };
+      return { focusFx };
+    });
+  }
+
+  handleFocusLeave(i) {
+    this.setState((s) => {
+      const focusFx = s.focusFx.slice();
+      focusFx[i] = { rx: 0, ry: 0, hover: false };
+      return { focusFx };
+    });
+  }
+
+  handleFocusClick(i) {
+    this.setState((s) => ({ activeFocus: s.activeFocus === i ? null : i }));
+    this.playTone(640 + i * 35, 0.05, 0.032);
+  }
+
+  handleLaneMove(i, e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const ry = ((mx - cx) / cx) * 6;
+    const rx = -((my - cy) / cy) * 6;
+    this.setState((s) => {
+      const laneFx = s.laneFx.slice();
+      laneFx[i] = { rx, ry, hover: true };
+      return { laneFx };
+    });
+  }
+
+  handleLaneLeave(i) {
+    this.setState((s) => {
+      const laneFx = s.laneFx.slice();
+      laneFx[i] = { rx: 0, ry: 0, hover: false };
+      return { laneFx };
+    });
+  }
+
+  handleLaneClick(i) {
+    this.setState((s) => ({ activeLane: s.activeLane === i ? null : i }));
+    this.playTone(560 + i * 35, 0.05, 0.032);
+  }
+
+  ensureAudio() {
+    if (!this._audioCtx) {
+      try {
+        this._audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      } catch (e) { return null; }
+    }
+    return this._audioCtx;
+  }
+
+  playTone(freq, duration = 0.055, volume = 0.04) {
+    const ctx = this.ensureAudio();
+    if (!ctx) return;
+    if (ctx.state === 'suspended') ctx.resume();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.value = freq;
+    gain.gain.setValueAtTime(0, ctx.currentTime);
+    gain.gain.linearRampToValueAtTime(volume, ctx.currentTime + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + duration);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime + duration + 0.02);
+  }
+
+  currentIntensity() {
+    return this.state.motionOverride ?? (this.props.motionIntensity ?? 'bold');
+  }
+
+  toggleMotion() {
+    this.setState({ motionOverride: this.currentIntensity() === 'bold' ? 'subtle' : 'bold' });
+  }
+
+  goToPage(pageKey) {
+    if (pageKey === 'senegal' || pageKey === this.state.view) return;
+    clearTimeout(this._fadeTimer);
+    this.setState({ fadeIn: false });
+    this._fadeTimer = setTimeout(() => {
+      this.setState({ view: pageKey });
+      window.scrollTo(0, 0);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        this.setState({ fadeIn: true });
+      }));
+    }, 220);
+  }
+
+  componentDidMount() {
+    this.updateScrollMax();
+    this._scrollTicking = false;
+    this._onScroll = () => {
+      if (this._scrollTicking) return;
+      this._scrollTicking = true;
+      requestAnimationFrame(() => {
+        this.setState({ scrollY: window.scrollY });
+        this._scrollTicking = false;
+      });
+    };
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    this._onResize = () => this.updateScrollMax();
+    window.addEventListener('resize', this._onResize);
+
+    this._nodeKeyMap = new WeakMap();
+    this._io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        if (entry.target === this.sec2Ref.current) {
+          this.setState((s) => ({ revealed: { ...s.revealed, sec2: true } }));
+          this._io.unobserve(entry.target);
+        } else if (entry.target === this.sec3Ref.current) {
+          this.setState((s) => ({ revealed: { ...s.revealed, sec3: true } }));
+          this._io.unobserve(entry.target);
+        } else {
+          const key = this._nodeKeyMap.get(entry.target);
+          if (key) {
+            this.setState((s) => ({ revealed: { ...s.revealed, [key]: true } }));
+            this._io.unobserve(entry.target);
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+    if (this.sec2Ref.current) this._io.observe(this.sec2Ref.current);
+    if (this.sec3Ref.current) this._io.observe(this.sec3Ref.current);
+    Object.entries(this.revealRefs).forEach(([key, ref]) => {
+      if (ref.current) {
+        this._nodeKeyMap.set(ref.current, key);
+        this._io.observe(ref.current);
+      }
+    });
+
+    if (this.props.enableParticles ?? true) this.startParticles();
+  }
+
+  componentDidUpdate(prevProps, prevState = {}) {
+    const enabled = this.props.enableParticles ?? true;
+    const prevEnabled = prevProps.enableParticles ?? true;
+    const intensity = this.currentIntensity();
+    const prevIntensity = (prevState && prevState.motionOverride) ?? (prevProps.motionIntensity ?? 'bold');
+    if ((enabled && !prevEnabled) || (enabled && intensity !== prevIntensity)) {
+      this.stopParticles();
+      this.startParticles();
+    } else if (!enabled && prevEnabled) {
+      this.stopParticles();
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+    if (this._io) this._io.disconnect();
+    this.stopParticles();
+    clearTimeout(this._fadeTimer);
+  }
+
+  updateScrollMax() {
+    const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    this.setState({ scrollMax: max });
+  }
+
+  startParticles() {
+    const canvas = this.canvasRef.current;
+    if (!canvas || this._particleRaf) return;
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const mouse = { x: -9999, y: -9999 };
+    const particles = [];
+    const boldness = this.currentIntensity() === 'subtle' ? 0.55 : 1;
+    const COUNT = Math.round(70 * boldness);
+    const LINK_DIST = 150;
+    const MOUSE_RADIUS = 220;
+
+    const resize = () => {
+      width = canvas.clientWidth;
+      height = canvas.clientHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    const init = () => {
+      particles.length = 0;
+      for (let i = 0; i < COUNT; i++) {
+        particles.push({ x: Math.random() * width, y: Math.random() * height, vx: (Math.random() - 0.5) * 0.5, vy: (Math.random() - 0.5) * 0.5, r: Math.random() * 1.6 + 0.6 });
+      }
+    };
+    resize();
+    init();
+    const onResize = () => { resize(); init(); };
+    window.addEventListener('resize', onResize);
+    const onMove = (e) => {
+      const point = e.touches ? e.touches[0] : e;
+      if (!point) return;
+      mouse.x = point.clientX;
+      mouse.y = point.clientY;
+    };
+    const onLeave = () => { mouse.x = -9999; mouse.y = -9999; };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('touchmove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+
+    let boltTimer = 90;
+    const bolts = [];
+    const buildBolt = (x1, y1, x2, y2) => {
+      const segments = 9;
+      const pts = [{ x: x1, y: y1 }];
+      for (let i = 1; i < segments; i++) {
+        const t = i / segments;
+        const jitter = (1 - Math.abs(t - 0.5) * 1.4) * 55 + 10;
+        pts.push({ x: x1 + (x2 - x1) * t + (Math.random() - 0.5) * jitter, y: y1 + (y2 - y1) * t + (Math.random() - 0.5) * jitter });
+      }
+      pts.push({ x: x2, y: y2 });
+      return pts;
+    };
+
+    const draw = () => {
+      ctx.fillStyle = '#050505';
+      ctx.fillRect(0, 0, width, height);
+      if (mouse.x > -1000) {
+        const glow = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, MOUSE_RADIUS);
+        glow.addColorStop(0, 'rgba(245,217,10,0.07)');
+        glow.addColorStop(1, 'rgba(245,217,10,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, width, height);
+      }
+      boltTimer -= 1;
+      if (boltTimer <= 0) {
+        const x1 = Math.random() * width, y1 = -20;
+        const x2 = x1 + (Math.random() - 0.5) * width * 0.6, y2 = height * (0.4 + Math.random() * 0.5);
+        bolts.push({ points: buildBolt(x1, y1, x2, y2), life: 1 });
+        boltTimer = (140 + Math.random() * 220) / boldness;
+      }
+      for (const p of particles) {
+        p.x += p.vx; p.y += p.vy;
+        const dx = p.x - mouse.x, dy = p.y - mouse.y;
+        const dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < MOUSE_RADIUS) {
+          const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
+          p.vx += (dx / (dist || 1)) * force * 0.06;
+          p.vy += (dy / (dist || 1)) * force * 0.06;
+        }
+        p.vx += (Math.random() - 0.5) * 0.018;
+        p.vy += (Math.random() - 0.5) * 0.018;
+        p.vx *= 0.99; p.vy *= 0.99;
+        if (p.x < 0) p.x = width; if (p.x > width) p.x = 0;
+        if (p.y < 0) p.y = height; if (p.y > height) p.y = 0;
+      }
+      for (let i = bolts.length - 1; i >= 0; i--) {
+        const bolt = bolts[i];
+        ctx.strokeStyle = `rgba(255,250,220,${bolt.life})`;
+        ctx.shadowColor = 'rgba(245,217,10,0.9)';
+        ctx.shadowBlur = 20;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        bolt.points.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.x, p.y); else ctx.lineTo(p.x, p.y); });
+        ctx.stroke();
+        bolt.life *= 0.8;
+        if (bolt.life < 0.04) bolts.splice(i, 1);
+      }
+      ctx.shadowBlur = 0;
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const a = particles[i], b = particles[j];
+          const dx = a.x - b.x, dy = a.y - b.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < LINK_DIST) {
+            const alpha = (1 - dist / LINK_DIST) * 0.16;
+            ctx.strokeStyle = `rgba(245,217,10,${alpha})`;
+            ctx.lineWidth = 0.6;
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.stroke();
+          }
+        }
+      }
+      for (const p of particles) {
+        ctx.beginPath();
+        ctx.fillStyle = 'rgba(217,169,0,0.75)';
+        ctx.shadowColor = 'rgba(245,217,10,0.8)';
+        ctx.shadowBlur = 6;
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.shadowBlur = 0;
+      this._particleRaf = requestAnimationFrame(draw);
+    };
+    draw();
+    this._cleanupParticles = () => {
+      cancelAnimationFrame(this._particleRaf);
+      this._particleRaf = null;
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('touchmove', onMove);
+      document.removeEventListener('mouseleave', onLeave);
+    };
+  }
+
+  stopParticles() {
+    if (this._cleanupParticles) {
+      this._cleanupParticles();
+      this._cleanupParticles = null;
+    }
+  }
+
+  handleCardMove(i, e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const maxDeg = this.props.tiltStrength ?? 18;
+    const ry = ((mx - cx) / cx) * maxDeg;
+    const rx = -((my - cy) / cy) * maxDeg;
+    this.setState((s) => {
+      const cardFx = s.cardFx.slice();
+      cardFx[i] = { rx, ry, mx, my, hover: true };
+      return { cardFx };
+    });
+  }
+
+  handleCardLeave(i) {
+    this.setState((s) => {
+      const cardFx = s.cardFx.slice();
+      cardFx[i] = { ...cardFx[i], rx: 0, ry: 0, hover: false };
+      return { cardFx };
+    });
+  }
+
+  ctaMouseMove(e) {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+    const x = (e.clientX - cx) * 0.3, y = (e.clientY - cy) * 0.3;
+    this.setState({ ctaFx: { x, y } });
+  }
+
+  ctaMouseLeave() {
+    this.setState({ ctaFx: { x: 0, y: 0 } });
+  }
+
+  renderVals() {
+    const { scrollY, scrollMax, revealed, cardFx, ctaFx, view, fadeIn, laneFx, activeLane, focusFx, activeFocus, principleFx, activePrinciple } = this.state;
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const intensity = this.currentIntensity();
+    const boldness = intensity === 'subtle' ? 0.55 : 1;
+
+    const heroOpacity = clamp(1 - scrollY / 500);
+    const heroScale = Math.max(0.85, 1 - (scrollY / 4000) * boldness);
+    const heroTransform = `translateY(${scrollY * 0.35 * boldness}px) scale(${heroScale})`;
+    const scrollCueOpacity = clamp(1 - scrollY / 140);
+    const progressPct = clamp(scrollY / scrollMax, 0, 1) * 100;
+    const particleOpacity = (this.props.enableParticles ?? true) ? 1 : 0;
+
+    const section2Opacity = revealed.sec2 ? 1 : 0;
+    const section2Transform = revealed.sec2 ? 'translateY(0)' : `translateY(${40 * boldness}px)`;
+
+    const reveal = (key, y = 40) => {
+      const on = !!revealed[key];
+      return `opacity:${on ? 1 : 0};transform:${on ? 'translateY(0)' : `translateY(${y * boldness}px)`};transition:opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1);`;
+    };
+    const r = {};
+    REVEAL_KEYS.forEach((k) => { r[k] = reveal(k); });
+
+    const cards = DIMENSIONS.map((d, i) => {
+      const fx = cardFx[i] || { rx: 0, ry: 0, mx: 150, my: 150, hover: false };
+      const rev = revealed.sec3;
+      const transform = rev
+        ? `translateY(0) perspective(600px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${fx.hover ? 40 : 0}px) scale(${fx.hover ? 1.04 : 1})`
+        : `translateY(${70 * boldness}px)`;
+      const opacity = rev ? (d.locked ? 0.75 : 1) : 0;
+      const transitionCss = `transform 0.5s cubic-bezier(.2,.8,.2,1) ${i * 0.1}s, opacity 0.6s ease ${i * 0.1}s, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease`;
+      const borderColor = d.locked ? 'rgba(255,255,255,0.08)' : fx.hover ? d.accent : rgba(d.accent, 0.55);
+      const background = d.locked
+        ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), #171717`
+        : fx.hover
+          ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), #171717`
+          : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), #171717`;
+      const boxShadow = fx.hover
+        ? `0 28px 55px -16px ${rgba(d.accent, 0.65)}, 0 0 0 1px ${rgba(d.accent, 0.3)} inset`
+        : `0 18px 40px -22px ${rgba(d.accent, 0.5)}`;
+      const glowBackground = `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(d.accent, 0.45)}, transparent 60%)`;
+      const glowOpacity = fx.hover ? 1 : 0;
+      const accentLine = d.locked ? 'rgba(255,255,255,0.12)' : `linear-gradient(90deg, ${rgba(d.accent, 0)}, ${d.accent}, ${rgba(d.accent, 0)})`;
+      const indexColor = d.locked ? 'rgba(245,245,245,0.25)' : d.accent;
+      const sublineColor = rgba(d.accent, 0.85);
+      const ctaColor = d.locked ? 'rgba(245,245,245,0.5)' : d.accent;
+      return {
+        ...d,
+        cursor: d.locked ? 'not-allowed' : 'pointer',
+        transform, opacity, transition: transitionCss, borderColor, background, boxShadow,
+        glowBackground, glowOpacity, accentLine, indexColor, sublineColor, ctaColor,
+        onMouseMove: (e) => this.handleCardMove(i, e),
+        onMouseLeave: () => this.handleCardLeave(i),
+        onMouseEnter: () => this.playTone(560 + i * 70, 0.06, 0.045),
+        onClick: () => this.goToPage(CARD_PAGES[i]),
+      };
+    });
+
+    const navColor = {
+      house: view === '1house' ? '#3ddc84' : 'rgba(245,245,245,.7)',
+      trading: view === 'trading' ? '#22d3ee' : 'rgba(245,245,245,.7)',
+      performance: view === 'performance' ? '#f5a623' : 'rgba(245,245,245,.7)',
+      about: view === 'about' ? '#d9a900' : 'rgba(245,245,245,.7)',
+    };
+
+    return {
+      canvasRef: this.canvasRef,
+      sec2Ref: this.sec2Ref,
+      sec3Ref: this.sec3Ref,
+      revealRefs: this.revealRefs,
+      particleOpacity,
+      progressPct,
+      heroOpacity,
+      heroTransform,
+      scrollCueOpacity,
+      section2Opacity,
+      section2Transform,
+      cards,
+      r,
+      laneItems: LANE_NAMES.map((name, i) => {
+        const fx = laneFx[i] || { rx: 0, ry: 0, hover: false };
+        const active = activeLane === i;
+        return {
+          name,
+          num: String(i + 1).padStart(2, '0'),
+          transform: `translateY(${i % 2 === 0 ? 0 : 16}px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) scale(${active ? 1.05 : 1})`,
+          borderColor: active ? 'rgba(245,217,10,.6)' : fx.hover ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.1)',
+          background: active ? 'rgba(245,217,10,.07)' : 'rgba(255,255,255,.03)',
+          boxShadow: active ? '0 16px 34px -18px rgba(245,217,10,.5)' : fx.hover ? '0 12px 26px -16px rgba(0,0,0,.5)' : 'none',
+          onMouseMove: (e) => this.handleLaneMove(i, e),
+          onMouseLeave: () => this.handleLaneLeave(i),
+          onMouseEnter: () => this.playTone(560 + i * 30, 0.045, 0.028),
+          onClick: () => this.handleLaneClick(i),
+        };
+      }),
+      houseFaq: HOUSE_FAQ,
+      focusItems: TRADING_FOCUS.map((text, i) => {
+        const fx = focusFx[i] || { rx: 0, ry: 0, hover: false };
+        const active = activeFocus === i;
+        return {
+          text,
+          transform: `rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) scale(${active ? 1.05 : 1})`,
+          borderColor: active ? 'rgba(34,211,238,.6)' : fx.hover ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.1)',
+          background: active ? 'rgba(34,211,238,.08)' : 'rgba(255,255,255,.03)',
+          boxShadow: active ? '0 16px 34px -18px rgba(34,211,238,.5)' : fx.hover ? '0 12px 26px -16px rgba(0,0,0,.5)' : 'none',
+          onMouseMove: (e) => this.handleFocusMove(i, e),
+          onMouseLeave: () => this.handleFocusLeave(i),
+          onMouseEnter: () => this.playTone(640 + i * 30, 0.045, 0.028),
+          onClick: () => this.handleFocusClick(i),
+        };
+      }),
+      tradingFaq: TRADING_FAQ,
+      principleItems: PRINCIPLES.map((text, i) => {
+        const fx = principleFx[i] || { rx: 0, ry: 0, hover: false };
+        const active = activePrinciple === i;
+        return {
+          text,
+          transform: `rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) scale(${active ? 1.05 : 1})`,
+          borderColor: active ? 'rgba(217,169,0,.6)' : fx.hover ? 'rgba(255,255,255,.22)' : 'rgba(255,255,255,.1)',
+          background: active ? 'rgba(217,169,0,.08)' : 'rgba(255,255,255,.03)',
+          boxShadow: active ? '0 16px 34px -18px rgba(217,169,0,.5)' : fx.hover ? '0 12px 26px -16px rgba(0,0,0,.5)' : 'none',
+          onMouseMove: (e) => this.handlePrincipleMove(i, e),
+          onMouseLeave: () => this.handlePrincipleLeave(i),
+          onMouseEnter: () => this.playTone(500 + i * 35, 0.045, 0.028),
+          onClick: () => this.handlePrincipleClick(i),
+        };
+      }),
+      ctaTransform: `translate(${ctaFx.x}px, ${ctaFx.y}px)`,
+      ctaMouseMove: (e) => this.ctaMouseMove(e),
+      ctaMouseLeave: () => this.ctaMouseLeave(),
+      homeDisplay: view === 'home' ? 'contents' : 'none',
+      pageDisplay: {
+        house: view === '1house' ? 'contents' : 'none',
+        trading: view === 'trading' ? 'contents' : 'none',
+        performance: view === 'performance' ? 'contents' : 'none',
+        about: view === 'about' ? 'contents' : 'none',
+      },
+      navColor,
+      headerLogoClick: () => { if (view !== 'home') this.goToPage('home'); },
+      headerLogoCursor: view !== 'home' ? 'pointer' : 'default',
+      goHomeClick: () => this.goToPage('home'),
+      navClicks: {
+        house: () => this.goToPage('1house'),
+        trading: () => this.goToPage('trading'),
+        performance: () => this.goToPage('performance'),
+        about: () => this.goToPage('about'),
+      },
+      fadeOpacity: fadeIn ? 1 : 0,
+      navHover: () => this.playTone(760, 0.05, 0.032),
+      ctaHover: () => this.playTone(480, 0.08, 0.05),
+      motionToggleLabel: intensity === 'bold' ? 'MOTION: BOLD' : 'MOTION: SUBTLE',
+      motionToggleClick: () => this.toggleMotion(),
+      motionToggleHover: () => this.playTone(840, 0.05, 0.032),
+    };
+  }
+}
+</script>
+</body>
+</html>

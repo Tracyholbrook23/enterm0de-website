@@ -4,6 +4,11 @@ import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
+import ElectricField from "./components/ElectricField";
+import MotionProvider from "./components/motion/MotionProvider";
+import MotionToggle from "./components/motion/MotionToggle";
+import ScrollProgress from "./components/motion/ScrollProgress";
+import PageTransition from "./components/motion/PageTransition";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -53,9 +58,14 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-void-black text-electric-white">
         <Analytics />
-        <Nav />
-        {children}
-        <Footer />
+        <MotionProvider>
+          <ElectricField fixed />
+          <ScrollProgress />
+          <MotionToggle />
+          <Nav />
+          <PageTransition>{children}</PageTransition>
+          <Footer />
+        </MotionProvider>
       </body>
     </html>
   );
