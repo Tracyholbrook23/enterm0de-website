@@ -48,36 +48,97 @@ body {
 @keyframes power-on-flicker {
   0% {
     opacity: 0;
-    filter: brightness(0.4) drop-shadow(0 0 0 rgba(245, 217, 10, 0));
+    filter: brightness(0.3) drop-shadow(0 0 0 rgba(245, 217, 10, 0));
   }
-  8% {
+  6% {
     opacity: 1;
-    filter: brightness(2.4) drop-shadow(0 0 25px rgba(245, 217, 10, 0.9));
+    filter: brightness(2.8) drop-shadow(0 0 34px rgba(245, 217, 10, 1));
   }
-  14% {
-    opacity: 0.3;
+  10% {
+    opacity: 0.2;
+    filter: brightness(0.2);
+  }
+  16% {
+    opacity: 1;
+    filter: brightness(2.3) drop-shadow(0 0 30px rgba(245, 217, 10, 0.9));
+  }
+  21% {
+    opacity: 0.35;
     filter: brightness(0.3);
   }
-  20% {
+  27% {
     opacity: 1;
-    filter: brightness(1.8) drop-shadow(0 0 20px rgba(245, 217, 10, 0.7));
+    filter: brightness(2) drop-shadow(0 0 26px rgba(245, 217, 10, 0.8));
   }
-  28% {
-    opacity: 0.5;
-    filter: brightness(0.5);
+  33% {
+    opacity: 0.45;
+    filter: brightness(0.4);
   }
-  36% {
+  40% {
     opacity: 1;
-    filter: brightness(1.2) drop-shadow(0 0 12px rgba(245, 217, 10, 0.5));
+    filter: brightness(1.7) drop-shadow(0 0 20px rgba(245, 217, 10, 0.65));
+  }
+  55% {
+    opacity: 1;
+    filter: brightness(1.15) drop-shadow(0 0 14px rgba(245, 217, 10, 0.5));
+  }
+  68% {
+    opacity: 1;
+    filter: brightness(1.5) drop-shadow(0 0 22px rgba(245, 217, 10, 0.7));
+  }
+  76% {
+    opacity: 1;
+    filter: brightness(1.1) drop-shadow(0 0 12px rgba(245, 217, 10, 0.45));
   }
   100% {
     opacity: 1;
-    filter: brightness(1) drop-shadow(0 0 8px rgba(245, 217, 10, 0.35));
+    filter: brightness(1) drop-shadow(0 0 10px rgba(245, 217, 10, 0.4));
   }
 }
 
 .intro-flicker {
-  animation: power-on-flicker 2.4s ease-out forwards;
+  animation: power-on-flicker 2.6s ease-out forwards;
+}
+
+@keyframes intro-flash-pulse {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  6% {
+    opacity: 0.4;
+  }
+  10% {
+    opacity: 0;
+  }
+  16% {
+    opacity: 0.32;
+  }
+  21% {
+    opacity: 0;
+  }
+  27% {
+    opacity: 0.26;
+  }
+  33% {
+    opacity: 0;
+  }
+  68% {
+    opacity: 0.18;
+  }
+  76% {
+    opacity: 0;
+  }
+}
+
+.intro-flash {
+  background: radial-gradient(
+    circle at 50% 40%,
+    rgba(245, 217, 10, 0.9),
+    transparent 65%
+  );
+  opacity: 0;
+  animation: intro-flash-pulse 2.6s ease-out 1;
 }
 
 @keyframes fade-in-up {
@@ -93,5 +154,5 @@ body {
 
 .intro-tagline {
   opacity: 0;
-  animation: fade-in-up 0.6s ease-out 1.6s forwards;
+  animation: fade-in-up 0.6s ease-out 2s forwards;
 }
