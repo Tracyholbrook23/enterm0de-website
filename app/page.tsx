@@ -1,94 +1,120 @@
-"use client";
+import Image from "next/image";
+import Link from "next/link";
+import ElectricField from "./components/ElectricField";
 
-import { useState, FormEvent } from "react";
-import LiquidChrome from "./components/LiquidChrome";
+type Dimension = {
+  name: string;
+  tagline: string;
+  href: string;
+  locked: boolean;
+  accent: string;
+};
 
-const PASSWORD = "m0de";
+const dimensions: Dimension[] = [
+  {
+    name: "1HOUSE",
+    tagline: "The Opportunity Realm",
+    href: "/1house",
+    locked: false,
+    accent: "#3ddc84",
+  },
+  {
+    name: "TRADING",
+    tagline: "The Market Realm",
+    href: "/trading",
+    locked: false,
+    accent: "#22d3ee",
+  },
+  {
+    name: "MØDE PERFORMANCE",
+    tagline: "The Performance Realm",
+    href: "#",
+    locked: true,
+    accent: "#f5a623",
+  },
+  {
+    name: "SENEGAL MARKETPLACE",
+    tagline: "The Culture Realm",
+    href: "#",
+    locked: true,
+    accent: "#e6483c",
+  },
+];
 
 export default function Home() {
-  const [entered, setEntered] = useState(false);
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(false);
-
-  const handleSubmit = (e: FormEvent) => {
-    e.preventDefault();
-    if (password.toLowerCase() === PASSWORD) {
-      setEntered(true);
-      setError(false);
-    } else {
-      setError(true);
-    }
-  };
-
-  if (!entered) {
-    return (
-      <div className="relative flex flex-1 items-center justify-center overflow-hidden bg-black">
-        <LiquidChrome />
-        <div className="chrome-grain pointer-events-none absolute inset-0" />
-        <div className="pointer-events-none absolute inset-0 bg-black/10" />
-
-        <div className="relative z-10 rounded-2xl p-[1.5px] shadow-2xl">
-          <div className="metallic-ring pointer-events-none absolute inset-0 rounded-2xl" />
-          <form
-            onSubmit={handleSubmit}
-            className="relative flex flex-col items-center gap-3 rounded-2xl bg-black/50 px-10 py-8 backdrop-blur-2xl"
-          >
-            <input
-              type="password"
-              autoFocus
-              value={password}
-              onChange={(e) => {
-                setPassword(e.target.value);
-                setError(false);
-              }}
-              placeholder="Enter Password"
-              className="input-metallic-border w-64 rounded-full bg-white/5 px-5 py-3 text-center text-sm tracking-[0.2em] text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/40"
-            />
-            {error && (
-              <p className="text-xs tracking-wide text-red-300">
-                Incorrect password
-              </p>
-            )}
-          </form>
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex flex-1 flex-col bg-zinc-50 text-black dark:bg-black dark:text-white">
-      <header className="flex items-center justify-between px-6 py-6 sm:px-12">
-        <span className="text-lg font-semibold tracking-widest">
-          ENTERM0DE
-        </span>
-        <button
-          onClick={() => setEntered(false)}
-          className="text-sm text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-100"
-        >
-          Exit
-        </button>
-      </header>
+    <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-void-black">
+      <ElectricField />
+      <div className="chrome-grain pointer-events-none absolute inset-0 opacity-20" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void-black/30 via-transparent to-void-black" />
 
-      <main className="flex flex-1 flex-col items-center justify-center gap-6 px-6 text-center">
-        <h2 className="text-3xl sm:text-5xl font-bold">Coming Soon</h2>
-        <p className="max-w-md text-zinc-600 dark:text-zinc-400">
-          This is placeholder content. Real sections — about, work, contact —
-          go here.
-        </p>
-        <div className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-4 sm:grid-cols-3">
-          {["About", "Work", "Contact"].map((label) => (
-            <div
-              key={label}
-              className="rounded-lg border border-zinc-200 p-6 text-sm text-zinc-500 dark:border-zinc-800 dark:text-zinc-400"
-            >
-              {label} placeholder
-            </div>
-          ))}
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 px-6 py-20 text-center sm:px-12">
+        <Image
+          src="/images/mode-logo-primary.png"
+          alt="MØDE"
+          width={140}
+          height={140}
+          priority
+          className="drop-shadow-[0_0_35px_rgba(245,217,10,0.35)]"
+        />
+
+        <div className="flex flex-col items-center gap-4">
+          <h1 className="font-display text-4xl font-bold tracking-[0.08em] text-electric-white sm:text-6xl">
+            ENTER M<span className="text-electric-yellow">Ø</span>DE
+          </h1>
+          <p className="max-w-xl font-display text-sm font-semibold tracking-[0.35em] text-voltage-gold sm:text-base">
+            MORE OPPORTUNITIES DETERMINE EVERYTHING
+          </p>
+          <p className="max-w-md font-body text-sm text-electric-white/70 sm:text-base">
+            One realm. Multiple lanes. Choose your dimension.
+          </p>
+        </div>
+
+        <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {dimensions.map((d) => {
+            const card = (
+              <div
+                className={`group relative flex h-40 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-4 text-center transition-all duration-300 ${
+                  d.locked
+                    ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-60"
+                    : "border-white/10 bg-white/[0.03] hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.06]"
+                }`}
+              >
+                <div
+                  className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                  style={{
+                    background: `radial-gradient(circle at 50% 20%, ${d.accent}33, transparent 70%)`,
+                  }}
+                />
+                <span className="relative font-display text-lg font-bold tracking-[0.12em] text-electric-white sm:text-xl">
+                  {d.name}
+                </span>
+                <span className="relative font-body text-xs text-electric-white/60">
+                  {d.tagline}
+                </span>
+                {d.locked && (
+                  <span className="relative mt-1 rounded-full border border-white/15 px-3 py-1 font-body text-[10px] font-medium tracking-[0.2em] text-electric-white/50">
+                    ACTIVATING SOON
+                  </span>
+                )}
+              </div>
+            );
+
+            return d.locked ? (
+              <div key={d.name} aria-disabled="true">
+                {card}
+              </div>
+            ) : (
+              <Link key={d.name} href={d.href}>
+                {card}
+              </Link>
+            );
+          })}
         </div>
       </main>
 
-      <footer className="px-6 py-6 text-center text-xs text-zinc-400 dark:text-zinc-600">
-        © 2026 Enterm0de
+      <footer className="relative z-10 px-6 py-6 text-center font-body text-xs tracking-[0.2em] text-electric-white/40">
+        © 2026 MØDE — ENTERM0DE.COM
       </footer>
     </div>
   );
