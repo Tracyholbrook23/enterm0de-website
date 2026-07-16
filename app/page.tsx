@@ -61,10 +61,10 @@ export default function Home() {
         <Image
           src="/images/mode-logo-primary.png"
           alt="MØDE"
-          width={140}
-          height={140}
+          width={1536}
+          height={1024}
           priority
-          className="h-24 w-24 drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-36 sm:w-36"
+          className="h-28 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-40 md:h-52 lg:h-60"
         />
 
         <div className="flex flex-col items-center gap-4">
