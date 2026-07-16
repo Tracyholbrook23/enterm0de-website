@@ -11,7 +11,7 @@ type Particle = {
 };
 
 const LINK_DIST = 150;
-const MOUSE_RADIUS = 140;
+const MOUSE_RADIUS = 220;
 const PARTICLE_COUNT = 90;
 
 export default function ElectricField() {
@@ -60,17 +60,24 @@ export default function ElectricField() {
     };
     window.addEventListener("resize", onResize);
 
-    const onMove = (e: MouseEvent) => {
+    // Track the pointer across the whole page, not just the canvas — the
+    // hero text and dimension cards sit on top of it, so listening only on
+    // the canvas would make the effect stop responding under the content.
+    const onMove = (e: MouseEvent | TouchEvent) => {
       const rect = canvas.getBoundingClientRect();
-      mouse.x = e.clientX - rect.left;
-      mouse.y = e.clientY - rect.top;
+      const point = "touches" in e ? e.touches[0] : e;
+      if (!point) return;
+      mouse.x = point.clientX - rect.left;
+      mouse.y = point.clientY - rect.top;
     };
     const onLeave = () => {
       mouse.x = -9999;
       mouse.y = -9999;
     };
-    canvas.addEventListener("mousemove", onMove);
-    canvas.addEventListener("mouseleave", onLeave);
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("touchmove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+    window.addEventListener("touchend", onLeave);
 
     let raf = 0;
     let flashTimer = 0;
@@ -79,6 +86,23 @@ export default function ElectricField() {
     function draw() {
       ctx!.fillStyle = "#050505";
       ctx!.fillRect(0, 0, width, height);
+
+      // Soft glow that follows the cursor, so the background reacting to
+      // the mouse is obvious even before the particles catch up.
+      if (mouse.x > -1000) {
+        const glow = ctx!.createRadialGradient(
+          mouse.x,
+          mouse.y,
+          0,
+          mouse.x,
+          mouse.y,
+          MOUSE_RADIUS * 1.4,
+        );
+        glow.addColorStop(0, "rgba(245, 217, 10, 0.16)");
+        glow.addColorStop(1, "rgba(245, 217, 10, 0)");
+        ctx!.fillStyle = glow;
+        ctx!.fillRect(0, 0, width, height);
+      }
 
       flashTimer -= 1;
       if (flashTimer <= 0 && Math.random() < 0.012) {
@@ -96,8 +120,8 @@ export default function ElectricField() {
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < MOUSE_RADIUS) {
           const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-          p.vx += (dx / (dist || 1)) * force * 0.02;
-          p.vy += (dy / (dist || 1)) * force * 0.02;
+          p.vx += (dx / (dist || 1)) * force * 0.06;
+          p.vy += (dy / (dist || 1)) * force * 0.06;
         }
 
         // gentle continuous jitter so motion never fully settles
@@ -150,8 +174,10 @@ export default function ElectricField() {
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
-      canvas.removeEventListener("mousemove", onMove);
-      canvas.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("touchmove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      window.removeEventListener("touchend", onLeave);
     };
   }, []);
 
