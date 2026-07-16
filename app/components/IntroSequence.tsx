@@ -38,10 +38,10 @@ export default function IntroSequence({
           <Image
             src="/images/mode-logo-primary.png"
             alt="MØDE"
-            width={280}
-            height={280}
+            width={900}
+            height={900}
             priority
-            className="intro-flicker h-44 w-44 sm:h-64 sm:w-64 md:h-72 md:w-72"
+            className="intro-flicker h-[min(78vw,66vh)] w-[min(78vw,66vh)]"
           />
           <span className="intro-tagline font-display text-xs font-semibold tracking-[0.4em] text-voltage-gold">
             ENTERING THE REALM
