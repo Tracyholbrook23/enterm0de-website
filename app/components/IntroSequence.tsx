@@ -13,8 +13,8 @@ export default function IntroSequence({
   const [phase, setPhase] = useState<Phase>("boot");
 
   useEffect(() => {
-    const toReveal = setTimeout(() => setPhase("reveal"), 1900);
-    const toDone = setTimeout(() => setPhase("done"), 2600);
+    const toReveal = setTimeout(() => setPhase("reveal"), 4200);
+    const toDone = setTimeout(() => setPhase("done"), 4900);
     return () => {
       clearTimeout(toReveal);
       clearTimeout(toDone);

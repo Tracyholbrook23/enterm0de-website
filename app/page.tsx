@@ -40,6 +40,13 @@ const dimensions: Dimension[] = [
     locked: true,
     accent: "#e6483c",
   },
+  {
+    name: "BASKETBALL TRAINING",
+    tagline: "Train. Perform. Dominate.",
+    href: "/basketball-training",
+    locked: false,
+    accent: "#a78bfa",
+  },
 ];
 
 export default function Home() {
@@ -72,7 +79,7 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="grid w-full max-w-4xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid w-full max-w-5xl grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {dimensions.map((d) => {
             const card = (
               <div

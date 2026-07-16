@@ -32,6 +32,7 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
   - [~] TRADING — stub page live at `/trading`, real content still needed
   - [x] MØDE PERFORMANCE (locked / "Activating Soon" card on homepage)
   - [x] SENEGAL MARKETPLACE (locked / "Activating Soon" card on homepage)
+  - [~] BASKETBALL TRAINING — added as its own dimension card per Tracy (resolves the earlier site-map mismatch note); stub page live at `/basketball-training`, real content still needed
 - [ ] ABOUT MØDE
 - [ ] THE MOVEMENT
 - [ ] ENTER MØDE (CTA / signup or gateway page — confirm what this actually is with Mo)
@@ -71,7 +72,7 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 - [ ] Just needs a "coming soon" placeholder — confirm locked-page design/copy with Mo
 
 ### Basketball Training
-Note: this was in the original client checklist as a page, but doesn't appear in Mo's site map above — confirm with Mo whether this is folded into another dimension or is its own page.
+Resolved: now its own dimension on the homepage (stub page live at `/basketball-training`).
 - [x] 2 basketball photos + jersey photo received — `public/images/basketball-photo-1.jpg`, `basketball-photo-2.jpg`, `basketball-jersey.jpg`
 - [ ] Program/service descriptions
 - [ ] Pricing and packages
