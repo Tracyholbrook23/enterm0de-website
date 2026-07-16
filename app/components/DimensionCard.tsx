@@ -249,7 +249,6 @@ export default function DimensionCard({
       style={cardStyle}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      onTouchStart={() => setHovered(true)}
     >
       {content}
     </Link>
