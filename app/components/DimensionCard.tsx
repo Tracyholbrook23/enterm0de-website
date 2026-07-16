@@ -9,6 +9,9 @@ export type Dimension = {
   subline?: string;
   href: string;
   locked: boolean;
+  /** Looks locked (dimmed, "Activating Soon") but is still clickable — for a
+   * preview/teaser page rather than the full, finished dimension. */
+  teaser?: boolean;
   accent: string;
   image: string | null;
   index: string;
@@ -44,8 +47,8 @@ export default function DimensionCard({
   i: number;
 }) {
   const [hovered, setHovered] = useState(false);
-  const active = !d.locked;
-  const isHover = active && hovered;
+  const clickable = !d.locked || d.teaser === true;
+  const isHover = clickable && hovered;
 
   const baseBg = d.image
     ? `linear-gradient(180deg, ${rgba(VOID, 0.72)}, ${rgba(VOID, 0.93)}), url(${d.image}) center/cover no-repeat, ${GRAPHITE}`
@@ -73,8 +76,8 @@ export default function DimensionCard({
     overflow: "hidden",
     filter: d.locked ? "saturate(0.35) brightness(0.75)" : "none",
     opacity: d.locked ? 0.75 : 1,
-    cursor: d.locked ? "not-allowed" : "pointer",
-    pointerEvents: d.locked ? "none" : "auto",
+    cursor: clickable ? "pointer" : "not-allowed",
+    pointerEvents: clickable ? "auto" : "none",
     boxShadow: isHover
       ? `0 20px 45px -18px ${rgba(d.accent, 0.55)}, 0 0 0 1px ${rgba(d.accent, 0.15)} inset`
       : "0 0 0 rgba(0,0,0,0)",
@@ -232,7 +235,7 @@ export default function DimensionCard({
     </>
   );
 
-  if (d.locked) {
+  if (!clickable) {
     return (
       <div style={cardStyle} aria-disabled="true">
         {content}

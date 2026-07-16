@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Rajdhani, Montserrat } from "next/font/google";
 import "./globals.css";
+import Nav from "./components/Nav";
+import Footer from "./components/Footer";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -31,7 +33,9 @@ export default function RootLayout({
       className={`${rajdhani.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-void-black text-electric-white">
+        <Nav />
         {children}
+        <Footer />
       </body>
     </html>
   );

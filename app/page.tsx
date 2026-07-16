@@ -27,7 +27,8 @@ const dimensions: Dimension[] = [
     tagline: "Train. Perform. Dominate.",
     subline: "Basketball Training & Performance",
     href: "/basketball-training",
-    locked: false,
+    locked: true,
+    teaser: true,
     accent: "#f5a623",
     image: "/images/basketball-photo-1.jpg",
     index: "03",
@@ -87,10 +88,6 @@ export default function Home() {
             ))}
           </div>
         </main>
-
-        <footer className="relative z-10 px-6 py-6 text-center font-body text-xs tracking-[0.2em] text-electric-white/40">
-          © 2026 MØDE — ENTERM0DE.COM
-        </footer>
       </div>
     </IntroSequence>
   );

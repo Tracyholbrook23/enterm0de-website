@@ -30,12 +30,13 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 - [~] DIMENSIONS grid — redesigned per client design handoff (`design_handoff_homepage_cards/`, since deleted after implementing) to 4 cards with photo backgrounds, accent-colored top bars, index numbers, and hover states:
   - [~] 1HOUSE — card uses `1houselogo.jpeg` background; stub page live at `/1house`, real content still needed
   - [~] TRADING — card uses `trading-chart-1.png` background; stub page live at `/trading`, real content still needed
-  - [~] MØDE PERFORMANCE — **confirmed via design handoff: this IS the Basketball Training realm**, not a separate thing (resolves the earlier open question). Card uses `basketball-photo-1.jpg` background, subline "Basketball Training & Performance", links to `/basketball-training`. Real content still needed.
-  - [ ] SENEGAL MARKETPLACE — still locked/"Activating Soon", no photo yet (placeholder gradient card)
+  - [x] MØDE PERFORMANCE — **confirmed: this IS the Basketball Training realm.** Per Tracy's direction, this is now locked-but-clickable: card looks locked ("Activating Soon", dimmed) like Senegal but still links through to a real teaser page at `/basketball-training` with photos + short blurb + "full experience launching soon" messaging.
+  - [ ] SENEGAL MARKETPLACE — still fully locked/"Activating Soon", non-clickable, no photo yet (placeholder gradient card)
+- [x] Global nav + footer — `Nav.tsx`/`Footer.tsx` wired into `app/layout.tsx`, shared across every page (logo home-link, links to 1House/Trading/Performance, Senegal shown but non-clickable, Contact mailto, mobile hamburger menu). Fixes the earlier "every page is an island" gap.
 - [ ] ABOUT MØDE
 - [ ] THE MOVEMENT
 - [ ] ENTER MØDE (CTA / signup or gateway page — confirm what this actually is with Mo)
-- [ ] CONTACT (Calendly embed)
+- [ ] CONTACT (Calendly embed) — nav currently links to a `mailto:` as a stopgap until a real Contact page/Calendly embed exists
 
 ## 3. Page-by-Page Content Status
 
@@ -65,11 +66,12 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 - [ ] Pricing/membership tiers
 
 ### MØDE Performance = Basketball Training (merged, confirmed)
-This is the same dimension — the homepage card is labeled "MØDE Performance" with subline "Basketball Training & Performance" and links to `/basketball-training`. Stub page live.
-- [x] 2 basketball photos + jersey photo received — `public/images/basketball-photo-1.jpg`, `basketball-photo-2.jpg`, `basketball-jersey.jpg`
+This is the same dimension — the homepage card is labeled "MØDE Performance" with subline "Basketball Training & Performance" and links to `/basketball-training`. Locked-but-clickable teaser page is live: shows the 3 photos, a short "Train. Perform. Dominate." blurb, and "full experience launching soon" — not the final page.
+- [x] 2 basketball photos + jersey photo received and shown on the teaser page — `public/images/basketball-photo-1.jpg`, `basketball-photo-2.jpg`, `basketball-jersey.jpg`
 - [ ] Program/service descriptions
 - [ ] Pricing and packages
 - [ ] Schedule/booking requirements
+- [ ] Unlock (remove `teaser`/`locked` flags in `app/page.tsx`) once real content above is ready
 
 ### Senegal Marketplace (locked/coming soon)
 - [ ] Just needs a "coming soon" placeholder — confirm locked-page design/copy with Mo
