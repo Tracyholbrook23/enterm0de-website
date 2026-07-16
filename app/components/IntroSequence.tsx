@@ -13,8 +13,8 @@ export default function IntroSequence({
   const [phase, setPhase] = useState<Phase>("boot");
 
   useEffect(() => {
-    const toReveal = setTimeout(() => setPhase("reveal"), 1400);
-    const toDone = setTimeout(() => setPhase("done"), 2100);
+    const toReveal = setTimeout(() => setPhase("reveal"), 1900);
+    const toDone = setTimeout(() => setPhase("done"), 2600);
     return () => {
       clearTimeout(toReveal);
       clearTimeout(toDone);
@@ -38,10 +38,10 @@ export default function IntroSequence({
           <Image
             src="/images/mode-logo-primary.png"
             alt="MØDE"
-            width={110}
-            height={110}
+            width={280}
+            height={280}
             priority
-            className="intro-flicker"
+            className="intro-flicker h-44 w-44 sm:h-64 sm:w-64 md:h-72 md:w-72"
           />
           <span className="intro-tagline font-display text-xs font-semibold tracking-[0.4em] text-voltage-gold">
             ENTERING THE REALM
