@@ -6,7 +6,14 @@ import ElectricField from "./ElectricField";
 
 type Phase = "boot" | "reveal" | "done";
 
-const SESSION_KEY = "mode-intro-seen";
+// Module-scoped (in-memory) flag — NOT sessionStorage. This only resets when
+// the browser actually reloads/re-fetches the page (real page load or a
+// manual refresh, which re-runs this module from scratch). It survives
+// client-side <Link> navigation to a dimension and back to "/", since that
+// doesn't reload the JS. sessionStorage would have been wrong here: it
+// persists across a manual refresh too, so the intro would only ever play
+// once until the tab was closed — which isn't what we want.
+let hasPlayedIntro = false;
 
 export default function IntroSequence({
   children,
@@ -16,15 +23,11 @@ export default function IntroSequence({
   const [phase, setPhase] = useState<Phase>("boot");
 
   useEffect(() => {
-    // Only play the intro once per browser session — the first time the
-    // site is actually loaded. Navigating to a dimension and back to "/"
-    // remounts this component, so without this check it would replay
-    // every single time instead of just on the real first load.
-    if (sessionStorage.getItem(SESSION_KEY)) {
+    if (hasPlayedIntro) {
       const toDone = setTimeout(() => setPhase("done"), 0);
       return () => clearTimeout(toDone);
     }
-    sessionStorage.setItem(SESSION_KEY, "1");
+    hasPlayedIntro = true;
 
     const toReveal = setTimeout(() => setPhase("reveal"), 3300);
     const toDone = setTimeout(() => setPhase("done"), 4000);

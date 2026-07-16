@@ -27,6 +27,13 @@ const dimensions: Dimension[] = [
     accent: "#22d3ee",
   },
   {
+    name: "BASKETBALL TRAINING",
+    tagline: "Train. Perform. Dominate.",
+    href: "/basketball-training",
+    locked: false,
+    accent: "#a78bfa",
+  },
+  {
     name: "MØDE PERFORMANCE",
     tagline: "The Performance Realm",
     href: "#",
@@ -39,13 +46,6 @@ const dimensions: Dimension[] = [
     href: "#",
     locked: true,
     accent: "#e6483c",
-  },
-  {
-    name: "BASKETBALL TRAINING",
-    tagline: "Train. Perform. Dominate.",
-    href: "/basketball-training",
-    locked: false,
-    accent: "#a78bfa",
   },
 ];
 
