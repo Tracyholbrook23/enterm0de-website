@@ -60,10 +60,7 @@ export default function TradingPage() {
         journey.
       </p>
 
-      <blockquote
-        className="max-w-xl rounded-2xl border px-6 py-6 font-body text-sm italic leading-relaxed text-electric-white/85 sm:text-base"
-        style={{ borderColor: `${ACCENT}44`, background: `${ACCENT}0d` }}
-      >
+      <blockquote className="max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-6 font-body text-sm italic leading-relaxed text-electric-white/85 sm:text-base">
         &ldquo;I&rsquo;m not here to pretend I know everything. I&rsquo;m a
         student of the game, learning from people operating at levels I
         aspire to reach. MØDE Trading is where I document that journey and

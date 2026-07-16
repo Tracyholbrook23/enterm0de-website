@@ -81,7 +81,7 @@ export default function AboutPage() {
         ))}
       </div>
 
-      <blockquote className="max-w-xl rounded-2xl border border-voltage-gold/30 bg-voltage-gold/5 px-6 py-6 font-body text-sm italic leading-relaxed text-electric-white/85 sm:text-base">
+      <blockquote className="max-w-xl rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-6 font-body text-sm italic leading-relaxed text-electric-white/85 sm:text-base">
         This is the person behind the realm.
         <br />
         This is MØDE. ⚡

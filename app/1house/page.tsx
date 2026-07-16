@@ -119,8 +119,7 @@ export default function OneHousePage() {
           {PRICING.map((tier) => (
             <div
               key={tier.price}
-              className="rounded-2xl border px-6 py-8"
-              style={{ borderColor: `${ACCENT}44`, background: `${ACCENT}0d` }}
+              className="rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-8"
             >
               <span className="font-display text-3xl font-bold text-electric-white">
                 {tier.price}
