@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Script from "next/script";
 
 const CHANNELS = [
   {
@@ -50,9 +51,20 @@ export default function ContactPage() {
         ))}
       </div>
 
-      <p className="max-w-md font-body text-xs tracking-wide text-electric-white/40">
-        Book-a-call scheduling is launching soon.
-      </p>
+      <div className="w-full max-w-2xl">
+        <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
+          BOOK A CALL
+        </h2>
+        <div
+          className="calendly-inline-widget overflow-hidden rounded-2xl border border-white/10"
+          data-url="https://calendly.com/moniang192"
+          style={{ minWidth: "280px", height: "700px" }}
+        />
+        <Script
+          src="https://assets.calendly.com/assets/external/widget.js"
+          strategy="lazyOnload"
+        />
+      </div>
 
       <Link
         href="/"

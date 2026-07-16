@@ -9,6 +9,7 @@ const LINKS: { name: string; href: string; locked?: boolean }[] = [
   { name: "TRADING", href: "/trading" },
   { name: "PERFORMANCE", href: "/basketball-training" },
   { name: "SENEGAL", href: "#", locked: true },
+  { name: "ABOUT", href: "/about" },
 ];
 
 export default function Nav() {
