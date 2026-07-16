@@ -51,14 +51,14 @@ export default function ContactPage() {
         ))}
       </div>
 
-      <div className="w-full max-w-2xl">
+      <div className="w-full max-w-xl">
         <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
           BOOK A CALL
         </h2>
         <div
           className="calendly-inline-widget overflow-hidden rounded-2xl border border-white/10"
-          data-url="https://calendly.com/moniang192"
-          style={{ minWidth: "280px", height: "700px" }}
+          data-url="https://calendly.com/moniang192?hide_gdpr_banner=1&background_color=050505&text_color=f5f5f5&primary_color=d9a900"
+          style={{ minWidth: "280px", height: "430px" }}
         />
         <Script
           src="https://assets.calendly.com/assets/external/widget.js"
