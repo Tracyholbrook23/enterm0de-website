@@ -1,5 +1,4 @@
 import Link from "next/link";
-import Script from "next/script";
 
 const CHANNELS = [
   {
@@ -22,6 +21,12 @@ const CHANNELS = [
     detail: "414-865-1527",
     href: "tel:+14148651527",
   },
+  {
+    label: "BOOK A CALL",
+    detail: "30 Minutes with Mo",
+    href: "https://calendly.com/moniang192",
+    external: true,
+  },
 ];
 
 export default function ContactPage() {
@@ -39,7 +44,9 @@ export default function ContactPage() {
           <a
             key={c.label}
             href={c.href}
-            className="group flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-voltage-gold/50 hover:bg-white/[0.06]"
+            target={c.external ? "_blank" : undefined}
+            rel={c.external ? "noopener noreferrer" : undefined}
+            className={`group flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-voltage-gold/50 hover:bg-white/[0.06] ${c.external ? "sm:col-span-2" : ""}`}
           >
             <span className="font-body text-[11px] font-medium tracking-[0.25em] text-voltage-gold">
               {c.label}
@@ -49,21 +56,6 @@ export default function ContactPage() {
             </span>
           </a>
         ))}
-      </div>
-
-      <div className="w-full max-w-xl">
-        <h2 className="mb-5 font-display text-lg font-bold tracking-[0.15em] text-electric-white sm:text-xl">
-          BOOK A CALL
-        </h2>
-        <div
-          className="calendly-inline-widget overflow-hidden rounded-2xl border border-white/10"
-          data-url="https://calendly.com/moniang192?hide_gdpr_banner=1&background_color=050505&text_color=f5f5f5&primary_color=d9a900"
-          style={{ minWidth: "280px", height: "430px" }}
-        />
-        <Script
-          src="https://assets.calendly.com/assets/external/widget.js"
-          strategy="lazyOnload"
-        />
       </div>
 
       <Link
