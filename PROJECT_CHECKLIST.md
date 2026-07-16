@@ -1,7 +1,7 @@
 # MØDE Website — Master Project Checklist
 
 Client: Mo Niang (MØDE) · Builder: Tracy Holbrook
-Last updated: 2026-07-16 (end of session — all changes below are committed and pushed to `main`, live on Vercel)
+Last updated: 2026-07-16, later session (end of session — all changes below are committed and pushed to `main`, live on Vercel)
 
 > **New chat starting here?** Read this doc, then jump straight to "Next up" near the bottom — that's the current punch list. Everything marked `[x]` above it is live on the site already, no need to re-verify unless something looks broken.
 
@@ -121,6 +121,8 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - YouTube (not in his official list but linked in doc): **M0DE Global** — https://youtube.com/@m0deglobal
 - [x] Standard social icon links (Instagram, Facebook, TikTok, X, YouTube) — live in the footer on every page, linking out to the confirmed accounts
 - [x] **Live Instagram feed embedded on the homepage** — built using SnapWidget (free tier), connected to Mo's personal account **@m0.niang** per his direction. Widget embed live below the dimension grid on the homepage (`app/components/InstagramFeed.tsx`). Refreshes ~every 15 min (free-tier limit) rather than instantly — fine for this use case. If @m0.niang is private, Mo will need to make it public (or Business/Creator) for the widget to pull posts.
+  - Component renders the widget at its native SnapWidget size (480×160) inside a `ResizeObserver`-driven CSS `transform: scale()` wrapper, so it visually resizes to fit any container width without distorting SnapWidget's own internal layout (stretching the iframe's own width/height directly was tried first and warped the internal proportions).
+  - **Known cosmetic issue, investigated and accepted as-is (2026-07-16):** there's a small gap (~12% of the widget's height) below the photo row. Confirmed via direct testing (embedding the widget at its exact native 480×160 size, unstretched) that this gap is baked into SnapWidget's own free-tier embed itself, not caused by our code — most likely reserved space for their "Powered by SnapWidget" attribution link, which just isn't very visible against the site's dark theme. Decision: leave as-is, not worth more engineering time on a third-party widget's fixed branding space. If it bothers Mo later, options are (a) check the SnapWidget dashboard for a "compact"/caption-off layout that might shrink it, or (b) upgrade to a paid SnapWidget plan, which may remove the attribution space.
 - [x] Brand voice/tone guide captured above (Section 1)
 - [ ] A handful of specific Instagram Reel links were given as potential proof/social content (1House trial, Educon 2026, "Hooping in Dallas," etc.) — worth reviewing for use as embedded testimonials/social proof later
 
