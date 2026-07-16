@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About MØDE",
+  description:
+    "The person behind the realm — Mo Niang's story, from Baltimore to Senegal to Milwaukee, basketball to trading to entrepreneurship.",
+};
 
 const PRINCIPLES = [
   "Different environments change perspective.",

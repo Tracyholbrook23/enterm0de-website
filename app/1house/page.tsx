@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "1House — The Opportunity Realm",
+  description:
+    "An interactive streaming and community platform covering financial markets, business strategy, e-commerce, real estate, credit, culinary, and sports education.",
+};
 
 const LANES = [
   "Financial Markets",

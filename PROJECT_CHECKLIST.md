@@ -17,11 +17,11 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 
 ## 1. Brand Assets — Status
 
-- [x] Logo (primary gold wordmark/icon) — `public/images/mode-logo-primary.png`
-- [x] Logo (2.0 alt version) — `public/images/mode-logo-alt.png`
+- [x] Logo (primary gold wordmark/icon) — `public/images/mode-logo-primary.png` (compressed 2.3MB → 204KB)
+- [x] Logo (2.0 alt version) — `public/images/mode-logo-alt.png` (compressed 2.3MB → 142KB). **Correction: this IS the icon-only mark** (a compact "MØ" monogram with the lightning slash) — it just hadn't been recognized as such before. Now used for the favicon and a small mark in the footer (`public/images/mode-mark.png`, cropped from it).
 - [x] 1House logo — official green circular 1HOUSE logo provided in Mo's doc; confirm `public/images/1houselogo.jpeg` is that exact file (it was pulled from the design handoff, not directly from this doc — double check it's current)
 - [ ] Vector logo source files (.ai/.eps/.svg) — only raster PNGs received so far; ask Mo for source files if a designer has them
-- [ ] Logo variations (flat gold / white / black icon-only) — guidelines call for these, not yet received as separate files
+- [~] Logo variations (flat gold / white / black icon-only) — the gold icon-only version turned out to already exist (`mode-logo-alt.png`, see above). White/black variations still not received.
 - [x] Brand color palette (hex codes confirmed)
   - Void Black `#050505` · Electric MØDE Yellow `#F5D90A` · Voltage Gold `#D9A900` · Electric White `#F5F5F5` · Graphite `#171717`
   - Realm accents: 1House Green, Trading Blue/Cyan, Performance Orange/Amber, Senegal Red (exact hex TBD — using placeholder hexes in code right now)
@@ -41,8 +41,8 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - [~] MØDE PERFORMANCE — confirmed this IS Basketball Training. **⚠️ Flag: Mo's own doc says this realm should be a simple locked "Coming Soon" placeholder only, nothing else, until unlocked.** Current build (per Tracy's direction) shows the card fully unlocked/active and links to a teaser page with real photos. This is a deliberate deviation from Mo's original brief — worth a quick confirm with Mo/Tracy that showing photos early is fine, since his doc explicitly says "hold until unlocked."
   - [ ] SENEGAL MARKETPLACE — locked/"Activating Soon", no photo yet. **Note: Mo's doc says "we already have a full pricing structure and product mockup ready from earlier in this conversation"** (a conversation we don't have access to) — ask Mo for that pricing/mockup doc directly.
 - [x] Global nav + footer — shared across every page
-- [x] CONTACT — page live at `/contact` with all channels; Calendly embed still pending from Mo
-- [ ] ABOUT MØDE — content 100% ready (full bio), not yet built
+- [x] CONTACT — page live at `/contact` with all channels + a "Book a Call" button linking to Calendly
+- [x] ABOUT MØDE — full bio + headshot live at `/about`
 - [ ] THE MOVEMENT — no content identified for this yet, unclear what it is — ask Mo
 - [ ] ENTER MØDE — unclear if this is a CTA/gateway page or just the "Enter MØDE" hero action on the homepage — ask Mo to clarify
 
@@ -52,9 +52,9 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Hero copy, dimension grid, background — done
 
 ### About MØDE
-- [x] Full bio copy ready to use as-is
-- [~] Mo headshot/photo — have basketball + trading-desk photos, no formal headshot yet
-- [ ] Build About page layout
+- [x] Full bio copy live (pulled from Mo's Drive doc)
+- [x] Mo headshot — professional photo received, converted from HEIC, live on the page
+- [x] About page layout built at `/about`
 
 ### 1House — MUCH more ready than previously tracked
 - [x] Business/brand overview — full description ready ("interactive streaming and community platform...")
@@ -70,7 +70,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Full page copy drafted (multiple versions in Mo's doc) — "MØDE Trading / The Market Dimension," "Learn With Mo. Grow With The Community," "Come Be a Student With Me" quote, CTA "Enter The Market Dimension," "Learn. Study. Execute. Evolve." — pull exact copy from Reference and Specs doc
 - [x] Legal risk disclaimer drafted — ready to use (trading involves risk, no personalized advice, past performance ≠ future results)
 - [x] FAQ — 4 Q&As ready (not financial advice, what Mo trades = Gold/XAUUSD, can't copy trades, how it differs from 1House trading rooms)
-- [x] 2 chart/discipline graphics — `public/images/trading-chart-1.png`, `trading-chart-2.png`
+- [x] 2 chart/discipline graphics — `public/images/trading-chart-1.jpg`, `trading-chart-2.jpg` (converted from PNG + compressed, ~2-3MB → ~75-98KB each)
 - [ ] Trading desk photo of Mo — confirmed exists, not yet downloaded into repo
 - [ ] Performance data/track record — Mo flagged this as risky to publish (regulatory exposure) — recommend NOT publishing specific results
 - [ ] Educational content/courses — not built yet
@@ -94,16 +94,16 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 
 ### Contact
 - [x] Contact page live at `/contact` with all 4 channels
-- [ ] Calendly embed/link from Mo — page currently says "launching soon"
+- [x] Calendly link received from Mo (`calendly.com/moniang192`) — live as a "Book a Call" button matching the other contact cards
 
-## 4. Legal & Compliance — mostly drafted, needs review before publishing
+## 4. Legal & Compliance — built as real routes, needs review before publishing
 
-- [x] **Privacy Policy — fully drafted** in Mo's doc (covers info collected, third-party services used: Stripe, Shopify, Klaviyo, Google Analytics/Meta Pixel, Calendly/Acuity, 1House referral disclosure, user rights, data security, children's privacy)
-- [x] **Terms of Service — fully drafted** (covers all 4 verticals, 18+ eligibility, no financial advice, no guaranteed results, mentorship billing/cancellation terms, 1House referral disclosure, IP, liability, governing law = Texas)
-- [x] **Cookie Policy — fully drafted** (necessary/analytics/marketing cookie categories, consent banner note for EU/UK visitors)
+- [x] **Privacy Policy — live at `/privacy`**, linked in footer (covers info collected, third-party services used: Stripe, Shopify, Klaviyo, Google Analytics/Meta Pixel, Calendly, 1House referral disclosure, user rights, data security, children's privacy). Page carries a visible note that it hasn't been attorney-reviewed yet.
+- [x] **Terms of Service — live at `/terms`**, linked in footer (covers all 4 verticals, 18+ eligibility, no financial advice, no guaranteed results, mentorship billing/cancellation terms, 1House referral disclosure, IP, liability, governing law = Texas). Refund-window bullet left as "still being finalized" since Mo hasn't decided.
+- [x] **Cookie Policy — live at `/cookies`**, linked in footer (necessary/analytics/marketing cookie categories, consent banner note for EU/UK visitors)
 - [x] Trading risk disclaimer — drafted, ready to use
 - [x] 1House affiliate disclosure — drafted, ready to use
-- [ ] **Mo's own note: have an actual attorney review Privacy Policy / TOS / Cookie Policy before publishing** — given affiliate income + e-commerce + trading content all on one site, this is worth the small cost. Flag this to Mo directly.
+- [ ] **Mo's own note: have an actual attorney review Privacy Policy / TOS / Cookie Policy before publishing** — given affiliate income + e-commerce + trading content all on one site, this is worth the small cost. Flag this to Mo directly. Pages are live but visibly marked as unreviewed drafts in the meantime.
 - [ ] Return/Refund Policy — needed once Senegal store is live; draft in advance
 - [ ] Business registration/EIN — Mo is setting up "M0DE Holdings LLC," EIN not yet confirmed
 - [ ] Copyright/trademark — not addressed yet; worth discussing trademark filing for the MØDE name/mark
@@ -117,8 +117,8 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - TikTok: **@enter.m0de** — https://www.tiktok.com/@enter.m0de
   - X: **@enter_m0de** — https://x.com/enter_m0de
   - YouTube (not in his official list but linked in doc): **M0DE Global** — https://youtube.com/@m0deglobal
-- [ ] Add standard social icon links (all 5-6 platforms) — not yet built anywhere on the site
-- [ ] **Embed a live Instagram feed on the homepage** — explicitly requested, not yet built
+- [x] Standard social icon links (Instagram, Facebook, TikTok, X, YouTube) — live in the footer on every page, linking out to the confirmed accounts
+- [ ] **Embed a live Instagram feed on the homepage** — explicitly requested, not yet built. Note: a true live feed needs Instagram API access (Meta app + access token tied to Mo's IG Business account) or a paid third-party embed service — this is a credentials/access blocker, not just a dev task. Icons linking out are live in the meantime.
 - [x] Brand voice/tone guide captured above (Section 1)
 - [ ] A handful of specific Instagram Reel links were given as potential proof/social content (1House trial, Educon 2026, "Hooping in Dallas," etc.) — worth reviewing for use as embedded testimonials/social proof later
 
@@ -127,12 +127,15 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Global layout: nav, footer, logo, fonts (Rajdhani/Montserrat) wired into Next.js
 - [x] Color system set up as Tailwind/CSS variables from the confirmed palette
 - [~] Responsive design pass (mobile/tablet/desktop) — done on every page built so far; keep enforcing on new pages
-- [ ] Image optimization (current PNGs are 2-3MB — compress before shipping)
-- [x] Contact page live (Calendly embed still pending)
-- [ ] Analytics — Mo's doc recommends **Google Analytics + Meta Pixel** at minimum (for 1House referral conversion + paid social tracking)
-- [ ] SEO basics: meta titles/descriptions, **favicon** (still the default Next.js icon — needs to be exported from the MØDE mark), OpenGraph image
-- [ ] Social links + Instagram feed embed (see Section 5)
-- [x] Hosting — Tracy already has a Vercel account; not yet connected to this repo. Mo's doc says he hasn't decided on hosting and to "ask Tracy for her recommendation" given Shopify integration needs — Vercel + Shopify is a normal combo, fine to recommend.
+- [x] Image optimization — headshot (2.3MB → 152KB), both logos (2.3MB → ~150-200KB each), both trading charts (1.9-3.1MB → 75-98KB each, converted PNG → JPG)
+- [x] Contact page live with Book a Call button
+- [x] Analytics — GA4 + Meta Pixel scaffolding wired into the root layout (`app/components/Analytics.tsx`), reading IDs from `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_META_PIXEL_ID` env vars (see `.env.example`). **Nothing actually tracks yet — these env vars aren't set.** Need real GA4 Measurement ID + Meta Pixel ID (from whoever owns/creates those accounts) added in Vercel env vars to go live.
+- [x] Favicon — rebuilt using the actual icon-only mark (`mode-logo-alt.png`, cropped) instead of the earlier cropped-from-wordmark placeholder. Still worth swapping for a vector version if Mo's designer provides one.
+- [x] SEO basics — per-page meta titles/descriptions on every route (About, 1House, Trading, Performance, Contact, Privacy, Terms, Cookies), OpenGraph + Twitter card image generated from the logo, `metadataBase` set to enterm0de.com
+- [x] Social links — icon row in the footer (see Section 5). Instagram feed embed still needs API access, see Section 5.
+- [x] Hosting — connected to Vercel; commits pushed to `main` auto-deploy.
+- [x] Intro loading screen — added a pure-CSS fallback so it can't block the site if JS is slow to load (auto-clears after 6s regardless of JS state)
+- [x] Footer now carries the MØDE mark, social icons, and links to Privacy/Terms/Cookies on every page
 - [ ] Email marketing — Mo's doc recommends **Klaviyo over Mailchimp** specifically for native Shopify integration (Senegal store)
 - [ ] Payment gateway — Stripe is the likely default per Mo's doc (pairs with Shopify)
 
@@ -148,23 +151,22 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 ---
 
 ## Next up (pick up here in a new session)
-- About MØDE page — bio copy is ready, layout not built yet
-- Legal pages as real routes (Privacy Policy / TOS / Cookie Policy) — copy is drafted, needs attorney review flagged to Mo before publishing
-- Social icon links + live Instagram feed embed on homepage
-- Favicon replacement, image compression, SEO meta tags
-- Connect Vercel to this repo for deployment
+- Get real GA4 + Meta Pixel IDs and add them as env vars in Vercel — the code is ready, just needs the IDs (see Section 6)
+- Live Instagram feed embed on homepage — needs Instagram API access/credentials from Mo, not just dev time (see Section 5)
 - Resolve MØDE Performance lock/unlock conflict with Mo (see Section 2 flag)
 - Request Senegal Marketplace pricing/mockup from Mo
 - Download Mo's trading desk photo into the repo (confirmed exists, not yet pulled in)
+- Get Privacy/TOS/Cookie pages attorney-reviewed, and get Mo's decision on the mentorship refund window
+- White/black icon-only logo variations from Mo/designer (gold version already found and in use)
 
 ## Outstanding — waiting on Mo
 1. Rest of the 1House FAQ follow-up (which specific skills/industries visitors are interested in — Mo asked to be looped in, not really a doc gap)
-2. Vector logo files + color/white/black variations (if available)
-3. Formal headshot photo
+2. Vector logo files + color/white/black variations (if available) — needed to replace the placeholder favicon with a real icon-only mark
+3. ~~Formal headshot photo~~ — received, live on About page
 4. **Confirm: is it OK for MØDE Performance to show real photos on a teaser page, given his doc says to keep it a bare locked placeholder until unlocked?**
 5. **The Senegal Marketplace pricing structure + product mockup he references as already existing somewhere**
 6. EIN confirmation for M0DE Holdings LLC
 7. Refund policy specifics (his TOS draft has a `[TBD]` on mentorship refund window)
 8. Actual downloadable photo/video files (asset list exists — hero portrait, business, trading desk, basketball action, 1House/community, travel, Senegal/culture, candid, cinematic — 9 categories — plus 5 video clip types) — currently only have links/a handful of files, not the full shot list
-9. Calendly link, hosting/domain access, stock photo/video subscription info (if any)
+9. ~~Calendly link~~ — received, live on Contact page. Still need: hosting/domain access, stock photo/video subscription info (if any)
 10. Attorney review of Privacy Policy / TOS / Cookie Policy before these go live

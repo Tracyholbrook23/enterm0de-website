@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "MØDE Trading — The Market Realm",
+  description:
+    "Mo Niang's personal Gold/XAUUSD trading journey — discipline, strategy, and market education. Not financial advice.",
+};
 
 const FOCUS_AREAS = [
   "Market education and analysis",
@@ -90,7 +97,7 @@ export default function TradingPage() {
       <div className="grid w-full max-w-2xl grid-cols-2 gap-4">
         <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10">
           <Image
-            src="/images/trading-chart-1.png"
+            src="/images/trading-chart-1.jpg"
             alt="MØDE Trading chart"
             fill
             sizes="(max-width: 640px) 45vw, 340px"
@@ -99,7 +106,7 @@ export default function TradingPage() {
         </div>
         <div className="relative aspect-video overflow-hidden rounded-xl border border-white/10">
           <Image
-            src="/images/trading-chart-2.png"
+            src="/images/trading-chart-2.jpg"
             alt="MØDE Trading chart"
             fill
             sizes="(max-width: 640px) 45vw, 340px"

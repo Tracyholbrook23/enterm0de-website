@@ -3,6 +3,7 @@ import { Rajdhani, Montserrat } from "next/font/google";
 import "./globals.css";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
+import Analytics from "./components/Analytics";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -17,9 +18,27 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "MØDE — Enter the Realm",
+  metadataBase: new URL("https://enterm0de.com"),
+  title: {
+    default: "MØDE — Enter the Realm",
+    template: "%s | MØDE",
+  },
   description:
     "MØDE: More Opportunities Determine Everything. One realm. Multiple lanes. Choose your dimension.",
+  openGraph: {
+    title: "MØDE — Enter the Realm",
+    description:
+      "MØDE: More Opportunities Determine Everything. One realm. Multiple lanes. Choose your dimension.",
+    url: "https://enterm0de.com",
+    siteName: "MØDE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MØDE — Enter the Realm",
+    description:
+      "MØDE: More Opportunities Determine Everything. One realm. Multiple lanes. Choose your dimension.",
+  },
 };
 
 export default function RootLayout({
@@ -33,6 +52,7 @@ export default function RootLayout({
       className={`${rajdhani.variable} ${montserrat.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-void-black text-electric-white">
+        <Analytics />
         <Nav />
         {children}
         <Footer />

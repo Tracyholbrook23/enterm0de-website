@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "MØDE Performance — The Performance Realm",
+  description:
+    "Basketball training and performance coaching from Mo Niang. Coming soon.",
+};
 
 const PREVIEW_IMAGES = [
   { src: "/images/basketball-photo-1.jpg", alt: "MØDE Performance training" },

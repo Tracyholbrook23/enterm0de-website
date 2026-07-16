@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with MØDE — general inquiries, direct to Mo, support, or book a call.",
+};
 
 const CHANNELS = [
   {
