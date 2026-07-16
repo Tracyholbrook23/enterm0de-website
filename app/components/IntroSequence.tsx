@@ -47,7 +47,7 @@ export default function IntroSequence({
           type="button"
           onClick={skip}
           aria-label="Skip intro"
-          className={`fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 overflow-hidden bg-void-black transition-opacity duration-700 ease-out ${
+          className={`intro-safety-net fixed inset-0 z-50 flex flex-col items-center justify-center gap-6 overflow-hidden bg-void-black transition-opacity duration-700 ease-out ${
             phase === "reveal" ? "opacity-0" : "opacity-100"
           }`}
         >

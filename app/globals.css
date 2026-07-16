@@ -167,3 +167,25 @@ body {
     transform: translateY(0);
   }
 }
+
+/* Safety net for the intro overlay: the normal fade-out is driven by JS
+   timers, which requires JS to have loaded and hydrated. If that's slow or
+   fails (bad connection, etc.), this pure-CSS animation guarantees the
+   overlay stops blocking taps/clicks and disappears on its own after 6s,
+   regardless of JS state. In the normal (JS-working) path, the overlay is
+   already unmounted well before 6s, so this never has a visible effect. */
+@keyframes intro-safety-fade {
+  0%,
+  92% {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  100% {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+.intro-safety-net {
+  animation: intro-safety-fade 6s ease-out forwards;
+}
