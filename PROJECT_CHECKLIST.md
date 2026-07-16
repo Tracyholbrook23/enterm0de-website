@@ -26,13 +26,12 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 
 ## 2. Site Map (per Mo's direction)
 
-- [x] THE REALM (homepage) — new interactive hero live: logo, tagline, mouse-reactive electric particle background, Choose Your Dimension card grid (removed old password gate/Coming Soon placeholder)
-- [~] DIMENSIONS, linking to:
-  - [~] 1HOUSE — stub page live at `/1house`, real content still needed
-  - [~] TRADING — stub page live at `/trading`, real content still needed
-  - [x] MØDE PERFORMANCE (locked / "Activating Soon" card on homepage)
-  - [x] SENEGAL MARKETPLACE (locked / "Activating Soon" card on homepage)
-  - [~] BASKETBALL TRAINING — added as its own dimension card per Tracy (resolves the earlier site-map mismatch note); stub page live at `/basketball-training`, real content still needed
+- [x] THE REALM (homepage) — interactive hero live: logo, tagline, mouse-reactive electric particle background with lightning strikes, Choose Your Dimension card grid (removed old password gate/Coming Soon placeholder)
+- [~] DIMENSIONS grid — redesigned per client design handoff (`design_handoff_homepage_cards/`, since deleted after implementing) to 4 cards with photo backgrounds, accent-colored top bars, index numbers, and hover states:
+  - [~] 1HOUSE — card uses `1houselogo.jpeg` background; stub page live at `/1house`, real content still needed
+  - [~] TRADING — card uses `trading-chart-1.png` background; stub page live at `/trading`, real content still needed
+  - [~] MØDE PERFORMANCE — **confirmed via design handoff: this IS the Basketball Training realm**, not a separate thing (resolves the earlier open question). Card uses `basketball-photo-1.jpg` background, subline "Basketball Training & Performance", links to `/basketball-training`. Real content still needed.
+  - [ ] SENEGAL MARKETPLACE — still locked/"Activating Soon", no photo yet (placeholder gradient card)
 - [ ] ABOUT MØDE
 - [ ] THE MOVEMENT
 - [ ] ENTER MØDE (CTA / signup or gateway page — confirm what this actually is with Mo)
@@ -65,18 +64,16 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 - [ ] Performance data / track record (if to be shown)
 - [ ] Pricing/membership tiers
 
-### MØDE Performance (locked/coming soon)
-- [ ] Just needs a "coming soon" placeholder — confirm locked-page design/copy with Mo
-
-### Senegal Marketplace (locked/coming soon)
-- [ ] Just needs a "coming soon" placeholder — confirm locked-page design/copy with Mo
-
-### Basketball Training
-Resolved: now its own dimension on the homepage (stub page live at `/basketball-training`).
+### MØDE Performance = Basketball Training (merged, confirmed)
+This is the same dimension — the homepage card is labeled "MØDE Performance" with subline "Basketball Training & Performance" and links to `/basketball-training`. Stub page live.
 - [x] 2 basketball photos + jersey photo received — `public/images/basketball-photo-1.jpg`, `basketball-photo-2.jpg`, `basketball-jersey.jpg`
 - [ ] Program/service descriptions
 - [ ] Pricing and packages
 - [ ] Schedule/booking requirements
+
+### Senegal Marketplace (locked/coming soon)
+- [ ] Just needs a "coming soon" placeholder — confirm locked-page design/copy with Mo
+- [ ] Real photo needed for the homepage card (currently a gradient placeholder)
 
 ### African Apparel Store / Senegal Marketplace
 - [ ] Product catalog, photography, pricing — none received yet (this may be the "locked" Senegal Marketplace dimension)
