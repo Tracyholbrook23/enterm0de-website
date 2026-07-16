@@ -1,7 +1,9 @@
 # MØDE Website — Master Project Checklist
 
 Client: Mo Niang (MØDE) · Builder: Tracy Holbrook
-Last updated: 2026-07-16
+Last updated: 2026-07-16 (end of session — all changes below are committed and pushed to `main`, live on Vercel)
+
+> **New chat starting here?** Read this doc, then jump straight to "Next up" near the bottom — that's the current punch list. Everything marked `[x]` above it is live on the site already, no need to re-verify unless something looks broken.
 
 > **HARD REQUIREMENT: this site must be fully mobile-friendly.** Every page/section built from here on needs a mobile pass (not just desktop-first with responsive classes tacked on) before it's considered done. Check this on every new page.
 
@@ -104,7 +106,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Trading risk disclaimer — drafted, ready to use
 - [x] 1House affiliate disclosure — drafted, ready to use
 - [ ] **Mo's own note: have an actual attorney review Privacy Policy / TOS / Cookie Policy before publishing** — given affiliate income + e-commerce + trading content all on one site, this is worth the small cost. Flag this to Mo directly. Pages are live but visibly marked as unreviewed drafts in the meantime.
-- [ ] Return/Refund Policy — needed once Senegal store is live; draft in advance
+- [x] Return/Refund Policy — draft built live at `/refund-policy`, linked in footer. Covers made-to-order/final-sale items, eligible returns, damaged/defective handling, how to request, refund processing, return shipping costs. Several specifics (return window days, processing days, who eats return shipping) left as `[TBD]` placeholders pending Mo's decisions + Senegal store/payment setup. Marked as an unreviewed pre-launch draft.
 - [ ] Business registration/EIN — Mo is setting up "M0DE Holdings LLC," EIN not yet confirmed
 - [ ] Copyright/trademark — not addressed yet; worth discussing trademark filing for the MØDE name/mark
 
@@ -118,7 +120,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - X: **@enter_m0de** — https://x.com/enter_m0de
   - YouTube (not in his official list but linked in doc): **M0DE Global** — https://youtube.com/@m0deglobal
 - [x] Standard social icon links (Instagram, Facebook, TikTok, X, YouTube) — live in the footer on every page, linking out to the confirmed accounts
-- [ ] **Embed a live Instagram feed on the homepage** — explicitly requested, not yet built. Note: a true live feed needs Instagram API access (Meta app + access token tied to Mo's IG Business account) or a paid third-party embed service — this is a credentials/access blocker, not just a dev task. Icons linking out are live in the meantime.
+- [x] **Live Instagram feed embedded on the homepage** — built using SnapWidget (free tier), connected to Mo's personal account **@m0.niang** per his direction. Widget embed live below the dimension grid on the homepage (`app/components/InstagramFeed.tsx`). Refreshes ~every 15 min (free-tier limit) rather than instantly — fine for this use case. If @m0.niang is private, Mo will need to make it public (or Business/Creator) for the widget to pull posts.
 - [x] Brand voice/tone guide captured above (Section 1)
 - [ ] A handful of specific Instagram Reel links were given as potential proof/social content (1House trial, Educon 2026, "Hooping in Dallas," etc.) — worth reviewing for use as embedded testimonials/social proof later
 
@@ -127,7 +129,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Global layout: nav, footer, logo, fonts (Rajdhani/Montserrat) wired into Next.js
 - [x] Color system set up as Tailwind/CSS variables from the confirmed palette
 - [~] Responsive design pass (mobile/tablet/desktop) — done on every page built so far; keep enforcing on new pages
-- [x] Image optimization — headshot (2.3MB → 152KB), both logos (2.3MB → ~150-200KB each), both trading charts (1.9-3.1MB → 75-98KB each, converted PNG → JPG)
+- [x] Image optimization — headshot (2.3MB → 152KB), both logos (2.3MB → ~150-200KB each), both trading charts (1.9-3.1MB → 75-98KB each, converted PNG → JPG). **Bug fix (2026-07-16):** homepage TRADING dimension card was still pointing at the uncompressed 1.9MB `trading-chart-1.png` instead of the 75KB `.jpg` — fixed. Also deleted the leftover uncompressed originals (`trading-chart-1.png`, `trading-chart-2.png`) and an unused duplicate headshot (`Mo-professionpicture.jpg`, 2.35MB, not referenced anywhere) from `public/images` — dead weight only, `mo-headshot.jpg` is the one actually used on `/about`.
 - [x] Contact page live with Book a Call button
 - [x] Analytics — GA4 + Meta Pixel scaffolding wired into the root layout (`app/components/Analytics.tsx`), reading IDs from `NEXT_PUBLIC_GA_ID` / `NEXT_PUBLIC_META_PIXEL_ID` env vars (see `.env.example`). **Nothing actually tracks yet — these env vars aren't set.** Need real GA4 Measurement ID + Meta Pixel ID (from whoever owns/creates those accounts) added in Vercel env vars to go live.
 - [x] Favicon — rebuilt using the actual icon-only mark (`mode-logo-alt.png`, cropped) instead of the earlier cropped-from-wordmark placeholder. Still worth swapping for a vector version if Mo's designer provides one.
@@ -135,16 +137,17 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] Social links — icon row in the footer (see Section 5). Instagram feed embed still needs API access, see Section 5.
 - [x] Hosting — connected to Vercel; commits pushed to `main` auto-deploy.
 - [x] Intro loading screen — added a pure-CSS fallback so it can't block the site if JS is slow to load (auto-clears after 6s regardless of JS state)
-- [x] Footer now carries the MØDE mark, social icons, and links to Privacy/Terms/Cookies on every page
+- [x] Footer now carries the MØDE mark, social icons, and links to Privacy/Terms/Cookies/Refund Policy on every page
+- [x] Footer build credit added — "Website built by Tracy Holbrook" linking to @szhimuptray on Instagram
 - [ ] Email marketing — Mo's doc recommends **Klaviyo over Mailchimp** specifically for native Shopify integration (Senegal store)
 - [ ] Payment gateway — Stripe is the likely default per Mo's doc (pairs with Shopify)
 
 ## 7. QA & Launch
-- [ ] Cross-browser check (Chrome, Safari, Firefox)
-- [ ] Mobile responsiveness check
-- [ ] All links working, no placeholder/lorem ipsum left
-- [ ] Legal pages built, reviewed by an attorney, and linked in footer
-- [ ] Performance check (image sizes, load time)
+- [ ] Cross-browser check (Chrome, Safari, Firefox) — not yet done on real devices/browsers
+- [~] Mobile responsiveness check — code-level audit done (2026-07-16): viewport meta confirmed present, no fixed-width overflow issues found, nav hamburger/mobile menu checked, grids stack correctly at mobile widths across all pages. Still worth a real-device pass before launch.
+- [x] All links working, no placeholder/lorem ipsum left — audited every internal link, external link, and mailto/tel link across all pages (2026-07-16); none broken, no leftover lorem ipsum or stray TODOs
+- [~] Legal pages built and linked in footer (Privacy/Terms/Cookies/Refund Policy) — not yet attorney-reviewed
+- [x] Performance check (image sizes, load time) — audited `public/images` (2026-07-16): found and fixed a real bug (homepage trading card loading an uncompressed 1.9MB PNG instead of the 75KB JPG) and removed dead-weight unused image files (see Section 6)
 - [ ] Final client review/sign-off with Mo
 - [ ] Go live
 
@@ -152,21 +155,21 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 
 ## Next up (pick up here in a new session)
 - Get real GA4 + Meta Pixel IDs and add them as env vars in Vercel — the code is ready, just needs the IDs (see Section 6)
-- Live Instagram feed embed on homepage — needs Instagram API access/credentials from Mo, not just dev time (see Section 5)
 - Resolve MØDE Performance lock/unlock conflict with Mo (see Section 2 flag)
 - Request Senegal Marketplace pricing/mockup from Mo
 - Download Mo's trading desk photo into the repo (confirmed exists, not yet pulled in)
-- Get Privacy/TOS/Cookie pages attorney-reviewed, and get Mo's decision on the mentorship refund window
+- Get Privacy/TOS/Cookie/Refund Policy pages attorney-reviewed, and get Mo's decision on the mentorship + Senegal refund windows
 - White/black icon-only logo variations from Mo/designer (gold version already found and in use)
+- Real-device cross-browser + mobile QA pass before launch (code-level audit done this session, see Section 7)
 
 ## Outstanding — waiting on Mo
 1. Rest of the 1House FAQ follow-up (which specific skills/industries visitors are interested in — Mo asked to be looped in, not really a doc gap)
-2. Vector logo files + color/white/black variations (if available) — needed to replace the placeholder favicon with a real icon-only mark
+2. Vector logo files + white/black icon variations (if available) — gold icon-only mark already found/in use (`mode-logo-alt.png`), just need the other color variations and true vector source files
 3. ~~Formal headshot photo~~ — received, live on About page
 4. **Confirm: is it OK for MØDE Performance to show real photos on a teaser page, given his doc says to keep it a bare locked placeholder until unlocked?**
 5. **The Senegal Marketplace pricing structure + product mockup he references as already existing somewhere**
 6. EIN confirmation for M0DE Holdings LLC
-7. Refund policy specifics (his TOS draft has a `[TBD]` on mentorship refund window)
+7. Refund policy specifics — mentorship refund window still `[TBD]` in TOS; Senegal Marketplace return window/processing days/return-shipping-cost owner still `[TBD]` in the new `/refund-policy` draft
 8. Actual downloadable photo/video files (asset list exists — hero portrait, business, trading desk, basketball action, 1House/community, travel, Senegal/culture, candid, cinematic — 9 categories — plus 5 video clip types) — currently only have links/a handful of files, not the full shot list
 9. ~~Calendly link~~ — received, live on Contact page. Still need: hosting/domain access, stock photo/video subscription info (if any)
 10. Attorney review of Privacy Policy / TOS / Cookie Policy before these go live

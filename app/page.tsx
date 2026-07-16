@@ -2,6 +2,7 @@ import Image from "next/image";
 import ElectricField from "./components/ElectricField";
 import IntroSequence from "./components/IntroSequence";
 import DimensionCard, { type Dimension } from "./components/DimensionCard";
+import InstagramFeed from "./components/InstagramFeed";
 
 const dimensions: Dimension[] = [
   {
@@ -19,7 +20,7 @@ const dimensions: Dimension[] = [
     href: "/trading",
     locked: false,
     accent: "#22d3ee",
-    image: "/images/trading-chart-1.png",
+    image: "/images/trading-chart-1.jpg",
     index: "02",
   },
   {
@@ -86,6 +87,8 @@ export default function Home() {
               <DimensionCard key={d.name} d={d} i={i} />
             ))}
           </div>
+
+          <InstagramFeed />
         </main>
       </div>
     </IntroSequence>
