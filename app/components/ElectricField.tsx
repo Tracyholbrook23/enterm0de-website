@@ -10,9 +10,9 @@ type Particle = {
   r: number;
 };
 
-const LINK_DIST = 130;
-const MOUSE_RADIUS = 130;
-const PARTICLE_COUNT = 70;
+const LINK_DIST = 150;
+const MOUSE_RADIUS = 140;
+const PARTICLE_COUNT = 90;
 
 export default function ElectricField() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,8 +44,8 @@ export default function ElectricField() {
         particles.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.25,
-          vy: (Math.random() - 0.5) * 0.25,
+          vx: (Math.random() - 0.5) * 0.55,
+          vy: (Math.random() - 0.5) * 0.55,
           r: Math.random() * 1.6 + 0.6,
         });
       }
@@ -81,9 +81,9 @@ export default function ElectricField() {
       ctx!.fillRect(0, 0, width, height);
 
       flashTimer -= 1;
-      if (flashTimer <= 0 && Math.random() < 0.004) {
+      if (flashTimer <= 0 && Math.random() < 0.012) {
         flash = 1;
-        flashTimer = 40 + Math.random() * 120;
+        flashTimer = 30 + Math.random() * 90;
       }
       flash *= 0.9;
 
@@ -100,8 +100,12 @@ export default function ElectricField() {
           p.vy += (dy / (dist || 1)) * force * 0.02;
         }
 
-        p.vx *= 0.98;
-        p.vy *= 0.98;
+        // gentle continuous jitter so motion never fully settles
+        p.vx += (Math.random() - 0.5) * 0.018;
+        p.vy += (Math.random() - 0.5) * 0.018;
+
+        p.vx *= 0.99;
+        p.vy *= 0.99;
 
         if (p.x < 0) p.x = width;
         if (p.x > width) p.x = 0;

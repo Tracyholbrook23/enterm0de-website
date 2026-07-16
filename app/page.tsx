@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ElectricField from "./components/ElectricField";
+import IntroSequence from "./components/IntroSequence";
 
 type Dimension = {
   name: string;
@@ -43,19 +44,20 @@ const dimensions: Dimension[] = [
 
 export default function Home() {
   return (
+    <IntroSequence>
     <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-void-black">
       <ElectricField />
       <div className="chrome-grain pointer-events-none absolute inset-0 opacity-20" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void-black/30 via-transparent to-void-black" />
 
-      <main className="relative z-10 flex flex-1 flex-col items-center justify-center gap-10 px-6 py-20 text-center sm:px-12">
+      <main className="relative z-10 flex flex-1 flex-col items-center justify-center gap-8 px-4 py-14 text-center sm:gap-10 sm:px-12 sm:py-20">
         <Image
           src="/images/mode-logo-primary.png"
           alt="MØDE"
           width={140}
           height={140}
           priority
-          className="drop-shadow-[0_0_35px_rgba(245,217,10,0.35)]"
+          className="h-24 w-24 drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-36 sm:w-36"
         />
 
         <div className="flex flex-col items-center gap-4">
@@ -74,7 +76,7 @@ export default function Home() {
           {dimensions.map((d) => {
             const card = (
               <div
-                className={`group relative flex h-40 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-4 text-center transition-all duration-300 ${
+                className={`group relative flex h-32 flex-col items-center justify-center gap-2 overflow-hidden rounded-xl border px-4 text-center transition-all duration-300 sm:h-40 ${
                   d.locked
                     ? "cursor-not-allowed border-white/10 bg-white/[0.02] opacity-60"
                     : "border-white/10 bg-white/[0.03] hover:-translate-y-1 hover:border-white/30 hover:bg-white/[0.06]"
@@ -117,5 +119,6 @@ export default function Home() {
         © 2026 MØDE — ENTERM0DE.COM
       </footer>
     </div>
+    </IntroSequence>
   );
 }

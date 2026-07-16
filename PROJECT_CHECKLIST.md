@@ -3,6 +3,8 @@
 Client: Mo Niang (MØDE) · Builder: Tracy Holbrook
 Last updated: 2026-07-15
 
+> **HARD REQUIREMENT: this site must be fully mobile-friendly.** Every page/section built from here on needs a mobile pass (not just desktop-first with responsive classes tacked on) before it's considered done. Check this on every new page.
+
 Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
 
 ---
@@ -101,7 +103,7 @@ Note: this was in the original client checklist as a page, but doesn't appear in
 - [ ] Domain setup — confirm enterm0de.com is registered and DNS-ready
 - [ ] Global layout: nav, footer, logo, fonts (Rajdhani/Montserrat) wired into Next.js
 - [ ] Color system set up as Tailwind/CSS variables from the confirmed palette
-- [ ] Responsive design pass (mobile/tablet/desktop)
+- [~] Responsive design pass (mobile/tablet/desktop) — homepage hero + intro done mobile-first; still needed on every future page (see hard requirement note at top of doc)
 - [ ] Image optimization (current PNGs are 2-3MB — compress before shipping)
 - [ ] Contact form or Calendly embed functional
 - [ ] Analytics (Google Analytics/Meta Pixel) — preference not yet given by Mo
