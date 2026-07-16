@@ -32,7 +32,8 @@ Legend: `[x]` done · `[~]` in progress / partial · `[ ]` not started
   - [~] TRADING — card uses `trading-chart-1.png` background; stub page live at `/trading`, real content still needed
   - [x] MØDE PERFORMANCE — **confirmed: this IS the Basketball Training realm.** Card shows fully unlocked/active (same treatment as 1House/Trading — locked-look was confusing, felt unclickable), but still links through to a teaser page at `/basketball-training` with photos + short blurb + "full experience launching soon" messaging.
   - [ ] SENEGAL MARKETPLACE — still fully locked/"Activating Soon", non-clickable, no photo yet (placeholder gradient card)
-- [x] Global nav + footer — `Nav.tsx`/`Footer.tsx` wired into `app/layout.tsx`, shared across every page (logo home-link, links to 1House/Trading/Performance, Senegal shown but non-clickable, Contact mailto, mobile hamburger menu). Fixes the earlier "every page is an island" gap.
+- [x] Global nav + footer — `Nav.tsx`/`Footer.tsx` wired into `app/layout.tsx`, shared across every page (logo home-link, links to 1House/Trading/Performance, Senegal shown but non-clickable, Contact, mobile hamburger menu). Fixes the earlier "every page is an island" gap.
+- [x] CONTACT — page live at `/contact` with all 4 contact channels; Calendly embed pending from Mo
 - [ ] ABOUT MØDE
 - [ ] THE MOVEMENT
 - [ ] ENTER MØDE (CTA / signup or gateway page — confirm what this actually is with Mo)
@@ -88,8 +89,8 @@ This is the same dimension — the homepage card is labeled "MØDE Performance" 
   - Founder: mo@enterm0de.com
   - Support: support@enterm0de.com
   - Phone: 414-865-1527
-- [ ] Calendly embed/link from Mo
-- [ ] Build contact form or embed
+- [x] Contact page built at `/contact` — mailto/tel links for all 4 channels, nav now points here instead of the old mailto stopgap
+- [ ] Calendly embed/link from Mo — page currently says "Book-a-call scheduling is launching soon" until this arrives
 
 ## 4. Legal & Compliance (needed before launch)
 - [ ] Privacy Policy

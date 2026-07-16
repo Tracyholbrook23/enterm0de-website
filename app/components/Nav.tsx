@@ -46,12 +46,12 @@ export default function Nav() {
               </Link>
             ),
           )}
-          <a
-            href="mailto:connect@enterm0de.com"
+          <Link
+            href="/contact"
             className="rounded-full border border-voltage-gold/40 px-4 py-1.5 font-body text-xs tracking-[0.2em] text-voltage-gold transition-colors hover:border-electric-yellow hover:text-electric-yellow"
           >
             CONTACT
-          </a>
+          </Link>
         </nav>
 
         <button
@@ -91,12 +91,13 @@ export default function Nav() {
               </Link>
             ),
           )}
-          <a
-            href="mailto:connect@enterm0de.com"
+          <Link
+            href="/contact"
+            onClick={() => setOpen(false)}
             className="py-2 font-body text-xs tracking-[0.2em] text-voltage-gold"
           >
             CONTACT
-          </a>
+          </Link>
         </nav>
       )}
     </header>

@@ -1,0 +1,65 @@
+import Link from "next/link";
+
+const CHANNELS = [
+  {
+    label: "GENERAL",
+    detail: "connect@enterm0de.com",
+    href: "mailto:connect@enterm0de.com",
+  },
+  {
+    label: "FOUNDER",
+    detail: "mo@enterm0de.com",
+    href: "mailto:mo@enterm0de.com",
+  },
+  {
+    label: "SUPPORT",
+    detail: "support@enterm0de.com",
+    href: "mailto:support@enterm0de.com",
+  },
+  {
+    label: "PHONE",
+    detail: "414-865-1527",
+    href: "tel:+14148651527",
+  },
+];
+
+export default function ContactPage() {
+  return (
+    <div className="flex min-h-screen flex-1 flex-col items-center justify-center gap-8 bg-void-black px-4 py-24 text-center sm:px-12">
+      <h1 className="font-display text-3xl font-bold tracking-[0.1em] text-electric-white sm:text-5xl">
+        CONTACT M<span className="text-electric-yellow">Ø</span>DE
+      </h1>
+      <p className="max-w-md font-body text-sm text-electric-white/70 sm:text-base">
+        Reach out — general inquiries, direct to Mo, or support.
+      </p>
+
+      <div className="grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-2">
+        {CHANNELS.map((c) => (
+          <a
+            key={c.label}
+            href={c.href}
+            className="group flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-voltage-gold/50 hover:bg-white/[0.06]"
+          >
+            <span className="font-body text-[11px] font-medium tracking-[0.25em] text-voltage-gold">
+              {c.label}
+            </span>
+            <span className="font-display text-lg font-semibold tracking-[0.03em] text-electric-white">
+              {c.detail}
+            </span>
+          </a>
+        ))}
+      </div>
+
+      <p className="max-w-md font-body text-xs tracking-wide text-electric-white/40">
+        Book-a-call scheduling is launching soon.
+      </p>
+
+      <Link
+        href="/"
+        className="font-body text-sm tracking-[0.2em] text-voltage-gold hover:text-electric-yellow"
+      >
+        ← BACK TO THE REALM
+      </Link>
+    </div>
+  );
+}
