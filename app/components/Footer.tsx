@@ -27,6 +27,17 @@ export default function Footer() {
       <p className="font-body text-xs tracking-[0.2em] text-electric-white/40">
         © 2026 MØDE — ENTERM0DE.COM
       </p>
+      <p className="font-body text-[11px] tracking-[0.15em] text-electric-white/30">
+        Website built by Tracy Holbrook —{" "}
+        <a
+          href="https://www.instagram.com/szhimuptray"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hover:text-electric-white/60"
+        >
+          @szhimuptray
+        </a>
+      </p>
     </footer>
   );
 }
