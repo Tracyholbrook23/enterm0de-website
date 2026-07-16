@@ -12,13 +12,19 @@ export default function InstagramFeed() {
           @m0.niang
         </a>
       </p>
-      <div className="w-full max-w-[480px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
+      <div className="w-full max-w-[640px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]">
         <iframe
           src="https://snapwidget.com/embed/1127198"
           title="Posts from Instagram"
           frameBorder="0"
           scrolling="no"
-          style={{ border: "none", overflow: "hidden", width: "100%", height: 160 }}
+          style={{
+            border: "none",
+            overflow: "hidden",
+            display: "block",
+            width: "100%",
+            aspectRatio: "480 / 160",
+          }}
         />
       </div>
     </div>
