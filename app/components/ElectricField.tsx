@@ -131,9 +131,9 @@ export default function ElectricField() {
           0,
           mouse.x,
           mouse.y,
-          MOUSE_RADIUS * 1.4,
+          MOUSE_RADIUS,
         );
-        glow.addColorStop(0, "rgba(245, 217, 10, 0.16)");
+        glow.addColorStop(0, "rgba(245, 217, 10, 0.07)");
         glow.addColorStop(1, "rgba(245, 217, 10, 0)");
         ctx!.fillStyle = glow;
         ctx!.fillRect(0, 0, width, height);
@@ -146,21 +146,25 @@ export default function ElectricField() {
       }
       flash *= 0.9;
 
-      // Electric show: an actual lightning bolt strikes across the screen
-      // every few seconds, with a chance of a small branch off it.
+      // Electric show: actual lightning bolts strike across the screen
+      // regularly, often with a branch, sometimes a second strike too.
       boltTimer -= 1;
       if (boltTimer <= 0) {
-        const x1 = Math.random() * width;
-        const y1 = -20;
-        const x2 = x1 + (Math.random() - 0.5) * width * 0.6;
-        const y2 = height * (0.45 + Math.random() * 0.5);
-        const main = buildBolt(x1, y1, x2, y2);
-        bolts.push({ points: main, life: 1 });
-        if (Math.random() < 0.6) {
-          bolts.push({ points: buildBranch(main), life: 0.8 });
-        }
+        const strike = () => {
+          const x1 = Math.random() * width;
+          const y1 = -20;
+          const x2 = x1 + (Math.random() - 0.5) * width * 0.6;
+          const y2 = height * (0.45 + Math.random() * 0.5);
+          const main = buildBolt(x1, y1, x2, y2);
+          bolts.push({ points: main, life: 1 });
+          if (Math.random() < 0.7) {
+            bolts.push({ points: buildBranch(main), life: 0.8 });
+          }
+        };
+        strike();
+        if (Math.random() < 0.4) strike();
         flash = Math.max(flash, 0.9);
-        boltTimer = 260 + Math.random() * 400;
+        boltTimer = 90 + Math.random() * 160;
       }
 
       for (const p of particles) {
