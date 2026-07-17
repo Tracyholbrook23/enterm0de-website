@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "../components/motion/Reveal";
 import TLink from "../components/motion/TLink";
-import { CornerTag, VerticalDivider } from "../components/motion/RealmChrome";
+import { CornerTag } from "../components/motion/RealmChrome";
 import Principles from "./Principles";
 
 export const metadata: Metadata = {
@@ -35,7 +35,6 @@ export default function AboutPage() {
               "linear-gradient(0deg, #050505 10%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.15) 78%), linear-gradient(90deg, rgba(5,5,5,.78) 0%, transparent 55%)",
           }}
         />
-        <VerticalDivider color="rgba(217,169,0,0.55)" side="right" />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 text-left sm:px-[6vw] sm:pb-[72px]">
           <span className="font-body text-xs font-medium tracking-[0.3em] text-voltage-gold">

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "../components/motion/Reveal";
 import TLink from "../components/motion/TLink";
-import { CornerTag, GhostNumeral, VerticalDivider } from "../components/motion/RealmChrome";
+import { CornerTag, GhostNumeral } from "../components/motion/RealmChrome";
 import Lanes from "./Lanes";
 
 export const metadata: Metadata = {
@@ -81,7 +81,6 @@ export default function OneHousePage() {
         }}
       >
         <GhostNumeral text="01" color="rgba(61,220,132,0.05)" />
-        <VerticalDivider color="rgba(61,220,132,0.5)" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-start gap-4 px-6 py-24 text-left sm:px-[6vw]">
           <div className="h-[72px] w-[72px] overflow-hidden rounded-2xl border border-white/10">

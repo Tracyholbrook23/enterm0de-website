@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Reveal from "../components/motion/Reveal";
 import TLink from "../components/motion/TLink";
-import { CornerTag, VerticalDivider } from "../components/motion/RealmChrome";
+import { CornerTag } from "../components/motion/RealmChrome";
 
 export const metadata: Metadata = {
   title: "MØDE Performance — The Performance Realm",
@@ -36,7 +36,6 @@ export default function BasketballTrainingPage() {
               "linear-gradient(0deg, #050505 8%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.15) 75%), linear-gradient(90deg, rgba(5,5,5,.75) 0%, transparent 55%)",
           }}
         />
-        <VerticalDivider color="rgba(245,166,35,0.55)" side="right" />
 
         <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-16 text-left sm:px-[6vw] sm:pb-[72px]">
           <span
