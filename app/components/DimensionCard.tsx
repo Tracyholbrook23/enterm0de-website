@@ -110,8 +110,8 @@ export default function DimensionCard({
       : rgba(d.accent, 0.55);
 
   const boxShadow = isHover
-    ? `0 28px 55px -16px ${rgba(d.accent, 0.65)}, 0 0 0 1px ${rgba(d.accent, 0.3)} inset`
-    : `0 18px 40px -22px ${rgba(d.accent, 0.5)}`;
+    ? `0 0 0 1px ${rgba(d.accent, 0.3)} inset`
+    : "none";
 
   const glowBackground = `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(d.accent, 0.45)}, transparent 60%)`;
 
