@@ -96,7 +96,7 @@ export default function BasketballTrainingPage() {
             />
           </div>
           <div
-            className="relative overflow-hidden rounded-2xl border border-white/10"
+            className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10"
             style={{ transform: "rotate(1.4deg)", boxShadow: "0 20px 45px -20px rgba(0,0,0,0.55)" }}
           >
             <Image
@@ -109,7 +109,7 @@ export default function BasketballTrainingPage() {
             />
           </div>
           <div
-            className="relative overflow-hidden rounded-2xl border border-white/10"
+            className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-white/10"
             style={{ transform: "rotate(-0.6deg)", boxShadow: "0 20px 45px -20px rgba(0,0,0,0.55)" }}
           >
             <Image
