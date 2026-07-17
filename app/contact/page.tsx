@@ -53,7 +53,7 @@ export default function ContactPage() {
             href={c.href}
             target={c.external ? "_blank" : undefined}
             rel={c.external ? "noopener noreferrer" : undefined}
-            className={`group flex flex-col items-center gap-1 rounded-xl border border-white/10 bg-white/[0.03] px-5 py-6 transition-all duration-300 hover:-translate-y-1 hover:border-voltage-gold/50 hover:bg-white/[0.06] ${c.external ? "sm:col-span-2" : ""}`}
+            className={`flex flex-col items-center gap-1 rounded-xl border border-white/15 bg-white/[0.05] px-5 py-6 ${c.external ? "sm:col-span-2" : ""}`}
           >
             <span className="font-body text-[11px] font-medium tracking-[0.25em] text-voltage-gold">
               {c.label}
