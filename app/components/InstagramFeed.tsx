@@ -6,10 +6,16 @@ import { useEffect, useRef, useState } from "react";
 // exactly this size so its internal layout (photo grid + attribution bar)
 // renders the way SnapWidget intended, then scale the whole box visually
 // to fit whatever width it's given. Stretching the iframe's own
-// width/height directly distorts that internal layout and leaves a gap
-// below the photos.
+// width/height directly distorts that internal layout.
 const NATIVE_WIDTH = 480;
 const NATIVE_HEIGHT = 160;
+// SnapWidget's free-tier embed reserves a band below the photo row for its
+// "Powered by SnapWidget" attribution link, which just isn't very visible
+// against this site's dark theme — it reads as an empty gap. The iframe
+// itself is left at full native size (so its internal proportions aren't
+// distorted), but the outer container is clipped shorter than that, so the
+// gap is cropped out of view instead of being scaled/stretched away.
+const VISIBLE_HEIGHT = 122;
 
 export default function InstagramFeed() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -44,7 +50,7 @@ export default function InstagramFeed() {
       <div
         ref={containerRef}
         className="w-full max-w-[640px] overflow-hidden rounded-xl border border-white/10 bg-white/[0.03]"
-        style={{ height: NATIVE_HEIGHT * scale }}
+        style={{ height: VISIBLE_HEIGHT * scale }}
       >
         <div
           style={{
