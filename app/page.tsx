@@ -53,7 +53,7 @@ const dimensions: Dimension[] = [
 export default function Home() {
   return (
     <IntroSequence>
-      <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden bg-void-black">
+      <div className="relative flex min-h-screen flex-1 flex-col overflow-hidden">
         <div className="chrome-grain pointer-events-none absolute inset-0 opacity-20" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-void-black/30 via-transparent to-void-black" />
 

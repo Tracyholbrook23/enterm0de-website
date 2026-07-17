@@ -14,7 +14,7 @@ const ACCENT = "#f5a623";
 
 export default function BasketballTrainingPage() {
   return (
-    <div className="flex min-h-screen flex-1 flex-col bg-void-black">
+    <div className="flex min-h-screen flex-1 flex-col">
       <Reveal
         as="section"
         y={0}

@@ -34,7 +34,7 @@ const ACCENT = "#22d3ee";
 
 export default function TradingPage() {
   return (
-    <div className="flex min-h-screen flex-1 flex-col bg-void-black">
+    <div className="flex min-h-screen flex-1 flex-col">
       <Reveal
         as="section"
         y={0}

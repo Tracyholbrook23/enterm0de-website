@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-1 flex-col bg-void-black">
+    <div className="flex min-h-screen flex-1 flex-col">
       <Reveal
         as="section"
         y={0}
