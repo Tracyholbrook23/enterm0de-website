@@ -26,13 +26,13 @@ export default function AboutPage() {
           sizes="100vw"
           priority
           className="absolute inset-0 object-cover object-top"
-          style={{ filter: "saturate(.75) brightness(.5)" }}
+          style={{ filter: "saturate(.9) brightness(.85)" }}
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(0deg, #050505 10%, rgba(5,5,5,.55) 45%, rgba(5,5,5,.15) 78%), linear-gradient(90deg, rgba(5,5,5,.78) 0%, transparent 55%)",
+              "linear-gradient(0deg, #050505 6%, rgba(5,5,5,.4) 35%, rgba(5,5,5,.05) 65%), linear-gradient(90deg, rgba(5,5,5,.65) 0%, transparent 50%)",
           }}
         />
 
