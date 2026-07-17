@@ -16,13 +16,14 @@ function rgba(hex: string, a: number) {
 }
 
 /** Small interactive "chip" used for 1House Lanes, Trading Focus areas,
- * and About Principles: a 3D cursor-tilt on hover, a quiet hover tone, and
+ * and About Principles: a true 3D cursor-tilt on hover (same perspective
+ * + lift treatment as the home dimension cards), a quiet hover tone, and
  * a click-to-spotlight toggle (accent border/glow/scale) that's purely
  * visual and persists until toggled off. */
 export default function TiltChip({
   accent,
   tone,
-  maxDeg = 6,
+  maxDeg = 18,
   offsetY = 0,
   active,
   onToggle,
@@ -73,6 +74,8 @@ export default function TiltChip({
     : fx.hover
       ? "0 12px 26px -16px rgba(0,0,0,0.5)"
       : "none";
+  const scale = active ? 1.05 : fx.hover ? 1.04 : 1;
+  const liftZ = fx.hover ? 30 : 0;
 
   return (
     <div
@@ -90,7 +93,7 @@ export default function TiltChip({
         border: `1px solid ${borderColor}`,
         background,
         boxShadow,
-        transform: `translateY(${offsetY}px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) scale(${active ? 1.05 : 1})`,
+        transform: `translateY(${offsetY}px) perspective(800px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${liftZ}px) scale(${scale})`,
         transition:
           "transform .2s ease, border-color .25s ease, background .25s ease, box-shadow .25s ease",
         ...style,

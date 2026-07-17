@@ -6,6 +6,7 @@ import { playTone } from "../lib/audio";
 import TLink from "./motion/TLink";
 
 const LINKS: { name: string; href: string; locked?: boolean }[] = [
+  { name: "HOME", href: "/" },
   { name: "1HOUSE", href: "/1house" },
   { name: "TRADING", href: "/trading" },
   { name: "PERFORMANCE", href: "/basketball-training" },

@@ -67,7 +67,7 @@ export default function Home() {
                   width={1536}
                   height={1024}
                   priority
-                  className="h-28 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-40 md:h-52 lg:h-60"
+                  className="h-36 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-52 md:h-64 lg:h-80"
                 />
 
                 <div className="flex flex-col items-center gap-4">
