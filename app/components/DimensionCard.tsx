@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { playTone } from "../lib/audio";
 import { useMotion } from "./motion/MotionProvider";
 import TLink from "./motion/TLink";
@@ -55,9 +55,22 @@ export default function DimensionCard({
   revealed?: boolean;
 }) {
   const [fx, setFx] = useState({ rx: 0, ry: 0, mx: 150, my: 150, hover: false });
+  // Once the entrance (fade/rise-in) animation has finished playing for
+  // this card, hover interactions switch to a fast, delay-free transition.
+  // Without this, every hover tilt would inherit the same per-card stagger
+  // delay used for the entrance (i * 0.1s) — meaning cards further down
+  // the stagger (Trading, Performance, Senegal) would feel laggy/broken
+  // compared to the first card, forever, not just on entrance.
+  const [settled, setSettled] = useState(false);
   const { boldness } = useMotion();
   const clickable = !d.locked || d.teaser === true;
   const isHover = clickable && fx.hover;
+
+  useEffect(() => {
+    if (!revealed) return;
+    const t = setTimeout(() => setSettled(true), i * 100 + 550);
+    return () => clearTimeout(t);
+  }, [revealed, i]);
 
   const handleMove = (e: React.MouseEvent<HTMLElement>) => {
     if (!clickable) return;
@@ -121,7 +134,9 @@ export default function DimensionCard({
     pointerEvents: clickable ? "auto" : "none",
     boxShadow,
     transform: revealed ? activeTransform : restTransform,
-    transition: `transform 0.5s cubic-bezier(.2,.8,.2,1) ${i * 0.1}s, opacity 0.6s ease ${i * 0.1}s, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease`,
+    transition: settled
+      ? "transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease"
+      : `transform 0.5s cubic-bezier(.2,.8,.2,1) ${i * 0.1}s, opacity 0.6s ease ${i * 0.1}s, box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease`,
   };
 
   const content = (
