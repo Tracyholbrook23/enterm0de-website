@@ -11,23 +11,26 @@ import { usePathname, useRouter } from "next/navigation";
 
 type TransitionContextValue = {
   go: (href: string) => void;
+  visible: boolean;
 };
 
 const TransitionContext = createContext<TransitionContextValue>({
   go: () => {},
+  visible: true,
 });
 
 export const usePageTransition = () => useContext(TransitionContext);
 
 const FADE_MS = 220;
 
-/** Wraps the routed page content (not Nav/Footer, which stay put) and
- * drives a 220ms crossfade between routes: fade the current page out,
- * swap the route, fade the new page in, and scroll to top. Real
- * cross-page navigation in the App Router unmounts/remounts on push, so
- * this only fades the *in* transition on the new page reliably — the
- * *out* fade is triggered by TLink before the navigation happens. */
-export default function PageTransition({
+/** Provides the crossfade-navigation context to the *whole* app (Nav,
+ * routed page content, Footer) so any TLink anywhere — including in Nav,
+ * which sits outside the routed page tree — gets the real `go` handler
+ * instead of the inert default. Only PageFade (rendered around the
+ * routed page content) actually applies the fade, so Nav/Footer stay
+ * visually stable across navigations while the page between them
+ * crossfades. */
+export function PageTransitionProvider({
   children,
 }: {
   children: React.ReactNode;
@@ -67,13 +70,22 @@ export default function PageTransition({
   }, [pathname]);
 
   return (
-    <TransitionContext.Provider value={{ go }}>
-      <div
-        className="flex flex-1 flex-col"
-        style={{ opacity: visible ? 1 : 0, transition: `opacity ${FADE_MS}ms ease` }}
-      >
-        {children}
-      </div>
+    <TransitionContext.Provider value={{ go, visible }}>
+      {children}
     </TransitionContext.Provider>
+  );
+}
+
+/** Wraps just the routed page content (place between Nav and Footer) in
+ * the fading div. */
+export function PageFade({ children }: { children: React.ReactNode }) {
+  const { visible } = usePageTransition();
+  return (
+    <div
+      className="flex flex-1 flex-col"
+      style={{ opacity: visible ? 1 : 0, transition: `opacity ${FADE_MS}ms ease` }}
+    >
+      {children}
+    </div>
   );
 }

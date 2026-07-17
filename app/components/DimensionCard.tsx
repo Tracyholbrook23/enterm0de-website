@@ -19,6 +19,7 @@ export type Dimension = {
   index: string;
 };
 
+const VOID = "#050505";
 const GRAPHITE = "#171717";
 const TILT_MAX_DEG = 18;
 
@@ -77,11 +78,17 @@ export default function DimensionCard({
   const handleLeave = () => setFx((prev) => ({ ...prev, rx: 0, ry: 0, hover: false }));
   const handleEnter = () => clickable && playTone(560 + i * 70, 0.06, 0.045);
 
+  const photoLayer = d.image ? `url(${d.image}) center/cover no-repeat, ` : "";
+  const scrimTop = d.image ? (isHover ? 0.45 : 0.68) : 0;
+  const scrimBottom = d.image ? (isHover ? 0.85 : 0.93) : 0;
+
   const baseBg = d.locked
-    ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), ${GRAPHITE}`
-    : isHover
-      ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), ${GRAPHITE}`
-      : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), ${GRAPHITE}`;
+    ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), ${photoLayer}${GRAPHITE}`
+    : d.image
+      ? `linear-gradient(180deg, ${rgba(VOID, scrimTop)}, ${rgba(VOID, scrimBottom)}), radial-gradient(circle at 30% 10%, ${rgba(d.accent, isHover ? 0.4 : 0.24)}, transparent 70%), ${photoLayer}${GRAPHITE}`
+      : isHover
+        ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), ${GRAPHITE}`
+        : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), ${GRAPHITE}`;
 
   const borderColor = d.locked
     ? "rgba(255,255,255,0.08)"

@@ -6,9 +6,8 @@ import Footer from "./components/Footer";
 import Analytics from "./components/Analytics";
 import ElectricField from "./components/ElectricField";
 import MotionProvider from "./components/motion/MotionProvider";
-import MotionToggle from "./components/motion/MotionToggle";
 import ScrollProgress from "./components/motion/ScrollProgress";
-import PageTransition from "./components/motion/PageTransition";
+import { PageTransitionProvider, PageFade } from "./components/motion/PageTransition";
 
 const rajdhani = Rajdhani({
   variable: "--font-rajdhani",
@@ -61,10 +60,11 @@ export default function RootLayout({
         <MotionProvider>
           <ElectricField fixed />
           <ScrollProgress />
-          <MotionToggle />
-          <Nav />
-          <PageTransition>{children}</PageTransition>
-          <Footer />
+          <PageTransitionProvider>
+            <Nav />
+            <PageFade>{children}</PageFade>
+            <Footer />
+          </PageTransitionProvider>
         </MotionProvider>
       </body>
     </html>
