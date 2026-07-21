@@ -13,12 +13,14 @@ export default function Reveal({
   y = 40,
   className,
   style,
+  id,
 }: {
   children: ReactNode;
   as?: ElementType;
   y?: number;
   className?: string;
   style?: CSSProperties;
+  id?: string;
 }) {
   const Tag = (as ?? "div") as ElementType;
   const [ref, revealed] = useInViewOnce<HTMLElement>();
@@ -27,6 +29,7 @@ export default function Reveal({
   return (
     <Tag
       ref={ref}
+      id={id}
       className={className}
       style={{
         opacity: revealed ? 1 : 0,

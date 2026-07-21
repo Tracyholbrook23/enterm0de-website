@@ -1,6 +1,6 @@
 const TEXT = "MORE OPPORTUNITIES DETERMINE EVERYTHING • ";
 
-/** Full-bleed outlined marquee band, pure CSS infinite scroll (20s
+/** Full-bleed outlined marquee band, pure CSS infinite scroll (12s
  * linear), no JS. Two copies of the text side by side so the -50%
  * translateX loop is seamless. */
 export default function Marquee() {
@@ -8,7 +8,7 @@ export default function Marquee() {
     <section className="w-full overflow-hidden border-y border-white/5 py-10">
       <div
         className="flex whitespace-nowrap"
-        style={{ animation: "marquee-scroll 20s linear infinite" }}
+        style={{ animation: "marquee-scroll 12s linear infinite" }}
       >
         {[0, 1].map((i) => (
           <span

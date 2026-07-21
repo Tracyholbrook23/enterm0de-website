@@ -69,11 +69,9 @@ export default function TiltChip({
       ? "rgba(255,255,255,0.22)"
       : "rgba(255,255,255,0.1)";
   const background = active ? rgba(accent, 0.08) : "rgba(255,255,255,0.03)";
-  const boxShadow = active
-    ? `0 16px 34px -18px ${rgba(accent, 0.5)}`
-    : fx.hover
-      ? "0 12px 26px -16px rgba(0,0,0,0.5)"
-      : "none";
+  const boxShadow = fx.hover
+    ? "0 12px 26px -16px rgba(0,0,0,0.5)"
+    : "none";
   const scale = active ? 1.05 : fx.hover ? 1.04 : 1;
   const liftZ = fx.hover ? 30 : 0;
 

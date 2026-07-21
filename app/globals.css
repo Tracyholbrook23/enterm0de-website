@@ -195,12 +195,13 @@ body {
 @keyframes letter-in {
   from {
     opacity: 0;
-    transform: translateY(28px) scale(0.9);
-    filter: blur(8px);
+    transform: translateY(var(--letter-y, 28px)) scale(var(--letter-scale, 0.9))
+      rotate(var(--letter-rot, 0deg));
+    filter: blur(var(--letter-blur, 8px));
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0) scale(1) rotate(0deg);
     filter: blur(0);
   }
 }
@@ -208,7 +209,10 @@ body {
 .letter-in {
   display: inline-block;
   opacity: 0;
-  animation: letter-in 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  /* Individual instances (e.g. StaggerText) can dial this up by setting
+     --letter-y / --letter-scale / --letter-rot / --letter-blur / --letter-duration
+     inline — unset instances keep these exact original defaults. */
+  animation: letter-in var(--letter-duration, 0.6s) cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
 @keyframes chevron-bounce {

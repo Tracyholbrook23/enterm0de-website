@@ -36,8 +36,8 @@ export default function InstagramFeed() {
 
   return (
     <div className="flex w-full max-w-[1240px] flex-col items-center gap-4">
-      <p className="font-body text-[11px] tracking-[0.3em] text-electric-white/40">
-        FOLLOW THE JOURNEY —{" "}
+      <p className="font-body text-[12px] tracking-[0.3em] text-electric-white/70">
+        FOLLOW THE JOURNEY — SEE MØDE BEING BUILT IN REAL LIFE{" "}
         <a
           href="https://www.instagram.com/m0.niang"
           target="_blank"

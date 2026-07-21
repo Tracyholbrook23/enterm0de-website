@@ -25,13 +25,13 @@ const CHANNELS = [
   },
   {
     label: "PHONE",
-    detail: "414-865-1527",
-    href: "tel:+14148651527",
+    detail: "512-650-9746",
+    href: "tel:+15126509746",
   },
   {
     label: "BOOK A CALL",
     detail: "30 Minutes with Mo",
-    href: "https://calendly.com/moniang192",
+    href: "https://calendly.com/mo-enterm0de/m0de-consultation?month=2026-07",
     external: true,
   },
 ];
