@@ -1,9 +1,9 @@
 # MØDE Website — Master Project Checklist
 
 Client: Mo Niang (MØDE) · Builder: Tracy Holbrook
-Last updated: 2026-07-20, end of session — session paused by Tracy mid-work. **Everything below is written and verified locally (tsc/eslint clean) but NOT YET COMMITTED OR PUSHED.** `git status` at pause time showed a large batch of modified/untracked files spanning several sessions' worth of work (1House, Trading, Performance, and root-level image/audio/component changes) — none of it has been committed yet. See "Next up" for the exact git commands to run and the one unfinished task to pick up first.
+Last updated: 2026-07-21, end of session — paused by Tracy after committing and pushing the full working batch. **Commit `9346a75` (`Build MØDE Performance and polish realm pages`) is on `main` and `origin/main`.** TypeScript, ESLint, and the full Next.js production build were clean before the push. The only remaining local item is the intentionally untracked source-photo folder `M0de photos website/`; the optimized copies used by the site are already committed under `public/images/`.
 
-> **New chat starting here?** Read this doc, then jump straight to "Next up" near the bottom — that's the current punch list. Everything marked `[x]` above it is written but check the git commit status before assuming it's live — see the note above.
+> **New chat starting here?** Read this doc, then jump straight to "Next up" near the bottom. The latest website work is committed and pushed; confirm the Vercel deployment status before assuming it is publicly live.
 
 > **HARD REQUIREMENT: this site must be fully mobile-friendly.** Every page/section built from here on needs a mobile pass (not just desktop-first with responsive classes tacked on) before it's considered done. Check this on every new page.
 
@@ -198,6 +198,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - Verified: `tsc --noEmit` and `eslint` clean after the restructure.
   - Verified: `tsc --noEmit` and `eslint` clean on the new files. Full `next build` blocked in this sandbox by the same pre-existing FUSE-mount EPERM cleanup-step quirk noted in Section 6/6.4 below (not a code issue) — treating clean typecheck/lint as verification, consistent with how that was handled in the 2026-07-17 session.
 - [x] **GenesisFX partnership sticker/photo** — Mo emailed `IMG_0878.jpg` (subject "GenesisFX partnership sticker") as a Gmail attachment on 2026-07-19; no attachment-download tool was available in that session so it couldn't be pulled directly. Tracy instead sourced/dropped in `genesisphoto.jpg`, then a cleaner square `genesisnewphoto.jpeg`, via the connected folder — now wired into the GenesisFX card as a full-bleed photo (see above), resolved via different photos than the original attachment.
+- [x] **Trading gallery duplicate-photo cleanup (2026-07-21):** removed `trading-chart-1.jpg` from the gallery because it is already used prominently in the Trading hero and "Learn Alongside Mo" card and looked nearly identical beside `mo-trading-desk.jpg`. The gallery is now a cleaner two-shot layout using the brown desk portrait and the visually distinct gray-sweater planning shot.
 
 ## 5d. Trading hero title animation exaggerated (2026-07-19)
 - [x] The "MØDE TRADING" per-letter stagger-in on `/trading` felt too subtle. `StaggerText` (`app/components/motion/StaggerText.tsx`) gained an `intensity` prop ("default" | "bold") that drives new CSS custom properties on the shared `.letter-in` keyframe (`--letter-y/scale/rot/blur/duration`, in `globals.css`) — unset on every other usage, so Home/1House/Performance heroes render pixel-identical to before. Trading's hero now passes `intensity="bold"` (bigger 64px rise, more scale-punch, a slight rotation wobble, heavier blur, slower letterDelay) for a more dramatic drop-in, without touching the shared default used elsewhere.
@@ -258,20 +259,20 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 
 ## Next up (pick up here in a new session)
 
-### START HERE — session paused mid-task 2026-07-20
-1. **Run the git commands at the very bottom of this "Next up" section first** — a large batch of work across several sessions (1House, Trading, Performance, root-level fixes) is sitting uncommitted. Nothing is live on `main`/Vercel until this is pushed.
-2. [x] **Finished 2026-07-20: added the real FAQ accordion to `/basketball-training`.** The content is fully sourced:
+### START HERE — session paused cleanly 2026-07-21
+1. **Confirm the Vercel deployment for commit `9346a75` succeeded.** The repository is clean except for the intentionally untracked `M0de photos website/` source folder.
+2. [x] **Finished: added the real FAQ accordion to `/basketball-training`.** The content is fully sourced:
    - Source: Mo's original checklist doc ("M0DE Checklist filled") has a "Performance FAQ (ready for when this unlocks)" with 4 Q&As, 2 of which were `[Fill in]` placeholders. The 2026-07-20 "M0DE Performance" doc now answers both. Real FAQ content to use:
      - **Q: What ages/levels do you train?** A: All ages and skill levels — Youth MØDE for kids, Private/Small Group/Train With MØDE for developing and serious players, Hoop With MØDE and adult sessions for anyone who just wants to play. Different goals, different MØDEs.
      - **Q: Where are sessions held?** A: Based in Austin, Texas, with access to local training locations. Sessions can also be requested worldwide — see the Worldwide Booking section above.
      - **Q: Do I need experience?** A: No — sessions are built around individual skill level. (unchanged from original, still accurate)
      - **Q: How do I book?** A: Book directly through Calendly — choose your MØDE, pick a time, and confirm with payment/deposit. Worldwide/travel requests and Camps + Clinics are inquiry-based for now.
    - Implemented as "09 / FAQ" after "08 / Book Your MØDE," using the shared `Accordion` component. TypeScript, ESLint, and the full production build are clean.
-3. Then re-run `git add -A` / commit / push again to include the FAQ addition.
+3. [x] The full batch, including the FAQ, inquiry routes, named-player copy, 1House/Trading polish, and supporting assets, was committed and pushed to `main` as `9346a75`.
 
 ### Still open after that
 - [x] Approval received 2026-07-21 to name Alex Caruso, Jarrett Allen, Armoni Brooks, and Jamal Shead in the Performance bio; local page copy updated.
-- Send Mo the drafted text about payment: recommend collecting payment/deposit directly through Calendly+Stripe (matches his own doc's rule, protects against no-shows on capped Youth MØDE slots) — confirmed he does NOT need the EIN/LLC done first, Stripe supports sole-proprietor signup with just an SSN + personal bank account, so this isn't blocked on the M0DE Holdings LLC paperwork
+- [~] Mo is gathering the Stripe/Calendly details. Recommendation sent: collect payment/deposit through Calendly + Stripe to secure capped sessions and reduce no-shows. Once Mo supplies the final paid event URLs, replace the fallback URLs in `app/basketball-training/booking-links.ts` and test every service checkout.
 - Sort and process the basketball video batch Mo sent 2026-07-20 (screen recordings + `My Movie 2.mov` + IG/YouTube links) per the sourcing plan in Section 5e; text sent to Mo asking for originals/IG links where available
 - [~] Dedicated Performance inquiry paths built at `/performance-inquiry/city`, `/performance-inquiry/flex`, and `/performance-inquiry/waitlist`. Each collects contact, athlete/group, location, timing, and goal details, then prepares a complete email to `connect@enterm0de.com`. Replace the email-app handoff with a direct form-delivery service/API when an inbox provider is selected.
 - [x] Centralized service-specific Calendly destinations in `app/basketball-training/booking-links.ts`; every pricing card and goal CTA now has its own mapping key. They safely fall back to the current general Performance booking URL until Mo sends the final paid event links.
@@ -284,13 +285,10 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - White/black icon-only logo variations from Mo/designer (gold version already found and in use)
 - Real-device cross-browser + mobile QA pass before launch (code-level audit done this session, see Section 7)
 
-### Git commands to run now (nothing committed yet as of pause)
-```
-git add -A
-git commit -m "Add MØDE Performance real content, 1House/Trading polish, trading desk photo, cleanup design handoff assets"
-git push
-```
-This stages everything: modified files, the deleted `design_handoff_website_motion/` folder (assets already copied into `public/images/` and used in code — safe to remove), and all new untracked files (CoreExperiences, GoalsGrid, ProofOfJourney, lane/path photos, `mo-trading-desk.jpg`, etc.). Worth a `git status` glance after `git add -A` before committing, since this is a large batch spanning several sessions.
+### Git state at pause
+- `main` and `origin/main` both point to `9346a75`.
+- Only `M0de photos website/` remains untracked; it is a local source/duplicate folder and was deliberately excluded from the commit.
+- This checklist update itself was made after that commit and will need to be committed in the next session if it is not committed before closing.
 
 ## Outstanding — waiting on Mo
 1. Rest of the 1House FAQ follow-up (which specific skills/industries visitors are interested in — Mo asked to be looped in, not really a doc gap)

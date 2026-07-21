@@ -141,13 +141,53 @@ export default function TradingPage() {
           </blockquote>
         </Reveal>
 
+        {/* THE EDGE — OLYMPUS AI SCANNER */}
+        <Reveal className="w-full text-left">
+          <span
+            className="font-display text-xs font-semibold tracking-[0.35em]"
+            style={{ color: ACCENT }}
+          >
+            02 / THE EDGE
+          </span>
+          <h2
+            className="mb-6 mt-2.5 font-display font-bold text-electric-white"
+            style={{ fontSize: "clamp(30px, 5vw, 52px)" }}
+          >
+            Trading Gold with Olympus.
+          </h2>
+          <p className="max-w-[720px] font-body text-base leading-[1.75] text-electric-white/75">
+            To support his own Gold (XAUUSD) trading, Mo uses{" "}
+            <span className="font-semibold text-electric-white">Olympus</span>
+            , an AI-powered scanning tool built specifically for the gold
+            market. Olympus was developed by{" "}
+            <span className="font-semibold text-electric-white">
+              Richard Hall
+            </span>
+            , a mentor of Mo&rsquo;s — an 8-figure-plus earner and the only
+            day trader recognized by a sitting U.S. Congressman for his work
+            in financial literacy education.
+          </p>
+          <p className="mt-3 max-w-[720px] font-body text-sm text-electric-white/50">
+            Olympus access is unlocked through the 1House Partner plan.
+          </p>
+          <a
+            href="https://subscribe.1houseglobal.com/moniang"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
+            style={{ background: ACCENT, color: "#050505" }}
+          >
+            LEARN OLYMPUS WITH MØDE →
+          </a>
+        </Reveal>
+
         {/* CHOOSE YOUR PATH */}
         <Reveal id="path" className="w-full scroll-mt-24 text-left">
           <span
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            02 / CHOOSE YOUR PATH
+            03 / CHOOSE YOUR PATH
           </span>
           <h2
             className="mt-2.5 font-display font-bold text-electric-white"
@@ -169,7 +209,7 @@ export default function TradingPage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            03 / FOCUS
+            04 / FOCUS
           </span>
           <h2
             className="mb-9 mt-2.5 font-display font-bold text-electric-white"
@@ -186,7 +226,7 @@ export default function TradingPage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            04 / LIVE MARKETS
+            05 / LIVE MARKETS
           </span>
           <h2
             className="mb-6 mt-2.5 font-display font-bold text-electric-white"
@@ -208,7 +248,7 @@ export default function TradingPage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            05 / FAQ
+            06 / FAQ
           </span>
           <h2
             className="mb-9 mt-2.5 font-display font-bold text-electric-white"

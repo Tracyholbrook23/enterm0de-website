@@ -8,12 +8,12 @@ const GENERAL_BOOKING_URL =
  */
 export const PERFORMANCE_BOOKING_LINKS = {
   general: GENERAL_BOOKING_URL,
-  youth: GENERAL_BOOKING_URL,
-  private: GENERAL_BOOKING_URL,
-  smallGroup: GENERAL_BOOKING_URL,
-  hoop: GENERAL_BOOKING_URL,
+  youth: "https://calendly.com/connect-enterm0de/youth-group-training-1",
+  private: "https://calendly.com/connect-enterm0de/private-1-on-1-1",
+  smallGroup: "https://calendly.com/connect-enterm0de/small-group-1",
+  hoop: "https://calendly.com/connect-enterm0de/hoop-with-mode-2",
   training: GENERAL_BOOKING_URL,
-  wellness: GENERAL_BOOKING_URL,
+  wellness: "https://calendly.com/connect-enterm0de/recover-with-mode-1",
 } as const;
 
 export const PERFORMANCE_INQUIRY_LINKS = {
