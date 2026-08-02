@@ -42,8 +42,8 @@ const dimensions: Dimension[] = [
   {
     name: "SENEGAL MARKETPLACE",
     tagline: "The Culture Realm",
-    href: "#",
-    locked: true,
+    href: "/senegal",
+    locked: false,
     accent: "#e6483c",
     image: null,
     index: "04",
