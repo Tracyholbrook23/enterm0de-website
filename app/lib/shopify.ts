@@ -31,23 +31,33 @@ function getShopifyConfig() {
   return { domain, token };
 }
 
-export async function shopifyFetch<T>(query: string, variables?: Record<string, unknown>) {
+export async function shopifyFetch<T>(
+  query: string,
+  variables?: Record<string, unknown>,
+  buyerIp?: string,
+) {
   const { domain, token } = getShopifyConfig();
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+    "Shopify-Storefront-Private-Token": token,
+  };
+  if (buyerIp) {
+    headers["Shopify-Storefront-Buyer-IP"] = buyerIp;
+  }
+
   const response = await fetch(
     `https://${domain}/api/${SHOPIFY_API_VERSION}/graphql.json`,
     {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Shopify-Storefront-Private-Token": token,
-      },
+      headers,
       body: JSON.stringify({ query, variables }),
       next: { revalidate: 300 },
     },
   );
 
   if (!response.ok) {
-    throw new Error("Shopify could not be reached.");
+    const bodyText = await response.text().catch(() => "");
+    throw new Error(`Shopify could not be reached (${response.status}). ${bodyText}`.trim());
   }
 
   const result = (await response.json()) as ShopifyResponse<T>;
@@ -58,7 +68,7 @@ export async function shopifyFetch<T>(query: string, variables?: Record<string, 
   return result.data;
 }
 
-export async function getProducts(): Promise<StorefrontProduct[]> {
+export async function getProducts(buyerIp?: string): Promise<StorefrontProduct[]> {
   const data = await shopifyFetch<{
     products: {
       nodes: Array<{
@@ -87,7 +97,10 @@ export async function getProducts(): Promise<StorefrontProduct[]> {
         }
       }
     }
-  `);
+  `,
+    undefined,
+    buyerIp,
+  );
 
   return data.products.nodes.map((product) => ({
     ...product,

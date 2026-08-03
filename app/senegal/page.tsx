@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import SenegalStore from "./SenegalStore";
 import { getProducts, type StorefrontProduct } from "../lib/shopify";
 
@@ -12,8 +13,11 @@ export default async function SenegalPage() {
   let unavailable = false;
 
   try {
-    products = await getProducts();
-  } catch {
+    const headerList = await headers();
+    const buyerIp = headerList.get("x-forwarded-for")?.split(",")[0]?.trim();
+    products = await getProducts(buyerIp);
+  } catch (error) {
+    console.error("Senegal marketplace: failed to load Shopify products", error);
     unavailable = true;
   }
 
