@@ -45,7 +45,7 @@ const dimensions: Dimension[] = [
     href: "/senegal",
     locked: false,
     accent: "#e6483c",
-    image: null,
+    image: "/images/senegal/IMG_2446.JPG",
     index: "04",
   },
 ];

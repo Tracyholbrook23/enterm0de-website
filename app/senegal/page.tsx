@@ -29,12 +29,12 @@ export default async function SenegalPage() {
       <section className="relative overflow-hidden">
         <div className="absolute inset-0 -z-10">
           <Image
-            src="/images/senegal/IMG_2122.jpeg"
+            src="/images/senegal/IMG_1519.jpeg"
             alt=""
             fill
             priority
             sizes="100vw"
-            className="object-cover object-top"
+            className="object-cover"
           />
           <div
             className="absolute inset-0"
