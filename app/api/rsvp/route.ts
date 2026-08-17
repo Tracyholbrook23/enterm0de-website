@@ -1,4 +1,12 @@
+import { isMailerConfigured, sendMail } from "../../lib/mailer";
+
 const EXPERIENCE_VALUES = new Set(["new", "some", "active"]);
+const EXPERIENCE_LABELS: Record<string, string> = {
+  new: "New — never traded",
+  some: "Some experience",
+  active: "Active trader",
+};
+const NOTIFY_EMAIL = process.env.RSVP_NOTIFY_EMAIL || "connect@enterm0de.com";
 
 type RsvpPayload = {
   name: string;
@@ -48,12 +56,6 @@ export async function POST(request: Request) {
     );
   }
 
-  // No email/CRM/database provider is configured for this project yet
-  // (see app/api/shopify/cart/route.ts for the only other backend
-  // integration currently in the codebase). Logging server-side keeps this
-  // a real, validated endpoint rather than a client-side illusion of
-  // success — RSVPs land in Vercel's function logs until a real
-  // destination (email service, spreadsheet, CRM) is connected.
   console.log("[austin-link-up-rsvp]", {
     name,
     phone,
@@ -61,6 +63,41 @@ export async function POST(request: Request) {
     experience,
     receivedAt: new Date().toISOString(),
   });
+
+  if (!isMailerConfigured()) {
+    // SMTP credentials for connect@enterm0de.com (Namecheap Private Email)
+    // haven't been added as env vars yet — see app/lib/mailer.ts. Until
+    // then the RSVP is still captured above in the server logs rather than
+    // silently lost, but Mo won't get an email for it.
+    console.warn(
+      "[austin-link-up-rsvp] SMTP not configured (SMTP_USER/SMTP_PASS) — RSVP was not emailed.",
+    );
+    return Response.json({ ok: true });
+  }
+
+  try {
+    await sendMail({
+      to: NOTIFY_EMAIL,
+      replyTo: email || undefined,
+      subject: `Austin Link Up RSVP — ${name}`,
+      text: [
+        "New RSVP for Austin Link Up (Money Printers x Pull Up Boizz).",
+        "",
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Email: ${email || "Not provided"}`,
+        `Trading experience: ${EXPERIENCE_LABELS[experience] ?? experience}`,
+        "",
+        `Received: ${new Date().toLocaleString("en-US", { timeZone: "America/Chicago" })} CST`,
+      ].join("\n"),
+    });
+  } catch (err) {
+    console.error("[austin-link-up-rsvp] Failed to send notification email:", err);
+    return Response.json(
+      { error: "We couldn't confirm your RSVP right now. Please try again in a moment." },
+      { status: 502 },
+    );
+  }
 
   return Response.json({ ok: true });
 }
