@@ -9,6 +9,7 @@ import FocusAreas from "./FocusAreas";
 import TradingGallery from "./TradingGallery";
 import MarketOverview from "./MarketOverview";
 import ChooseYourPath from "./ChooseYourPath";
+import AustinLinkUpRSVP from "./AustinLinkUpRSVP";
 
 export const metadata: Metadata = {
   title: "MØDE Trading — The Market Realm",
@@ -203,13 +204,18 @@ export default function TradingPage() {
           </div>
         </Reveal>
 
+        {/* AUSTIN LINK UP — event RSVP, gold/orange accent local to this section */}
+        <Reveal className="w-full">
+          <AustinLinkUpRSVP />
+        </Reveal>
+
         {/* FOCUS AREAS */}
         <Reveal id="focus" className="w-full scroll-mt-24 text-left">
           <span
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            04 / FOCUS
+            05 / FOCUS
           </span>
           <h2
             className="mb-9 mt-2.5 font-display font-bold text-electric-white"
@@ -226,7 +232,7 @@ export default function TradingPage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            05 / LIVE MARKETS
+            06 / LIVE MARKETS
           </span>
           <h2
             className="mb-6 mt-2.5 font-display font-bold text-electric-white"
@@ -248,7 +254,7 @@ export default function TradingPage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            06 / FAQ
+            07 / FAQ
           </span>
           <h2
             className="mb-9 mt-2.5 font-display font-bold text-electric-white"
