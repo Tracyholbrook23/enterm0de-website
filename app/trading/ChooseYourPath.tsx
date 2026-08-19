@@ -62,6 +62,9 @@ type PathCard = {
   /** Full-bleed background photo, shown with the same photo + bottom-scrim
    * treatment as the 1House Lanes cards. */
   image?: string;
+  /** Short promo callout rendered as a pill badge (e.g. a broker deposit
+   * bonus). Optional — only the GenesisFX card uses this right now. */
+  promo?: string;
 };
 
 // Order + copy per Mo's direct feedback (forwarded 2026-07-20): this reads
@@ -85,15 +88,16 @@ const PATHS: PathCard[] = [
   {
     title: "Open a Free GenesisFX Account",
     description:
-      "Open a free individual account with the broker Mo is partnered with and uses within his trading ecosystem. Opening an account is free; trading requires funded capital and involves risk.",
+      "Open a free individual account with the broker Mo is partnered with and uses within his trading ecosystem. New qualifying accounts can also claim a 200% first-deposit bonus — deposit $1,000 and receive $3,000 in trading margin. Opening an account is free; trading requires funded capital and involves risk.",
     links: [
       {
         label: "OPEN A FREE ACCOUNT",
-        href: "https://dashboard.genesisfxmarkets.com/auth/register?ref=GFXB2010712",
+        href: "https://dashboard.genesisfxmarkets.com/auth/register?promo=MO/TRU",
       },
     ],
+    promo: "200% FTD BONUS",
     disclosure:
-      "Mo/MØDE has a partnership relationship with GenesisFX and may receive compensation based on qualifying activity. Opening an account does not guarantee trading results. Trading involves substantial risk of loss.",
+      "Mo/MØDE has a partnership relationship with GenesisFX and may receive compensation based on qualifying activity. The 200% first-deposit bonus is provided directly by GenesisFX and is subject to their bonus terms, eligibility requirements, and any conditions attached to withdrawing bonus funds. Opening an account does not guarantee trading results. Trading involves substantial risk of loss.",
     image: "/images/path-genesisfx.jpg",
   },
   {
@@ -281,6 +285,14 @@ function PathCardTile({
           >
             STEP {i + 1}
           </span>
+          {card.promo && (
+            <span
+              className="rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.1em]"
+              style={{ background: ACCENT, color: "#050505" }}
+            >
+              {card.promo}
+            </span>
+          )}
         </div>
 
         {/* On photo cards, push title/description down to the dark bottom

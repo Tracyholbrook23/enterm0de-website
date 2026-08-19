@@ -1,27 +1,33 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { headers } from "next/headers";
-import SenegalStore from "./SenegalStore";
-import SenegalGallery from "./SenegalGallery";
+import MarketplaceTabs from "./MarketplaceTabs";
 import { getProducts, type StorefrontProduct } from "../lib/shopify";
 
 export const metadata: Metadata = {
-  title: "Senegal Marketplace",
-  description: "Shop Senegal Marketplace — curated MØDE releases rooted in culture and movement.",
+  title: "MØDE Marketplace",
+  description:
+    "Shop MØDE Marketplace — Senegal Marketplace's authentic culture and craft, plus MØDE Collectives' sneakers, streetwear, and jerseys.",
 };
 
-export default async function SenegalPage() {
-  let products: StorefrontProduct[] = [];
-  let unavailable = false;
-
+async function loadStore(store: "senegal" | "collectives", buyerIp?: string) {
   try {
-    const headerList = await headers();
-    const buyerIp = headerList.get("x-forwarded-for")?.split(",")[0]?.trim();
-    products = await getProducts(buyerIp);
+    const products = await getProducts(store, buyerIp);
+    return { products, unavailable: false };
   } catch (error) {
-    console.error("Senegal marketplace: failed to load Shopify products", error);
-    unavailable = true;
+    console.error(`MØDE Marketplace: failed to load "${store}" Shopify products`, error);
+    return { products: [] as StorefrontProduct[], unavailable: true };
   }
+}
+
+export default async function SenegalPage() {
+  const headerList = await headers();
+  const buyerIp = headerList.get("x-forwarded-for")?.split(",")[0]?.trim();
+
+  const [senegal, collectives] = await Promise.all([
+    loadStore("senegal", buyerIp),
+    loadStore("collectives", buyerIp),
+  ]);
 
   return (
     <main className="relative flex-1 overflow-hidden pt-16">
@@ -45,22 +51,13 @@ export default async function SenegalPage() {
           />
         </div>
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-24">
-          <p className="font-body text-xs tracking-[0.3em] text-[#ff8279]">04 / THE CULTURE REALM</p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[0.9] tracking-[0.04em] sm:text-7xl">SENEGAL<br />MARKETPLACE</h1>
-          <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-electric-white/70">Culture, identity, and limited releases. Shop MØDE directly, then complete your purchase through secure Shopify checkout.</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#ff8279]">04 / THE MARKETPLACE REALM</p>
+          <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[0.9] tracking-[0.04em] sm:text-7xl">MØDE<br />MARKETPLACE</h1>
+          <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-electric-white/70">Two stores, one MØDE. Senegal Marketplace brings authentic culture and craft; MØDE Collectives brings sneakers, streetwear, and jerseys. Shop directly, then complete your purchase through secure Shopify checkout.</p>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 pt-14 sm:px-8 sm:pt-20">
-        <p className="font-body text-xs tracking-[0.3em] text-[#ff8279]">CULTURE &amp; COMMUNITY</p>
-        <h2 className="mt-3 font-display text-2xl font-bold tracking-[0.06em] sm:text-3xl">Rooted in Senegal.</h2>
-        <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-electric-white/60">A look at the people, places, and pieces behind the marketplace.</p>
-        <div className="mt-8">
-          <SenegalGallery />
-        </div>
-      </section>
-
-      {unavailable ? <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-8"><div className="border border-[#e6483c]/30 bg-[#e6483c]/10 px-6 py-8"><p className="font-display text-xl tracking-[0.1em]">MARKETPLACE ACTIVATING SOON</p><p className="mt-2 font-body text-sm text-electric-white/65">The product connection is being finalized. Please check back shortly.</p></div></section> : <SenegalStore products={products} />}
+      <MarketplaceTabs senegal={senegal} collectives={collectives} />
     </main>
   );
 }

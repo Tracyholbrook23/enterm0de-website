@@ -20,23 +20,42 @@ type ShopifyResponse<T> = {
 
 const SHOPIFY_API_VERSION = "2026-01";
 
-function getShopifyConfig() {
-  const domain = process.env.SHOPIFY_STORE_DOMAIN;
-  const token = process.env.SHOPIFY_STOREFRONT_PRIVATE_TOKEN;
+/** MØDE Marketplace is two separate Shopify stores under one page:
+ * Senegal Marketplace (modesenegal.shop, live) and MØDE Collectives
+ * (modecollectives.com, credentials not added yet). Each store key maps to
+ * its own pair of env vars so they can go live independently. */
+export type StoreKey = "senegal" | "collectives";
+
+const STORE_ENV: Record<StoreKey, { domainVar: string; tokenVar: string }> = {
+  senegal: {
+    domainVar: "SHOPIFY_STORE_DOMAIN",
+    tokenVar: "SHOPIFY_STOREFRONT_PRIVATE_TOKEN",
+  },
+  collectives: {
+    domainVar: "SHOPIFY_COLLECTIVES_STORE_DOMAIN",
+    tokenVar: "SHOPIFY_COLLECTIVES_STOREFRONT_PRIVATE_TOKEN",
+  },
+};
+
+function getShopifyConfig(store: StoreKey) {
+  const { domainVar, tokenVar } = STORE_ENV[store];
+  const domain = process.env[domainVar];
+  const token = process.env[tokenVar];
 
   if (!domain || !token) {
-    throw new Error("Shopify storefront credentials are not configured.");
+    throw new Error(`Shopify storefront credentials are not configured for "${store}" (expected ${domainVar} / ${tokenVar}).`);
   }
 
   return { domain, token };
 }
 
 export async function shopifyFetch<T>(
+  store: StoreKey,
   query: string,
   variables?: Record<string, unknown>,
   buyerIp?: string,
 ) {
-  const { domain, token } = getShopifyConfig();
+  const { domain, token } = getShopifyConfig(store);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "Shopify-Storefront-Private-Token": token,
@@ -68,7 +87,7 @@ export async function shopifyFetch<T>(
   return result.data;
 }
 
-export async function getProducts(buyerIp?: string): Promise<StorefrontProduct[]> {
+export async function getProducts(store: StoreKey, buyerIp?: string): Promise<StorefrontProduct[]> {
   const data = await shopifyFetch<{
     products: {
       nodes: Array<{
@@ -81,8 +100,10 @@ export async function getProducts(buyerIp?: string): Promise<StorefrontProduct[]
         variants: { nodes: StorefrontProduct["variants"] };
       }>;
     };
-  }>(`
-    query SenegalProducts {
+  }>(
+    store,
+    `
+    query MarketplaceProducts {
       products(first: 24, sortKey: CREATED_AT, reverse: true) {
         nodes {
           id

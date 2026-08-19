@@ -22,6 +22,12 @@ const INQUIRY_TYPES = {
     description:
       "Camps and clinics are activating soon. Share your city, athlete information, and interest so MØDE can plan upcoming opportunities.",
   },
+  challenge: {
+    eyebrow: "MØDE 1V1 CHALLENGE",
+    title: "Apply to challenge MØDE.",
+    description:
+      "Tell us about your game and why you want the matchup. MØDE reviews every application before approving a challenge and sending payment details.",
+  },
 } as const;
 
 type InquiryType = keyof typeof INQUIRY_TYPES;

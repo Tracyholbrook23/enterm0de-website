@@ -27,7 +27,7 @@ export default function TermsPage() {
 
       <div className="flex max-w-2xl flex-col gap-6 text-left font-body text-sm leading-relaxed text-electric-white/75 sm:text-base">
         <p>
-          Welcome to enterm0de.com, operated by M0DE Holdings LLC. By
+          Welcome to enterm0de.com, operated by Enter Mode Holdings LLC. By
           accessing or using this site, you agree to these Terms of Service.
         </p>
 
@@ -50,7 +50,12 @@ export default function TermsPage() {
               trading journey
             </li>
             <li>MØDE Performance (coming soon) — basketball training services</li>
-            <li>Senegal Marketplace (coming soon) — e-commerce store</li>
+            <li>
+              MØDE Marketplace — two e-commerce stores: Senegal Marketplace
+              (authentic Senegalese products, sourced directly from Senegal)
+              and MØDE Collectives (authentic sneakers, streetwear, and
+              soccer jerseys, coming soon)
+            </li>
           </ul>
         </div>
 
@@ -130,7 +135,7 @@ export default function TermsPage() {
           <p className="text-electric-white/70">
             All content on this site—including the MØDE name, logo, brand
             assets, and original written/video content—is the property of
-            M0DE Holdings LLC and may not be reproduced without permission.
+            Enter Mode Holdings LLC and may not be reproduced without permission.
           </p>
         </div>
 
@@ -139,7 +144,7 @@ export default function TermsPage() {
             8. LIMITATION OF LIABILITY
           </h2>
           <p className="text-electric-white/70">
-            To the fullest extent permitted by law, M0DE Holdings LLC is
+            To the fullest extent permitted by law, Enter Mode Holdings LLC is
             not liable for any indirect, incidental, or consequential
             damages arising from your use of this site or any service
             offered through it.

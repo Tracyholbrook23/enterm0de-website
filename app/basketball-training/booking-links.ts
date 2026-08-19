@@ -1,5 +1,4 @@
-const GENERAL_BOOKING_URL =
-  "https://calendly.com/connect-enterm0de/m0de-performance-booking";
+const GENERAL_BOOKING_URL = "https://calendly.com/connect-enterm0de";
 
 /**
  * Replace individual fallback values with Mo's paid Calendly event URLs as
@@ -14,6 +13,9 @@ export const PERFORMANCE_BOOKING_LINKS = {
   hoop: "https://calendly.com/connect-enterm0de/hoop-with-mode-2",
   training: GENERAL_BOOKING_URL,
   wellness: "https://calendly.com/connect-enterm0de/recover-with-mode-1",
+  oneOnOne: "https://calendly.com/connect-enterm0de/1v1-challenge",
+  sharpshooter: "https://calendly.com/connect-enterm0de/sharpshooter-mode",
+  athleticism: "https://calendly.com/connect-enterm0de/mode-athleticism",
 } as const;
 
 export const PERFORMANCE_INQUIRY_LINKS = {

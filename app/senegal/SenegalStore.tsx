@@ -2,7 +2,12 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import type { StorefrontProduct } from "../lib/shopify";
+import type { StorefrontProduct, StoreKey } from "../lib/shopify";
+
+// Historical filename (this used to be Senegal-only) — the component itself
+// is now shared by both MØDE Marketplace tabs (Senegal + Collectives), with
+// the accent color, copy, and which Shopify store to check out against all
+// passed in as props.
 
 type CartItem = {
   variantId: string;
@@ -16,7 +21,33 @@ type CartItem = {
 const money = (amount: string, currencyCode: string) =>
   new Intl.NumberFormat("en-US", { style: "currency", currency: currencyCode }).format(Number(amount));
 
-export default function SenegalStore({ products }: { products: StorefrontProduct[] }) {
+function hexToRgb(hex: string): [number, number, number] {
+  const h = hex.replace("#", "");
+  const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h, 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+
+function rgba(hex: string, a: number) {
+  const [r, g, b] = hexToRgb(hex);
+  return `rgba(${r}, ${g}, ${b}, ${a})`;
+}
+
+export default function MarketplaceStore({
+  store,
+  products,
+  accent,
+  tagline,
+  fallbackDescription,
+  emptyMessage,
+}: {
+  store: StoreKey;
+  products: StorefrontProduct[];
+  /** Hex accent color driving borders/buttons/glow for this store's tab. */
+  accent: string;
+  tagline: string;
+  fallbackDescription: string;
+  emptyMessage: string;
+}) {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [open, setOpen] = useState(false);
   const [checkingOut, setCheckingOut] = useState(false);
@@ -72,6 +103,7 @@ export default function SenegalStore({ products }: { products: StorefrontProduct
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          store,
           lines: cart.map(({ variantId, quantity }) => ({ merchandiseId: variantId, quantity })),
         }),
       });
@@ -88,8 +120,21 @@ export default function SenegalStore({ products }: { products: StorefrontProduct
     <>
       <div className="sticky top-[53px] z-30 border-y border-white/10 bg-void-black/90 px-4 py-3 backdrop-blur sm:px-8">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
-          <p className="font-body text-[11px] tracking-[0.2em] text-electric-white/55">SHOP THE CULTURE</p>
-          <button type="button" onClick={() => setOpen(true)} className="rounded-full border border-[#e6483c]/60 px-4 py-2 font-body text-xs tracking-[0.16em] text-electric-white transition hover:border-[#e6483c] hover:bg-[#e6483c]/15">
+          <p className="font-body text-[11px] tracking-[0.2em] text-electric-white/55">{tagline}</p>
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="rounded-full border px-4 py-2 font-body text-xs tracking-[0.16em] text-electric-white transition"
+            style={{ borderColor: rgba(accent, 0.6) }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.borderColor = accent;
+              e.currentTarget.style.backgroundColor = rgba(accent, 0.15);
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.borderColor = rgba(accent, 0.6);
+              e.currentTarget.style.backgroundColor = "transparent";
+            }}
+          >
             CART {count ? `(${count})` : ""}
           </button>
         </div>
@@ -99,11 +144,22 @@ export default function SenegalStore({ products }: { products: StorefrontProduct
         {products.length ? (
           <div className="mx-auto grid max-w-6xl gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {products.map((product) => (
-              <ProductCard key={product.id} product={product} onAdd={addToCart} />
+              <ProductCard
+                key={product.id}
+                product={product}
+                onAdd={addToCart}
+                accent={accent}
+                fallbackDescription={fallbackDescription}
+              />
             ))}
           </div>
         ) : (
-          <p className="mx-auto max-w-xl border border-[#e6483c]/30 bg-[#e6483c]/10 px-6 py-8 text-center font-body text-sm text-electric-white/70">The marketplace is preparing its first drop. Check back soon.</p>
+          <p
+            className="mx-auto max-w-xl px-6 py-8 text-center font-body text-sm text-electric-white/70"
+            style={{ border: `1px solid ${rgba(accent, 0.3)}`, background: rgba(accent, 0.1) }}
+          >
+            {emptyMessage}
+          </p>
         )}
       </section>
 
@@ -120,7 +176,20 @@ export default function SenegalStore({ products }: { products: StorefrontProduct
                 </div>
               ))}
             </div>
-            <div className="border-t border-white/10 pt-5"><div className="mb-4 flex justify-between font-display text-xl tracking-wide"><span>SUBTOTAL</span><span>{money(String(total), currency)}</span></div>{error && <p className="mb-3 font-body text-xs text-[#ff8d85]">{error}</p>}<button type="button" disabled={!cart.length || checkingOut} onClick={checkout} className="w-full bg-[#e6483c] px-5 py-4 font-body text-xs font-semibold tracking-[0.18em] text-white transition hover:bg-[#f45b4f] disabled:cursor-not-allowed disabled:opacity-40">{checkingOut ? "OPENING CHECKOUT..." : "SECURE CHECKOUT"}</button><p className="mt-3 text-center font-body text-[10px] tracking-wide text-electric-white/40">PAYMENT, SHIPPING, AND TAXES ARE CONFIRMED AT SHOPIFY CHECKOUT.</p></div>
+            <div className="border-t border-white/10 pt-5">
+              <div className="mb-4 flex justify-between font-display text-xl tracking-wide"><span>SUBTOTAL</span><span>{money(String(total), currency)}</span></div>
+              {error && <p className="mb-3 font-body text-xs text-[#ff8d85]">{error}</p>}
+              <button
+                type="button"
+                disabled={!cart.length || checkingOut}
+                onClick={checkout}
+                className="w-full px-5 py-4 font-body text-xs font-semibold tracking-[0.18em] text-white transition disabled:cursor-not-allowed disabled:opacity-40"
+                style={{ backgroundColor: accent }}
+              >
+                {checkingOut ? "OPENING CHECKOUT..." : "SECURE CHECKOUT"}
+              </button>
+              <p className="mt-3 text-center font-body text-[10px] tracking-wide text-electric-white/40">PAYMENT, SHIPPING, AND TAXES ARE CONFIRMED AT SHOPIFY CHECKOUT.</p>
+            </div>
           </div>
         </aside>
       )}
@@ -128,7 +197,17 @@ export default function SenegalStore({ products }: { products: StorefrontProduct
   );
 }
 
-function ProductCard({ product, onAdd }: { product: StorefrontProduct; onAdd: (product: StorefrontProduct, variantIndex: number) => void }) {
+function ProductCard({
+  product,
+  onAdd,
+  accent,
+  fallbackDescription,
+}: {
+  product: StorefrontProduct;
+  onAdd: (product: StorefrontProduct, variantIndex: number) => void;
+  accent: string;
+  fallbackDescription: string;
+}) {
   const [variantIndex, setVariantIndex] = useState(0);
   const variant = product.variants[variantIndex];
   if (!variant) return null;
@@ -136,7 +215,42 @@ function ProductCard({ product, onAdd }: { product: StorefrontProduct; onAdd: (p
   return (
     <article className="group overflow-hidden border border-white/10 bg-white/[0.025]">
       <div className="relative aspect-square overflow-hidden bg-[#171717]">{product.featuredImage ? <Image src={product.featuredImage.url} alt={product.featuredImage.altText ?? product.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover transition duration-500 group-hover:scale-105" /> : <div className="flex h-full items-center justify-center font-display text-xl tracking-[0.15em] text-electric-white/25">MØDE</div>}</div>
-      <div className="p-5"><p className="font-display text-xl font-bold tracking-[0.08em]">{product.title}</p><p className="mt-2 min-h-10 font-body text-sm leading-relaxed text-electric-white/60">{product.description || "Limited release from Senegal Marketplace."}</p><p className="mt-4 font-body text-sm font-semibold text-[#ff8279]">{money(variant.price.amount, variant.price.currencyCode)}</p>{product.variants.length > 1 && <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-electric-white/50">SELECT OPTION<select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-white/20 bg-[#111] px-3 py-2 font-body text-sm text-electric-white">{product.variants.map((item, index) => <option key={item.id} value={index} disabled={!item.availableForSale}>{item.title}{!item.availableForSale ? " — Sold out" : ""}</option>)}</select></label>}<button type="button" disabled={!variant.availableForSale} onClick={() => onAdd(product, variantIndex)} className="mt-5 w-full border border-[#e6483c]/70 px-4 py-3 font-body text-xs font-semibold tracking-[0.16em] text-[#ff9c95] transition hover:bg-[#e6483c] hover:text-white disabled:cursor-not-allowed disabled:border-white/10 disabled:text-electric-white/30">{variant.availableForSale ? "ADD TO CART" : "SOLD OUT"}</button></div>
+      <div className="p-5">
+        <p className="font-display text-xl font-bold tracking-[0.08em]">{product.title}</p>
+        <p className="mt-2 min-h-10 font-body text-sm leading-relaxed text-electric-white/60">{product.description || fallbackDescription}</p>
+        <p className="mt-4 font-body text-sm font-semibold" style={{ color: accent }}>{money(variant.price.amount, variant.price.currencyCode)}</p>
+        {product.variants.length > 1 && (
+          <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-electric-white/50">
+            SELECT OPTION
+            <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-white/20 bg-[#111] px-3 py-2 font-body text-sm text-electric-white">
+              {product.variants.map((item, index) => <option key={item.id} value={index} disabled={!item.availableForSale}>{item.title}{!item.availableForSale ? " — Sold out" : ""}</option>)}
+            </select>
+          </label>
+        )}
+        <button
+          type="button"
+          disabled={!variant.availableForSale}
+          onClick={() => onAdd(product, variantIndex)}
+          className="mt-5 w-full px-4 py-3 font-body text-xs font-semibold tracking-[0.16em] transition disabled:cursor-not-allowed disabled:border-white/10 disabled:text-electric-white/30"
+          style={
+            variant.availableForSale
+              ? { border: `1px solid ${accent}b3`, color: accent }
+              : { border: "1px solid rgba(255,255,255,0.1)" }
+          }
+          onMouseEnter={(e) => {
+            if (!variant.availableForSale) return;
+            e.currentTarget.style.backgroundColor = accent;
+            e.currentTarget.style.color = "#050505";
+          }}
+          onMouseLeave={(e) => {
+            if (!variant.availableForSale) return;
+            e.currentTarget.style.backgroundColor = "transparent";
+            e.currentTarget.style.color = accent;
+          }}
+        >
+          {variant.availableForSale ? "ADD TO CART" : "SOLD OUT"}
+        </button>
+      </div>
     </article>
   );
 }

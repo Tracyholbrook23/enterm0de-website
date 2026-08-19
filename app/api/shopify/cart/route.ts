@@ -1,12 +1,14 @@
-import { shopifyFetch } from "../../../lib/shopify";
+import { shopifyFetch, type StoreKey } from "../../../lib/shopify";
 
 type CartLine = { merchandiseId: string; quantity: number };
 
 export async function POST(request: Request) {
   let lines: CartLine[];
+  let store: StoreKey;
 
   try {
-    const body = (await request.json()) as { lines?: CartLine[] };
+    const body = (await request.json()) as { lines?: CartLine[]; store?: string };
+    store = body.store === "collectives" ? "collectives" : "senegal";
     lines = body.lines?.filter(
       (line) =>
         typeof line.merchandiseId === "string" &&
@@ -29,6 +31,7 @@ export async function POST(request: Request) {
         userErrors: Array<{ message: string }>;
       };
     }>(
+      store,
       `
         mutation CreateCart($input: CartInput!) {
           cartCreate(input: $input) {

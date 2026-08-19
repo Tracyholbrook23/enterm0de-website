@@ -25,7 +25,7 @@ export default function AboutPage() {
           fill
           sizes="100vw"
           priority
-          className="absolute inset-0 object-cover object-top"
+          className="absolute inset-0 object-cover object-[68%_18%]"
           style={{ filter: "saturate(.9) brightness(.85)" }}
         />
         <div

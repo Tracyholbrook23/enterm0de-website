@@ -54,7 +54,10 @@ export default function RootLayout({
       lang="en"
       className={`${rajdhani.variable} ${montserrat.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-void-black text-electric-white">
+      <body
+        className="min-h-full flex flex-col bg-void-black text-electric-white"
+        suppressHydrationWarning
+      >
         <Analytics />
         <MotionProvider>
           <ElectricField fixed />

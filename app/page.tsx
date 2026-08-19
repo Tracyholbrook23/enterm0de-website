@@ -5,6 +5,7 @@ import InstagramFeed from "./components/InstagramFeed";
 import HeroHeadline from "./components/home/HeroHeadline";
 import ScrollCue from "./components/home/ScrollCue";
 import HeroParallax from "./components/home/HeroParallax";
+import LightningBolt3D from "./components/home/LightningBolt3D";
 import StatementSection from "./components/home/StatementSection";
 import DimensionGrid from "./components/home/DimensionGrid";
 import Marquee from "./components/home/Marquee";
@@ -40,12 +41,12 @@ const dimensions: Dimension[] = [
     index: "03",
   },
   {
-    name: "SENEGAL MARKETPLACE",
-    tagline: "The Culture Realm",
+    name: "MØDE MARKETPLACE",
+    tagline: "The Marketplace Realm",
     href: "/senegal",
     locked: false,
     accent: "#e6483c",
-    image: "/images/senegal/IMG_2446.JPG",
+    image: "/images/senegal/IMG_1274.jpg",
     index: "04",
   },
 ];
@@ -61,14 +62,26 @@ export default function Home() {
           <section className="relative flex min-h-screen w-full flex-col items-center justify-center gap-8 px-4 py-14 text-center sm:gap-10 sm:px-12 sm:py-20">
             <HeroParallax>
               <div className="flex flex-col items-center gap-8 sm:gap-10">
-                <Image
-                  src="/images/mode-logo-primary.png"
-                  alt="MØDE"
-                  width={1536}
-                  height={1024}
-                  priority
-                  className="h-36 w-auto drop-shadow-[0_0_35px_rgba(245,217,10,0.35)] sm:h-52 md:h-64 lg:h-80"
-                />
+                <div className="relative flex items-center justify-center">
+                  <div
+                    className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2"
+                    style={{
+                      width: "min(60vw, 380px)",
+                      height: "min(60vw, 380px)",
+                      zIndex: -1,
+                    }}
+                  >
+                    <LightningBolt3D />
+                  </div>
+                  <Image
+                    src="/images/mode-logo-primary.png"
+                    alt="MØDE"
+                    width={1536}
+                    height={1024}
+                    priority
+                    className="h-36 w-auto sm:h-52 md:h-64 lg:h-80"
+                  />
+                </div>
 
                 <div className="flex flex-col items-center gap-4">
                   <HeroHeadline />

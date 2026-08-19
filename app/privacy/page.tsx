@@ -27,7 +27,7 @@ export default function PrivacyPage() {
 
       <div className="flex max-w-2xl flex-col gap-6 text-left font-body text-sm leading-relaxed text-electric-white/75 sm:text-base">
         <p>
-          MØDE operates enterm0de.com. This Privacy Policy explains what
+          MØDE, operated by Enter Mode Holdings LLC, runs enterm0de.com. This Privacy Policy explains what
           information we collect, how we use it, and your rights regarding
           that information.
         </p>
@@ -52,7 +52,7 @@ export default function PrivacyPage() {
               Trading journal submissions and communications (Trading
               Mentorship members)
             </li>
-            <li>Shipping and order information (Senegal Marketplace, once live)</li>
+            <li>Shipping and order information (MØDE Marketplace — Senegal Marketplace, and MØDE Collectives once live)</li>
           </ul>
           <p className="mb-2 font-semibold text-electric-white/85">
             Information collected automatically:
@@ -89,7 +89,7 @@ export default function PrivacyPage() {
           </h2>
           <ul className="list-disc space-y-1 pl-5 text-electric-white/70">
             <li>Stripe — payment processing</li>
-            <li>Shopify — Senegal Marketplace store (once live)</li>
+            <li>Shopify — MØDE Marketplace stores (Senegal Marketplace, live; MØDE Collectives, once live)</li>
             <li>Klaviyo — email marketing</li>
             <li>Google Analytics / Meta Pixel — site analytics and advertising</li>
             <li>Calendly — booking</li>
