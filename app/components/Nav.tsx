@@ -10,7 +10,8 @@ const LINKS: { name: string; href: string; locked?: boolean }[] = [
   { name: "1HOUSE", href: "/1house" },
   { name: "TRADING", href: "/trading" },
   { name: "PERFORMANCE", href: "/basketball-training" },
-  { name: "SENEGAL", href: "/senegal" },
+  { name: "EVENTS", href: "/performance" },
+  { name: "MARKETPLACE", href: "/senegal" },
   { name: "ABOUT", href: "/about" },
 ];
 

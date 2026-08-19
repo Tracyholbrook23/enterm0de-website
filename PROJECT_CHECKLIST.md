@@ -1,7 +1,15 @@
 # MØDE Website — Master Project Checklist
 
 Client: Mo Niang (MØDE) · Builder: Tracy Holbrook
-Last updated: 2026-07-21, end of session — paused by Tracy after committing and pushing the full working batch. **Commit `9346a75` (`Build MØDE Performance and polish realm pages`) is on `main` and `origin/main`.** TypeScript, ESLint, and the full Next.js production build were clean before the push. The only remaining local item is the intentionally untracked source-photo folder `M0de photos website/`; the optimized copies used by the site are already committed under `public/images/`.
+Last updated: 2026-08-19 — built the new "MØDE Events" section (Weekly Runs, Challenge MØDE, Challenge MØDE Himself) from Mo's "M0DE Performance" doc (shared 2026-08-16). See Section 8 below. `tsc`, `eslint`, and a full production build (`next build`) all clean. Not yet committed/pushed.
+
+Last updated: 2026-08-05 (later same day) — confirmed with Mo via text that MØDE Collectives lives inside enterm0de.com, not a separate site. Rebuilt `/senegal` into a single "MØDE Marketplace" page with a Senegal Marketplace / MØDE Collectives tab switcher; split `/refund-policy` into a Part 1 (Collectives) / Part 2 (Senegal) structure; updated nav, homepage card, `/terms`, `/privacy` to match. Collectives has no Shopify credentials yet, so its tab always shows "Activating Soon" until env vars are added. Not yet committed/pushed; `tsc`/`eslint` not run (sandbox out of disk space) — hand-reviewed instead, verify before pushing.
+
+Earlier same day: pulled Mo's "M0DE Collectives & M0DE Senegal" storefront copy doc into `/senegal` and `/refund-policy` (Senegal half only, before the Collectives-placement question was resolved).
+
+Previous checkpoint: 2026-07-23 — added the new "1v1 With MØDE" section to `/basketball-training` (see Section 5f).
+
+Previous checkpoint: 2026-07-21, end of session — paused by Tracy after committing and pushing the full working batch. **Commit `9346a75` (`Build MØDE Performance and polish realm pages`) is on `main` and `origin/main`.** TypeScript, ESLint, and the full Next.js production build were clean before the push. The only remaining local item is the intentionally untracked source-photo folder `M0de photos website/`; the optimized copies used by the site are already committed under `public/images/`.
 
 > **New chat starting here?** Read this doc, then jump straight to "Next up" near the bottom. The latest website work is committed and pushed; confirm the Vercel deployment status before assuming it is publicly live.
 
@@ -125,14 +133,29 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - **Resolved 2026-07-21:** approval received to publish the named players; the bio now names Alex Caruso, Jarrett Allen, Armoni Brooks, and Jamal Shead.
   - Verified again: `tsc --noEmit` and `eslint app/basketball-training` both clean after all of the above.
   - **Still not committed/pushed to `main`** — two full passes now sitting as local/session changes; review the rendered page for real before pushing.
+- [x] **1v1 With MØDE section added 2026-07-23** — new competitive 1-on-1 challenge product, $200–$300 launch pricing. Full detail in Section 5f below.
 
-### Senegal Marketplace (locked/coming soon)
-- [x] Placeholder copy ready: "SENEGAL MARKETPLACE — THE CULTURE REALM (Coming Soon)"
-- [x] FAQ — 4 Q&As drafted (authenticity, shipping TBD, limited drops explained, made-to-order availability)
-- [ ] **Ask Mo for the pricing structure + product mockup he references as already existing**
-- [ ] Product catalog, photography — none received yet
-- [ ] Payment processor — Stripe is the likely default (see Misc section)
-- [ ] Real photo needed for the homepage card (currently a gradient placeholder)
+### MØDE Marketplace (formerly "Senegal Marketplace") — two Shopify stores, one page (checklist catches up 2026-08-05)
+- [x] **Correction:** this section had been stale — the store is actually live at `/senegal` with a real Shopify Storefront API integration (`app/lib/shopify.ts`, cart/checkout in `SenegalStore.tsx`), not a locked "coming soon" placeholder. Updating status to match reality.
+- [x] **Mo emailed a Google Doc, "M0DE Collectives & M0DE Senegal" (shared via Drive/Gmail 2026-08-04), with launch storefront copy for two stores: MØDE Collectives (modecollectives.com) and MØDE Senegal Marketplace (modesenegal.shop).** First pass only pulled the Senegal half in (see below) since it wasn't yet clear where Collectives should live:
+  - New "Authentic. Sourced with intention." section added to `/senegal`, right after the hero — About Us + Product Authenticity & Sourcing Statement copy from the doc.
+  - New closing fine-print block on `/senegal` — cosmetic/consumable FDA notice (shea butter, black soap, teas, baobab, moringa, etc.), a shipping-timeline line linking out to `/refund-policy`, and the brand disclaimer.
+  - `/refund-policy` filled in for real using the doc's Part 2 policy: made-to-order/custom-clothing final-sale rule, a 7-day size-exchange window for ready-to-ship clothing (buyer covers return shipping), a 7-day return window for unopened skincare/consumables, a 48-hour damaged/defective/incorrect-item window, a Shipping section, and a Custom Sizing & Wedding Attire section. The old "hasn't launched yet" draft banner was replaced with an attorney-review caveat (matching Mo's own note in the doc), since the store is actually live.
+  - `/terms` — corrected the "Senegal Marketplace (coming soon)" line to reflect it's live.
+- [x] **Tracy texted Mo to confirm where Collectives should live — resolved same day.** Mo confirmed: MØDE Collectives is built into enterm0de.com (not a separate site), as its own section alongside Senegal. He also said the domain + a Shopify store are set up, though the link he actually shared back was the Senegal store — not confirmed to be a distinct Collectives store yet. Tracy has his Shopify account login and can pull the real domain/token herself once his Collectives store exists.
+- [x] **Rebuilt `/senegal` into "MØDE Marketplace" the same day**, per Tracy's direction (umbrella rename + tabs):
+  - Hero rebranded: "MØDE MARKETPLACE," eyebrow "04 / THE MARKETPLACE REALM," subhead explaining both stores live under one roof.
+  - New `MarketplaceTabs.tsx` — a tab switcher ("SENEGAL MARKETPLACE" / "MØDE COLLECTIVES") that swaps the entire section stack below the hero: each tab gets its own About/authenticity copy, its own fine-print disclaimer (Collectives' copy pulled from Part 1 of Mo's doc — single-unit-drop final-sale policy, authenticity statement, Nike/Adidas/etc. non-affiliation disclaimer), and its own product grid. Senegal's tab keeps the existing photo gallery; Collectives has no gallery yet (no photos received).
+  - `app/lib/shopify.ts` and `app/api/shopify/cart/route.ts` now take a `store: "senegal" | "collectives"` parameter, reading a separate pair of env vars per store (`SHOPIFY_STORE_DOMAIN`/`SHOPIFY_STOREFRONT_PRIVATE_TOKEN` for Senegal, `SHOPIFY_COLLECTIVES_STORE_DOMAIN`/`SHOPIFY_COLLECTIVES_STOREFRONT_PRIVATE_TOKEN` for Collectives — not set yet) so the two stores can go live independently.
+  - `SenegalStore.tsx` generalized into a shared `MarketplaceStore` component (accent color, copy, and store key now passed as props) — filename kept as-is to avoid an unnecessary rename/orphan-file risk, noted in a code comment.
+  - Collectives accent color: Electric MØDE Yellow `#F5D90A` (ties to core brand rather than inventing a 5th "realm" color). Since no Collectives Shopify credentials exist yet, that tab always renders "MØDE COLLECTIVES — ACTIVATING SOON" until the env vars are added.
+  - Nav updated ("SENEGAL" → "MARKETPLACE"), homepage dimension card renamed ("SENEGAL MARKETPLACE" → "MØDE MARKETPLACE," tagline → "The Marketplace Realm," card photo also swapped to the bridal henna "wedding" shot per Tracy's request), `/terms` and `/privacy` references updated to mention both stores.
+  - `/refund-policy` restructured into **Part 1 — MØDE Collectives** (final-sale-on-drops policy, wrong/defective-item window, sizing note, shipping/local pickup, pricing & availability, from Mo's doc Part 1) and **Part 2 — Senegal Marketplace** (the policy already built, renumbered 2.1–2.8).
+- [ ] **Blocked on:** real Collectives Shopify store domain + Storefront API token. Tracy has Mo's Shopify login and plans to pull this herself rather than wait on him.
+- [ ] **Still TBD (not answered in Mo's doc):** refund *processing* turnaround time for Senegal Marketplace — how many business days from receiving a return to issuing the refund. `/refund-policy` Section 2.5 still has a `[TBD]` placeholder for this one number.
+- [ ] **Flag for Tracy:** a third, different doc exists in Drive — "MØDE Marketplace ⚡" (shared 2026-07-29) — describing an inquiry-based marketplace (text-to-order, no checkout) with broader categories (Football Apparel, Footwear, Sports Gear, Fashion) alongside the Senegal goods. That's a different model than the live Shopify checkout stores and wasn't used for this pass since the 8/4 doc is Shopify-specific and matches what's actually built. Worth confirming with Mo which direction he actually wants long-term.
+- [ ] `tsc --noEmit` / `eslint` **not run this session (either pass)** — sandbox had no free disk space to boot both times. Hand-reviewed all changed files for syntax/type correctness instead. Run both for real on `app/lib/shopify.ts`, `app/api/shopify/cart/route.ts`, `app/senegal/**`, `app/refund-policy/page.tsx`, `app/terms/page.tsx`, `app/privacy/page.tsx`, `app/components/Nav.tsx`, and `app/page.tsx` before pushing.
+- [ ] Not yet committed/pushed to `main`.
 
 ### Contact
 - [x] Contact page live at `/contact` with all 4 channels
@@ -147,7 +170,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [x] 1House affiliate disclosure — drafted, ready to use
 - [ ] **Mo's own note: have an actual attorney review Privacy Policy / TOS / Cookie Policy before publishing** — given affiliate income + e-commerce + trading content all on one site, this is worth the small cost. Flag this to Mo directly. Pages are live but visibly marked as unreviewed drafts in the meantime.
 - [x] Return/Refund Policy — draft built live at `/refund-policy`, linked in footer. Covers made-to-order/final-sale items, eligible returns, damaged/defective handling, how to request, refund processing, return shipping costs. Several specifics (return window days, processing days, who eats return shipping) left as `[TBD]` placeholders pending Mo's decisions + Senegal store/payment setup. Marked as an unreviewed pre-launch draft.
-- [ ] Business registration/EIN — Mo is setting up "M0DE Holdings LLC," EIN not yet confirmed
+- [x] Business registration — Mo confirmed the LLC is registered as **Enter Mode Holdings LLC** (2026-07-30). Updated as the operating entity across Terms, Refund Policy, Privacy Policy, and the footer copyright line. EIN status not yet confirmed.
 - [ ] Copyright/trademark — not addressed yet; worth discussing trademark filing for the MØDE name/mark
 
 ## 5. Social Media (new section — fully specified by Mo)
@@ -226,6 +249,74 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
   - https://youtu.be/99mdc5hYG0U
   - https://youtu.be/hkSuSY3yYOM
 
+## 5f. 1v1 With MØDE (2026-07-23)
+- [x] Mo texted a new feature idea: a competitive 1-on-1 basketball challenge against him ("1V1 WITH MØDE"), plus longer-term concepts for a public wins/losses leaderboard (by city, with highlights) and eventual bracket-style "MØDE 1v1 Takeovers" community events.
+- [x] **Scope decision (Tracy, 2026-07-23):** build the launch-ready 1v1 Challenge only. Leaderboard and Takeovers are teased as one line of "coming down the line" copy in the section, not built as functional features — there's no data source/backend to populate a real leaderboard yet, and Takeovers was explicitly framed by Mo as a future idea ("could eventually build").
+- [x] **New section added to `/basketball-training`** as "05 / 1V1 WITH MØDE" (inserted right after Core Experiences & Pricing; Supporting Experiences through FAQ renumbered 06→10 accordingly). Copy adapted from Mo's message with emoji stripped (site convention — see 2026-07-20 second-pass note above, this page doesn't use decorative emoji anywhere else):
+  - Intro: "Think you've got game? Prove it." + the competitive-experience framing paragraph.
+  - Feature checklist (✓ style, matching the "Before you confirm" booking-policy block elsewhere on the page): structured series against MØDE, choice of format, tests scoring/defense/decision-making/conditioning, optional filmed content with consent, available locally + while MØDE travels.
+  - Format chips: First to 7 / First to 11 / First to 15 / Best-of series.
+  - **Pricing (per Tracy's decision): displayed as the range "$200–$300"** exactly as Mo gave it, with a note that court/facility costs are separate where applicable and a filmed/content package costs more.
+  - CTA: "CHALLENGE MØDE →", currently pointed at the general Calendly link (`PERFORMANCE_BOOKING_LINKS.oneOnOne` in `booking-links.ts`) since there's no dedicated 1v1 event yet — same fallback pattern used by every other tier. Swap in a real event URL once Mo creates one.
+  - Also added: "I WANT TO CHALLENGE MØDE" to the goal-based CTA row in "09 / Book Your MØDE", and a new FAQ entry explaining the 1v1 Challenge in "10 / FAQ".
+- [x] Verified: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [x] **Photo + visual-variety pass (2026-07-23, same day):** Tracy dropped a game photo into the repo (`public/images/1v1section picture.JPEG`, a cropped Instagram screenshot with a "10/10" carousel badge baked into the top-right corner) and flagged that the page overall "kind of all looks the same" when scrolling — every section is the same label/heading/paragraph/flat-card pattern, no photographic variety outside the hero and the existing galleries. Two things done:
+  - Cleaned the photo (cropped out the Instagram carousel badge, re-encoded to `public/images/1v1-mode.jpg`, 1320×1045, 118KB) and deleted the raw screenshot's usability as a background wasn't affected — original untouched in place.
+  - **Rebuilt "05 / 1V1 WITH MØDE" as a full-bleed cinematic photo section** — the photo now fills the whole section as a background (rounded-3xl, dark gradient overlay for legibility), with the copy/feature-list and the pricing/CTA each living in their own frosted glass panel (`bg-black/55` / accent-tinted `backdrop-blur-md`) nested on top of the photo, rather than the flat plain-dark-card treatment used elsewhere on the page. This mirrors the frosted-panel-over-photo pattern already used on `/trading`'s GenesisFX card, so it's consistent with the existing design system, not a new pattern.
+  - **This section is meant as a preview/proof-of-concept for a broader fix** — see "Next up" for the open question on how far to take the same treatment across the rest of the page.
+- [x] **Broader redesign pass, same day — Tracy confirmed "go broader now."** Picked 2 more sections and gave each a distinct composition instead of a photo (limited on unique basketball photography — the existing 3 shots are already all in the "Why Train With Mo" gallery, so reusing them again elsewhere would look repetitive rather than varied):
+  - **"01 / Why Train With Mo?"** rebuilt as an asymmetric two-column layout — bio paragraphs + the photo gallery on the left, a new nested "CREDENTIALS" panel on the right (the 4 stats restyled as a stacked list with dividers instead of the old uniform 2×2/4×1 tile grid). Previously this section was a single-column stack (paragraph → stat grid → paragraph → gallery); now it reads more like a profile spread.
+  - **"06 / Supporting Performance Experiences"** rebuilt from 4 identical boxes into a featured-card + list layout — MØDE Performance Lab (the only one of the four with real pricing) is now a larger highlighted card on the left, Run/Recover/Fuel With MØDE are a compact stacked list on the right. Data split into `SUPPORTING_FEATURED` + `SUPPORTING_LIST` in `page.tsx`.
+  - Left untouched for now: Proof of the Journey (02), Different Goals (03), Core Experiences pricing grid (04), Worldwide (07), How Booking Works (08), Book Your MØDE (09), FAQ (10) — these already read as structurally distinct from each other (link cards / tilt-chip grid / pricing cards / numbered steps / accordion), so the "everything looks the same" complaint was really about 01 and 06 being flat text+box stacks.
+- [x] Verified again: `tsc --noEmit` and `eslint app/basketball-training` both clean after the redesign pass.
+- [ ] **Not yet committed/pushed to `main`.**
+- [ ] Next: ask Mo for a dedicated Calendly event (with its own price/deposit) for the 1v1 Challenge, distinct from the general booking link. Revisit the leaderboard/Takeovers build-out once Mo has actual match results to populate it with. Take a real look at the rendered page (desktop + mobile) before pushing — this session's changes were verified via typecheck/lint only, not a visual pass.
+
+## 5g. Sharpshooter MØDE + MØDE Athleticism (2026-07-23)
+- [x] Mo emailed a Google Doc ("Sharpshooter M0DE & athleticism M0DE," shared via Drive 2026-07-23) asking for two new specialty pathway sections on `/basketball-training`, beyond general training. Full doc pulled via the Gmail/Drive connectors this session (`docs.google.com/document/d/1c7oSKmeK91IOcNgbVQYlWkzir3KuPp38WKT73t8WbQs`).
+- [x] **Both sections built**, inserted as "04 / SHARPSHOOTER MØDE" and "05 / MØDE ATHLETICISM" — right after "03 / Different Goals. Different MØDEs." and before "06 / Core Experiences & Pricing" (renumbered 06→12 accordingly, previously 04→10). Copy taken directly from Mo's doc:
+  - **Sharpshooter MØDE:** "Sharpen your shot. Find your spots. Become a threat." intro paragraph, a 7-item "What We Sharpen" card grid (mechanics, game-speed shooting, shot creation, range, footwork, IQ/shot selection, confidence under pressure), the "Identify the target..." mindset line as a pull-quote (same left-border-rule `blockquote` style already used on `/trading`), and CTA buttons "Enter Sharpshooter MØDE" / "Book Shooting Training."
+  - **MØDE Athleticism:** "Build your bounce. Move better. Play above the rim." intro (includes Mo's "6'2" athlete capable of explosive and advanced dunks" line), a 7-item "What We Develop" card grid (vertical jump, jump technique, explosiveness, speed/agility, body control, mobility, strength/power), a **Dunk Development progression** rendered as a chip-and-arrow ladder (Rim Touch → Consistent Rim Finishes → One-Hand → Two-Hand → Off-One/Off-Two Foot → Advanced Progressions — a new visual composition, not reused from elsewhere on the page), the "We're not chasing random exercises..." closing line, and CTA buttons "Unlock Your Athleticism" / "Book Athleticism Training."
+  - Also added "I Want To Sharpen My Shot" and "I Want To Build My Athleticism" to the goal-based CTA row in "11 / Book Your MØDE."
+  - New `sharpshooter` and `athleticism` keys added to `booking-links.ts`, both falling back to the general Calendly link (no dedicated events exist yet for either track — same fallback pattern as every other tier).
+- [x] **Scope decision:** Mo's doc also proposed reflowing the *entire* Performance page into 7 sequential tracks (Complete Player Development → Sharpshooter → Athleticism → **Basketball IQ + Film** → **Performance + Recovery** → **Mindset + Confidence** → **Athlete Lifestyle**) plus a closing "FIND YOUR MØDE" section. **Only Sharpshooter and Athleticism were built** — those are the only two tracks with actual copy behind them. Basketball IQ + Film, Mindset + Confidence, and Athlete Lifestyle are named only in Mo's outline with no real content yet, so they weren't fabricated. The existing "09 / Worldwide," "10 / How Booking Works," and "11 / Book Your MØDE" sections already cover the closing-CTA role Mo's "FIND YOUR MØDE" section would have played, so that wasn't duplicated either.
+- [x] Verified: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [ ] **Not yet committed/pushed to `main`.**
+- [x] **Real Calendly events wired in (2026-07-23):** Mo sent 3 dedicated event links, replacing the general-booking fallbacks in `booking-links.ts`:
+  - `oneOnOne` → `https://calendly.com/connect-enterm0de/1v1-challenge` ("🏀 1v1 Challenge")
+  - `sharpshooter` → `https://calendly.com/connect-enterm0de/sharpshooter-mode` ("🎯 Sharpshooter MØDE")
+  - `athleticism` → `https://calendly.com/connect-enterm0de/mode-athleticism` ("🚀 MØDE Athleticism")
+  All 3 verified live and correctly titled before wiring in. `tsc`/`eslint` clean.
+- [ ] Next: if Mo pushes on the full 7-track reflow, get the actual copy for Basketball IQ/Film, Mindset/Confidence, and Athlete Lifestyle before building those out — don't invent content for them.
+
+## 5h. Placeholder hero video (2026-07-23)
+- [x] Tracy asked about getting a Nike-style short video for the site (referencing Nike.com's autoplaying hero video treatment) and confirmed a placeholder is fine for now, to be swapped for real MØDE footage later.
+- [x] **Hero photo on `/basketball-training` replaced with an autoplaying, looped, muted background video.** Placeholder clip: "Man bouncing a basketball ball" from Mixkit (https://mixkit.co/free-stock-video/man-bouncing-a-basketball-ball-2272/), licensed under the **Mixkit Stock Video Free License, which explicitly permits commercial use** — checked before downloading, since some Mixkit clips are personal-use-only ("Mixkit Restricted License") and wouldn't be legal to use on a commercial site even temporarily. Saved locally at `public/videos/hero-placeholder.mp4` (1280×720, h264, 22.75s, 6.7MB). `basketball-photo-1.jpg` stays wired in as the `<video poster>` so the hero still looks correct before the clip loads or on any device that can't autoplay video.
+- [x] **Chose faceless-ish action b-roll over a close-up portrait** — this is a tracking/slow-motion shot of a generic person bouncing a ball, not a stock model's face front-and-center, to avoid the risk of a site visitor mistaking a stock actor for Mo.
+- [x] Verified: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [ ] **Flag: this conflicts with the hosting policy already set in Section 5e** ("don't commit large video files into the Next.js repo/GitHub — use YouTube/Vimeo embeds"). 6.7MB is small enough not to be a real problem today, but don't let more local video files pile up in `public/videos/` — once real MØDE footage is ready, move to a hosted embed (YouTube unlisted / Vimeo) rather than adding more local video files.
+- [ ] **Not yet committed/pushed to `main`.**
+- [ ] Next: swap `hero-placeholder.mp4` for real footage once `My Movie 2.mov` or Mo's camera-roll originals are reviewed and edited per the Section 5e plan.
+
+## 5i. Sharpshooter/Athleticism "more exciting" pass (2026-07-23)
+- [x] Tracy saw the Sharpshooter MØDE section rendered locally and flagged it as flat/static — asked for more excitement, animation, and photo/video. Two things done:
+  - **New `AnimatedFeatureGrid.tsx` component** — the "What We Sharpen" / "What We Develop" card grids on both new specialty sections now use cursor-tracking 3D tilt + a radial spotlight glow + a hover tone, same interaction language as `CoreExperiences.tsx`'s pricing cards and `/trading`'s `ChooseYourPath` cards, just lighter (no image/price/CTA, just a numbered title + description). Touch-safe via the same `useCanHover()` gate used everywhere else on the site. Previously these were static bordered boxes with no interactivity at all.
+  - **Video-backed intro panels** — the heading + intro paragraph on both sections now sit in a frosted-text-over-video panel (same full-bleed-media + nested-panel language as 05/1v1), instead of plain text directly on the dark background. Two more commercially-licensed Mixkit placeholder clips added, both verified as the **Mixkit Stock Video Free License (commercial use permitted)** before downloading, same check as the hero video:
+    - `public/videos/sharpshooter-placeholder.mp4` — originally "Skilled basketball player shooting baskets, training alone" (Mixkit 44448), 1280×720, 6s, 1.9MB. **Swapped out same day, see below.**
+    - `public/videos/athleticism-placeholder.mp4` — originally "Amateur basketball player doing a slam dunk" (Mixkit 2273), 1280×720, 19s, 5.7MB. **Swapped out same day, see below.**
+- [x] Verified: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [x] **Video swap, same day:** Tracy asked to move the shooting clip out of the Sharpshooter spot into Athleticism ("Build Your Bounce"), and find a *different* shooting clip for the now-empty Sharpshooter spot rather than reuse it. Done:
+  - `athleticism-placeholder.mp4` is now the former Sharpshooter clip (Mixkit 44448, "Skilled basketball player shooting baskets, training alone").
+  - `sharpshooter-placeholder.mp4` is now a different shooting clip — Mixkit 44447, "Basketball player shooting baskets while training alone" (https://mixkit.co/free-stock-video/basketball-player-shooting-baskets-while-training-alone-44447/), same commercial-use Mixkit Stock Video Free License, verified before downloading. 1280×720, 7.6s, 2.2MB.
+  - The old slam-dunk clip that used to live at `athleticism-placeholder.mp4` was deleted — had to request delete permission via `allow_cowork_file_delete` since files in this workspace folder are protected once written.
+  - Filenames referenced in `page.tsx` didn't change, only file contents were swapped, so no code edits were needed for this step.
+- [x] Verified again: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [ ] **`public/videos/` now has 3 placeholder files (~10.9MB total)** — still small enough to not be a real repo-bloat problem, but this is the second reminder (see 5h) not to let more pile up. Move to hosted embeds once real footage replaces these.
+- [x] **Poster-image fix, same day:** Tracy noticed the hero (and by extension the two new video panels) briefly showed Mo's real photo before cutting to the stock placeholder video of someone else — correctly flagged as the same "could be mistaken for Mo" risk raised earlier. Removed the `basketball-photo-1.jpg`/`basketball-photo-2.jpg` `<video poster>` attributes from all 3 video elements (hero, Sharpshooter panel, Athleticism panel); replaced with a neutral dark gradient (`linear-gradient(160deg, #171717 0%, #050505 100%)`, matching the site's own void-black/graphite palette) on the containing element so nothing implies "this is Mo" before the placeholder clip loads.
+- [x] **Copy fix, same day:** Tracy flagged that MØDE Performance is based in Austin and expanding, not worldwide yet. Swept every "worldwide" claim on the page and corrected it: metadata description, hero subhead, the 1v1 feature list, both FAQ answers ("Where are sessions held?" and "How do I book?"), the booking-steps copy, and the "09 / MØDE PERFORMANCE WORLDWIDE" eyebrow label (now "09 / MØDE PERFORMANCE ON THE ROAD"). The section's own body copy underneath was already accurately worded ("may also request sessions in other cities... if MØDE is already traveling") so that was left as-is — only the overstated "worldwide" language around it was fixed.
+- [x] Verified: `tsc --noEmit` and `eslint app/basketball-training` both clean.
+- [ ] **Not yet committed/pushed to `main`.**
+
 ## 6. Technical / Dev Build Tasks
 - [x] Domain confirmed — **enterm0de.com, already owned** by Mo
 - [x] Global layout: nav, footer, logo, fonts (Rajdhani/Montserrat) wired into Next.js
@@ -255,11 +346,43 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 - [ ] Final client review/sign-off with Mo
 - [ ] Go live
 
+## 8. MØDE Events — Weekly Runs, Challenge MØDE (new section, 2026-08-19)
+Deliberately separate from the existing `/basketball-training` "MØDE Performance" training pages (per Tracy's direction) — this is a new, distinct community/events initiative, not a replacement. The existing training-style "Challenge MØDE" 1v1 (`/performance-inquiry/challenge`, linked from `/basketball-training`) was left untouched.
+
+Sourced from Mo's Google Doc **"M0DE Performance"** (shared via Drive, 2026-08-16) — full event spec: weekly pickup runs, a ticketed Challenge MØDE bracket, and a public "Challenge MØDE Himself" 1v1 submission.
+
+- [x] New nav item **EVENTS** → `/performance` added (`app/components/Nav.tsx`), alongside the existing PERFORMANCE → `/basketball-training` item.
+- [x] `/performance` — landing page, 7 numbered sections per Mo's doc (Weekly Runs, Challenge Clips, Challenge MØDE, Challenge MØDE Himself, What to Expect, Past Challenges, Train at Home) plus an FAQ accordion. Reuses the homepage's `InstagramFeed` (SnapWidget, @m0.niang) for the Challenge Clips section since Mo didn't specify a different account.
+- [x] `/performance/apply` — Weekly Run application form (name/email/phone, experience level, where you've played, why you want in).
+- [x] `/performance/register` — Challenge MØDE competitor registration (format, teammates, experience, footage link).
+- [x] `/performance/tickets` — ticket info + request form (Spectator $15 / Competitor $25 / VIP $35). No live ticketing/payment yet — forms hand off by email, matching the "email handoff for now" decision.
+- [x] `/performance/challenge` — "Challenge MØDE Himself" submission, using Mo's own 6-question spec (name, phone/IG, why MØDE should take it seriously, experience level, footage link, availability).
+- [x] `/performance/policies` — consolidated event policies (Rules & Format, Waiver, Code of Conduct, Refund & Cancellation, Photo/Video Release, FAQ, Contact), with `#rules`/`#waiver`/`#refund`/`#faq` anchors per Mo's own "one policies page, multiple anchors" structure logic. Flagged as an unreviewed draft, same as the site's other legal pages.
+- [x] All 4 forms share one `EventForm.tsx` client component, posting to the same Formspree endpoint already wired to MØDE's inbox (`app/performance-inquiry/[type]/InquiryForm.tsx` uses the same one) — no new backend/API needed.
+- [x] New purple accent (`#a855f7`) picked for this section since green/orange/cyan/red/gold are already claimed by 1House/Performance/Trading/Senegal/About.
+
+**Flags for Mo — needs his input before this is really launch-ready:**
+1. **Naming collision:** his doc's own hero title is "MØDE Performance" — same phrase already used everywhere on `/basketball-training`. Built the new hero as "MØDE Events" instead to keep the two pages distinguishable; confirm this is OK or get his preferred name.
+2. **Weekly Run application form is incomplete.** His doc's "Application Form" bracket only lists 5 fields (Name/Contact/Experience Level/Where You've Played/Why You Want In) — those are what's built. But the doc also has orphaned reviewer notes referencing "#5/#6/#8" and "#9" (a filming-consent question) that imply a longer, ~9-question form that didn't make it into the doc intact. Ask Mo for the full original list before assuming the 5-field version is final.
+3. **No event date yet.** "Next Challenge MØDE: [TBA]" in his doc — tickets/register pages currently read as a waitlist ("MØDE will follow up once a date is announced"). Update once he sets one.
+4. Ticketing/ ideally the doc says forms should run through "the same Eventbrite/RunCheck setup" Tracy uses for RSVPs — not connected yet (Tracy has no live Eventbrite credentials for this project); revisit once/if Mo wants real online payment instead of the email-handoff forms.
+5. "Train at Home" ($29/mo, Section 7 of his doc) overlaps with the existing MØDE Home/Flow memberships already teased on `/basketball-training` — built as a simple "Activating Soon" pointer to that section rather than a duplicate build. Confirm with Mo whether these are the same product or two different things.
+6. Garbled emoji in the source doc (ð / ð️ icons) were dropped — this site never uses decorative emoji (see Section 3 note on `CoreExperiences.tsx`), so plain text/numerals were used instead, consistent with the rest of the site.
+
+**Not yet done:** cross-browser/real-device QA pass (same gap as the rest of the site, Section 7); commit + push to `main`.
+
 ---
 
 ## Next up (pick up here in a new session)
 
-### START HERE — session paused cleanly 2026-07-21
+### START HERE — session paused 2026-07-23
+1. **`/basketball-training` got a full pass this session (see Sections 5f/5g) — review the rendered page (desktop + mobile), then commit and push.** `tsc`/`eslint` clean throughout every step; not yet in git. Changes in order: new "1v1 With MØDE" section (full-bleed photo, nested frosted panels); a visual-variety redesign of "Why Train With Mo" (asymmetric bio/credentials split) and "Supporting Experiences" (featured card + list); then two brand-new specialty sections, "Sharpshooter MØDE" and "MØDE Athleticism," pulled from a Google Doc Mo shared today. Page is now 12 numbered sections, up from 10 at the start of the session.
+2. Ask Mo for dedicated Calendly events for: the 1v1 Challenge, Sharpshooter MØDE, and MØDE Athleticism (all three currently fall back to the general booking link in `booking-links.ts`).
+3. Leaderboard and "1v1 Takeovers" are intentionally not built yet — only teased in the section copy. Revisit once Mo has real match results and confirms he wants a public leaderboard.
+4. Mo's Sharpshooter/Athleticism doc also proposed reflowing the whole page into 7 tracks ending in a "FIND YOUR MØDE" section — only the 2 tracks with real copy got built (see 5g). If Mo wants the rest (Basketball IQ+Film, Mindset+Confidence, Athlete Lifestyle), get actual content from him first.
+5. If the visual-variety fix lands well, consider the same treatment for other pages that share this same flat-card pattern (`/1house`, `/trading` already got a photo-driven redesign pass on 2026-07-17 — worth a fresh look with the same eye).
+
+### Previous checkpoint — session paused cleanly 2026-07-21
 1. **Confirm the Vercel deployment for commit `9346a75` succeeded.** The repository is clean except for the intentionally untracked `M0de photos website/` source folder.
 2. [x] **Finished: added the real FAQ accordion to `/basketball-training`.** The content is fully sourced:
    - Source: Mo's original checklist doc ("M0DE Checklist filled") has a "Performance FAQ (ready for when this unlocks)" with 4 Q&As, 2 of which were `[Fill in]` placeholders. The 2026-07-20 "M0DE Performance" doc now answers both. Real FAQ content to use:
@@ -272,7 +395,7 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 
 ### Still open after that
 - [x] Approval received 2026-07-21 to name Alex Caruso, Jarrett Allen, Armoni Brooks, and Jamal Shead in the Performance bio; local page copy updated.
-- [~] Mo is gathering the Stripe/Calendly details. Recommendation sent: collect payment/deposit through Calendly + Stripe to secure capped sessions and reduce no-shows. Once Mo supplies the final paid event URLs, replace the fallback URLs in `app/basketball-training/booking-links.ts` and test every service checkout.
+- [x] **Stripe confirmed connected to Calendly (per Tracy, 2026-07-23)** — payment/deposit collection should already work on any Calendly event type Mo sets up with it enabled. Still waiting on Mo to actually create dedicated event types (with Stripe payment turned on) for 1v1 Challenge, Sharpshooter MØDE, and MØDE Athleticism — texted him 2026-07-23 asking for the 3 links. Once he sends them, replace the fallback URLs in `app/basketball-training/booking-links.ts` and test each checkout end to end.
 - Sort and process the basketball video batch Mo sent 2026-07-20 (screen recordings + `My Movie 2.mov` + IG/YouTube links) per the sourcing plan in Section 5e; text sent to Mo asking for originals/IG links where available
 - [~] Dedicated Performance inquiry paths built at `/performance-inquiry/city`, `/performance-inquiry/flex`, and `/performance-inquiry/waitlist`. Each collects contact, athlete/group, location, timing, and goal details, then prepares a complete email to `connect@enterm0de.com`. Replace the email-app handoff with a direct form-delivery service/API when an inbox provider is selected.
 - [x] Centralized service-specific Calendly destinations in `app/basketball-training/booking-links.ts`; every pricing card and goal CTA now has its own mapping key. They safely fall back to the current general Performance booking URL until Mo sends the final paid event links.
@@ -295,9 +418,10 @@ Earlier passes only captured the first half of "M0DE Checklist filled" (it got c
 2. Vector logo files + white/black icon variations (if available) — gold icon-only mark already found/in use (`mode-logo-alt.png`), just need the other color variations and true vector source files
 3. ~~Formal headshot photo~~ — received, live on About page
 4. ~~Confirm: is it OK for MØDE Performance to show real photos on a teaser page~~ — resolved 2026-07-20, Mo sent full launch copy/pricing, page should be built out for real now (see Section 3)
-5. **The Senegal Marketplace pricing structure + product mockup he references as already existing somewhere**
-6. EIN confirmation for M0DE Holdings LLC
-7. Refund policy specifics — mentorship refund window still `[TBD]` in TOS; Senegal Marketplace return window/processing days/return-shipping-cost owner still `[TBD]` in the new `/refund-policy` draft
+5. ~~The Senegal Marketplace pricing structure + product mockup~~ — resolved 2026-08-04/05: Mo sent the "M0DE Collectives & M0DE Senegal" storefront copy doc (pricing itself lives in the already-connected Shopify catalog); copy pulled into `/senegal` and `/refund-policy` (see Section 3). Still open: confirm with Mo whether the separate "MØDE Marketplace ⚡" inquiry-based doc (2026-07-29) is a competing direction or outdated.
+6. EIN confirmation for Enter Mode Holdings LLC
+7. Refund policy specifics — mentorship refund window still `[TBD]` in TOS; Senegal Marketplace return window and return-shipping-cost owner now filled in from Mo's 8/4 doc (see Section 3) — only refund *processing* turnaround (days) is still `[TBD]` in `/refund-policy`
 8. Actual downloadable photo/video files (asset list exists — hero portrait, business, ~~trading desk~~, basketball action, 1House/community, travel, Senegal/culture, candid, cinematic — 9 categories — plus 5 video clip types) — trading desk photo found in Drive and added 2026-07-20 (now live in the `/trading` gallery as `mo-trading-desk.jpg`); still only have links/a handful of files for the rest, not the full shot list
 9. ~~Calendly link~~ — received, live on Contact page. Still need: hosting/domain access, stock photo/video subscription info (if any)
 10. Attorney review of Privacy Policy / TOS / Cookie Policy before these go live
+11. **New (2026-08-19):** the real, complete Weekly Run application questions (his doc's list appears cut short — see Section 8, flag 2), a confirmed Challenge MØDE date/venue, and a decision on whether "Train at Home" is the same product as the existing MØDE Home/Flow memberships
