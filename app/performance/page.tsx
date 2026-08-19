@@ -48,10 +48,7 @@ export default function PerformanceEventsPage() {
       {/* HERO */}
       <section
         className="relative flex min-h-[92vh] items-center overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(circle at 80% 0%, rgba(168,85,247,0.22), transparent 45%), linear-gradient(180deg, #120a17 0%, #050505 55%)",
-        }}
+        style={{ background: "linear-gradient(160deg, #171717 0%, #050505 100%)" }}
       >
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col px-6 py-28 sm:px-[6vw]">
           <span

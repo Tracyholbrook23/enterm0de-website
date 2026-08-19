@@ -27,6 +27,9 @@ const dimensions: Dimension[] = [
     href: "/trading",
     locked: false,
     accent: "#22d3ee",
+    // No gradient glow/shadow for this card (2026-08-19: cut per Tracy) —
+    // cyan stays as Trading's accent color, just without the colored wash.
+    flatAccent: true,
     image: "/images/trading-chart-1.jpg",
     index: "02",
   },

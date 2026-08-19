@@ -15,6 +15,11 @@ export type Dimension = {
    * preview/teaser page rather than the full, finished dimension. */
   teaser?: boolean;
   accent: string;
+  /** Skip the accent-tinted gradient wash, glow shadows, and text glow —
+   * card stays flat/neutral with just a solid accent color on borders,
+   * labels, and the top bar. Used for Trading (2026-08-19: cut per Tracy,
+   * no purple/blue gradients or glow rings sitewide). */
+  flatAccent?: boolean;
   image: string | null;
   index: string;
 };
@@ -95,13 +100,19 @@ export default function DimensionCard({
   const scrimTop = d.image ? (isHover ? 0.45 : 0.68) : 0;
   const scrimBottom = d.image ? (isHover ? 0.85 : 0.93) : 0;
 
-  const baseBg = d.locked
-    ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), ${photoLayer}${GRAPHITE}`
-    : d.image
-      ? `linear-gradient(180deg, ${rgba(VOID, scrimTop)}, ${rgba(VOID, scrimBottom)}), radial-gradient(circle at 30% 10%, ${rgba(d.accent, isHover ? 0.4 : 0.24)}, transparent 70%), ${photoLayer}${GRAPHITE}`
-      : isHover
-        ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), ${GRAPHITE}`
-        : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), ${GRAPHITE}`;
+  const baseBg = d.flatAccent
+    ? d.locked
+      ? `${photoLayer}${GRAPHITE}`
+      : d.image
+        ? `linear-gradient(180deg, ${rgba(VOID, scrimTop)}, ${rgba(VOID, scrimBottom)}), ${photoLayer}${GRAPHITE}`
+        : GRAPHITE
+    : d.locked
+      ? `radial-gradient(circle at 30% 15%, ${rgba(d.accent, 0.12)}, transparent 65%), ${photoLayer}${GRAPHITE}`
+      : d.image
+        ? `linear-gradient(180deg, ${rgba(VOID, scrimTop)}, ${rgba(VOID, scrimBottom)}), radial-gradient(circle at 30% 10%, ${rgba(d.accent, isHover ? 0.4 : 0.24)}, transparent 70%), ${photoLayer}${GRAPHITE}`
+        : isHover
+          ? `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.5)}, transparent 70%), ${GRAPHITE}`
+          : `radial-gradient(circle at 30% 10%, ${rgba(d.accent, 0.32)}, transparent 70%), ${GRAPHITE}`;
 
   const borderColor = d.locked
     ? "rgba(255,255,255,0.08)"
@@ -109,11 +120,13 @@ export default function DimensionCard({
       ? d.accent
       : rgba(d.accent, 0.55);
 
-  const boxShadow = isHover
+  const boxShadow = !d.flatAccent && isHover
     ? `0 0 0 1px ${rgba(d.accent, 0.3)} inset`
     : "none";
 
-  const glowBackground = `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(d.accent, 0.45)}, transparent 60%)`;
+  const glowBackground = d.flatAccent
+    ? "none"
+    : `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(d.accent, 0.45)}, transparent 60%)`;
 
   const restTransform = `translateY(${70 * boldness}px)`;
   const activeTransform = `perspective(800px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${isHover ? 40 : 0}px) scale(${isHover ? 1.04 : 1})`;
@@ -162,7 +175,7 @@ export default function DimensionCard({
           fontSize: 13,
           letterSpacing: "0.1em",
           color: d.locked ? "rgba(245,245,245,0.25)" : d.accent,
-          textShadow: d.locked ? "none" : `0 0 12px ${d.accent}`,
+          textShadow: d.locked || d.flatAccent ? "none" : `0 0 12px ${d.accent}`,
         }}
       >
         {d.index}
@@ -176,8 +189,10 @@ export default function DimensionCard({
           height: 4,
           background: d.locked
             ? "rgba(255,255,255,0.12)"
-            : `linear-gradient(90deg, transparent, ${d.accent}, transparent)`,
-          boxShadow: d.locked ? "none" : `0 0 16px ${d.accent}`,
+            : d.flatAccent
+              ? d.accent
+              : `linear-gradient(90deg, transparent, ${d.accent}, transparent)`,
+          boxShadow: d.locked || d.flatAccent ? "none" : `0 0 16px ${d.accent}`,
         }}
       />
       <div
@@ -226,7 +241,7 @@ export default function DimensionCard({
             color: "#F5F5F5",
             margin: 0,
             lineHeight: 1.25,
-            textShadow: d.locked ? "none" : `0 0 22px ${d.accent}`,
+            textShadow: d.locked || d.flatAccent ? "none" : `0 0 22px ${d.accent}`,
           }}
         >
           {d.name}

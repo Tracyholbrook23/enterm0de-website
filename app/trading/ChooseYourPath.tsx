@@ -186,14 +186,13 @@ function PathCardTile({
     playTone(560 + i * 70, 0.06, 0.045);
   };
 
-  const glowBackground = `radial-gradient(280px circle at ${fx.mx}px ${fx.my}px, ${rgba(ACCENT, 0.35)}, transparent 60%)`;
-
   // Photo cards: same full-bleed photo + bottom-anchored text treatment as
   // the 1House Lanes cards (Image `fill` + a mostly-neutral top-to-bottom
   // gradient that's light at the top so the photo actually reads, dark at
-  // the bottom for text contrast) — plus the cursor-tilt/spotlight/top-bar
-  // interaction shared with the homepage dimension cards.
-  const flatBg = `radial-gradient(circle at 30% 10%, ${rgba(ACCENT, fx.hover ? 0.16 : 0.08)}, transparent 70%), linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)), ${GRAPHITE}`;
+  // the bottom for text contrast) — plus the cursor-tilt/top-bar interaction
+  // shared with the homepage dimension cards. No accent-colored gradient
+  // wash (2026-08-19: cut per Tracy — flat neutral card instead).
+  const flatBg = `linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)), ${GRAPHITE}`;
 
   const cardStyle: CSSProperties = {
     position: "relative",
@@ -204,10 +203,9 @@ function PathCardTile({
     borderRadius: 20,
     border: `1px solid ${fx.hover ? ACCENT : rgba(ACCENT, 0.3)}`,
     background: card.image ? GRAPHITE : flatBg,
-    boxShadow: fx.hover ? `0 0 0 1px ${rgba(ACCENT, 0.3)} inset` : "none",
     transform: `perspective(1000px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${fx.hover ? 14 : 0}px) scale(${fx.hover ? 1.015 : 1})`,
     transition:
-      "transform 0.2s cubic-bezier(.2,.8,.2,1), box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease",
+      "transform 0.2s cubic-bezier(.2,.8,.2,1), background 0.3s ease, border-color 0.3s ease",
   };
 
   return (
@@ -239,19 +237,8 @@ function PathCardTile({
         </>
       )}
 
-      {/* cursor-tracking spotlight */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          inset: 0,
-          pointerEvents: "none",
-          background: glowBackground,
-          opacity: fx.hover ? 1 : 0,
-          transition: "opacity 0.3s ease",
-        }}
-      />
-      {/* accent top bar */}
+      {/* accent top bar — flat solid fill, no gradient or glow shadow
+          (2026-08-19: cut per Tracy) */}
       <div
         aria-hidden="true"
         style={{
@@ -260,11 +247,8 @@ function PathCardTile({
           left: 0,
           right: 0,
           height: 4,
-          background: fx.hover
-            ? `linear-gradient(90deg, transparent, ${ACCENT}, transparent)`
-            : "rgba(255,255,255,0.1)",
-          boxShadow: fx.hover ? `0 0 16px ${ACCENT}` : "none",
-          transition: "background 0.3s ease, box-shadow 0.3s ease",
+          background: fx.hover ? ACCENT : "rgba(255,255,255,0.1)",
+          transition: "background 0.3s ease",
         }}
       />
 
@@ -333,7 +317,7 @@ function PathCardTile({
               target="_blank"
               rel="noopener noreferrer"
               onMouseEnter={() => playTone(720, 0.05, 0.035)}
-              className="group/link flex w-full items-center justify-between gap-3 rounded-xl border border-[#22d3ee]/50 bg-[#22d3ee]/10 px-4 py-3 font-display text-[12.5px] font-semibold tracking-[0.06em] text-[#22d3ee] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22d3ee] hover:bg-[#22d3ee] hover:text-[#050505] hover:shadow-[0_10px_24px_-10px_rgba(34,211,238,0.6)]"
+              className="group/link flex w-full items-center justify-between gap-3 rounded-xl border border-[#22d3ee]/50 bg-[#22d3ee]/10 px-4 py-3 font-display text-[12.5px] font-semibold tracking-[0.06em] text-[#22d3ee] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22d3ee] hover:bg-[#22d3ee] hover:text-[#050505]"
             >
               <span>{link.label}</span>
               <span
