@@ -52,17 +52,6 @@ const DUNK_PROGRESSION = [
   "Advanced Dunk Progressions",
 ];
 
-const CHALLENGE_DIVISIONS = [
-  { label: "Recreational Adults", color: "#1686ff" },
-  { label: "College Players", color: "#f59e0b" },
-  { label: "Competitive / Semi-Pro", color: "#ef4444" },
-  { label: "Pro", color: "#a3a3a3" },
-];
-
-const CHALLENGE_APPLICATION_FIELDS = [
-  "Age", "Height", "Weight", "Basketball experience", "Current playing level", "City", "Instagram (optional)", "Why you want the challenge",
-];
-
 // Trimmed to the site's three specialty programs — Sharpshooter, Athleticism,
 // and the 1v1 Challenge — per Tracy's 2026-08-19 direction. Youth/Private/
 // Small Group/Hoop/Train-With-MØDE and the general Performance/Wellness CTA
@@ -417,9 +406,11 @@ export default function BasketballTrainingPage() {
           </div>
         </Reveal>
 
-        {/* 1V1 WITH MØDE — full-bleed photo section, breaks the flat-card
-            rhythm of the sections around it. Frosted panels nest inside the
-            photo instead of the usual plain dark card. */}
+        {/* 1V1 WITH MØDE — simplified 2026-08-19 per Tracy: just the photo,
+            a short explanation, and one apply button. Divisions, the
+            booking-application field list, pricing, and the experience
+            bullet list were all cut to match the Sharpshooter/Athleticism
+            sections' single-panel pattern. */}
         <Reveal className="w-full text-left">
           <span
             className="font-display text-xs font-semibold tracking-[0.35em]"
@@ -442,77 +433,29 @@ export default function BasketballTrainingPage() {
               className="absolute inset-0"
               style={{
                 background:
-                  "linear-gradient(180deg, rgba(5,5,5,.1) 0%, rgba(5,5,5,.45) 55%, rgba(5,5,5,.88) 100%), linear-gradient(90deg, rgba(5,5,5,.55) 0%, rgba(5,5,5,.1) 45%)",
+                  "linear-gradient(90deg, rgba(5,5,5,.92) 0%, rgba(5,5,5,.72) 45%, rgba(5,5,5,.3) 100%), linear-gradient(180deg, rgba(5,5,5,.15) 0%, rgba(5,5,5,.5) 100%)",
               }}
             />
 
-            <div className="relative z-10 grid grid-cols-1 gap-5 p-6 sm:p-8 lg:grid-cols-[1.15fr_0.85fr] lg:gap-6 lg:p-10">
-              <div className="rounded-2xl border border-white/15 bg-black/55 px-6 py-7 backdrop-blur-md sm:px-8 sm:py-8">
-                <h2
-                  className="font-display font-bold text-electric-white"
-                  style={{ fontSize: "clamp(28px, 4.5vw, 44px)" }}
-                >
-                  MØDE 1v1 Challenge
-                </h2>
-                <p className="mt-4 max-w-[520px] font-body text-[14.5px] leading-[1.7] text-electric-white/80">
-                  Think you can beat me? Apply below. Not every matchup is
-                  accepted — matchups are selected to create a competitive,
-                  entertaining, and safe experience for everyone involved.
-                </p>
-
-                <h3 className="mt-7 font-display text-lg font-bold text-electric-white">Divisions</h3>
-                <div className="mt-3 grid gap-2 sm:grid-cols-2">
-                  {CHALLENGE_DIVISIONS.map((division) => (
-                    <div key={division.label} className="flex items-center gap-2.5 font-body text-[13px] text-electric-white/80">
-                      <span className="h-3 w-3 rounded-full" style={{ background: division.color, boxShadow: `0 0 12px ${division.color}` }} />
-                      {division.label}
-                    </div>
-                  ))}
-                </div>
-
-                <div className="mt-7 border-t border-white/15 pt-6">
-                  <h3 className="font-display text-lg font-bold text-electric-white">Booking application</h3>
-                  <p className="mt-2 font-body text-[13px] text-electric-white/65">Before payment, applicants submit:</p>
-                  <div className="mt-3 grid gap-x-5 gap-y-1 sm:grid-cols-2">
-                    {CHALLENGE_APPLICATION_FIELDS.map((field) => (
-                      <p key={field} className="font-body text-[13px] leading-relaxed text-electric-white/80">{field}</p>
-                    ))}
-                  </div>
-                  <p className="mt-4 font-body text-[13px] leading-relaxed text-electric-white/65">MØDE will approve or decline the matchup before payment is collected.</p>
-                </div>
-              </div>
-
-              <div
-                className="flex flex-col rounded-2xl border px-7 py-8 backdrop-blur-md"
-                style={{ borderColor: "rgba(245,166,35,0.4)", background: "rgba(20,14,4,0.72)" }}
+            <div className="relative z-10 max-w-[640px] px-6 py-10 sm:px-9 sm:py-12">
+              <h2
+                className="font-display font-bold text-electric-white"
+                style={{ fontSize: "clamp(28px, 4.5vw, 44px)" }}
               >
-                <span
-                  className="font-display text-xs font-bold tracking-[0.15em]"
-                  style={{ color: ACCENT }}
-                >
-                  MØDE 1v1 EXPERIENCE
-                </span>
-                <div className="mt-3 font-display text-[32px] font-bold leading-tight text-electric-white">
-                  $200 <span className="text-lg text-electric-white/60">(winner takes $400)</span>
-                </div>
-                <p className="mt-3 font-body text-[13px] leading-[1.6] text-electric-white/70">
-                  This isn&apos;t just a game. It&apos;s a full MØDE experience.
-                </p>
-                <ul className="mt-5 space-y-2 font-body text-[13px] leading-relaxed text-electric-white/80">
-                  {['1v1 challenge', 'Film / highlight clips', 'Meet & greet', 'Basketball conversation', 'Photos', 'Social media feature (optional)'].map((item) => <li key={item}>• {item}</li>)}
-                </ul>
-                <Link
-                  href="/performance-inquiry/challenge"
-                  className="mt-6 inline-block w-fit rounded-full px-7 py-3 font-display text-[12px] font-semibold tracking-[0.18em] transition-colors hover:bg-electric-white"
-                  style={{ background: ACCENT, color: "#050505" }}
-                >
-                  APPLY FOR THE CHALLENGE →
-                </Link>
-
-                <p className="mt-6 font-body text-[12px] leading-relaxed text-electric-white/55">
-                  MØDE Performance reserves the right to approve, decline, or reschedule any matchup based on experience level, safety, competitive balance, and content considerations. If a matchup isn&apos;t accepted, no payment is collected (or a full refund is issued if applicable).
-                </p>
-              </div>
+                MØDE 1v1 Challenge
+              </h2>
+              <p className="mt-4 font-body text-[14.5px] leading-[1.7] text-electric-white/80">
+                Think you can beat me? Apply below. Not every matchup is
+                accepted — matchups are selected to create a competitive,
+                entertaining, and safe experience for everyone involved.
+              </p>
+              <Link
+                href="/performance-inquiry/challenge"
+                className="mt-7 inline-block w-fit rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em] transition-colors hover:bg-electric-white"
+                style={{ background: ACCENT, color: "#050505" }}
+              >
+                APPLY FOR THE CHALLENGE →
+              </Link>
             </div>
           </div>
         </Reveal>
