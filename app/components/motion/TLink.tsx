@@ -7,13 +7,24 @@ import { usePageTransition } from "./PageTransition";
 type TLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
   children: ReactNode;
+  /** Play the ~2.5s full-screen LightSpeed warp effect before navigating,
+   * instead of the default 220ms crossfade. Used for the four homepage
+   * dimension cards so entering a realm feels like a distinct event. */
+  warp?: boolean;
 };
 
 /** Drop-in replacement for next/link that triggers the shared 220ms
- * crossfade (see PageTransition) instead of navigating instantly. Falls
- * back to a normal navigation for hashes/external links. */
-export default function TLink({ href, children, onClick, ...rest }: TLinkProps) {
-  const { go } = usePageTransition();
+ * crossfade (see PageTransition) instead of navigating instantly. Pass
+ * `warp` to play the LightSpeed transition instead. Falls back to a
+ * normal navigation for hashes/external links. */
+export default function TLink({
+  href,
+  children,
+  onClick,
+  warp = false,
+  ...rest
+}: TLinkProps) {
+  const { go, goWarp } = usePageTransition();
 
   const isInternal = href.startsWith("/");
 
@@ -23,7 +34,11 @@ export default function TLink({ href, children, onClick, ...rest }: TLinkProps) 
       return;
     }
     e.preventDefault();
-    go(href);
+    if (warp) {
+      goWarp(href);
+    } else {
+      go(href);
+    }
   };
 
   return (

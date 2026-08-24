@@ -327,6 +327,7 @@ export default function DimensionCard({
   return (
     <TLink
       href={d.href}
+      warp
       style={cardStyle}
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}

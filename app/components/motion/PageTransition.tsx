@@ -8,20 +8,29 @@ import {
   useState,
 } from "react";
 import { usePathname, useRouter } from "next/navigation";
+import { LightSpeed } from "../ui/light-speed";
 
 type TransitionContextValue = {
   go: (href: string) => void;
+  goWarp: (href: string) => void;
   visible: boolean;
 };
 
 const TransitionContext = createContext<TransitionContextValue>({
   go: () => {},
+  goWarp: () => {},
   visible: true,
 });
 
 export const usePageTransition = () => useContext(TransitionContext);
 
 const FADE_MS = 220;
+
+// Length of the LightSpeed warp transition played when entering one of the
+// four dimensions from the homepage cards (see DimensionCard/TLink `warp`
+// prop) — shortened from the ~4s homepage intro so repeat navigation still
+// feels snappy.
+const WARP_MS = 2500;
 
 /** Provides the crossfade-navigation context to the *whole* app (Nav,
  * routed page content, Footer) so any TLink anywhere — including in Nav,
@@ -38,13 +47,21 @@ export function PageTransitionProvider({
   const router = useRouter();
   const pathname = usePathname();
   const [visible, setVisible] = useState(true);
+  const [warping, setWarping] = useState(false);
   const pendingHref = useRef<string | null>(null);
+  const warpPendingHref = useRef<string | null>(null);
   const isFirstRender = useRef(true);
 
   const go = (href: string) => {
     if (href === pathname) return;
     pendingHref.current = href;
     setVisible(false);
+  };
+
+  const goWarp = (href: string) => {
+    if (href === pathname) return;
+    warpPendingHref.current = href;
+    setWarping(true);
   };
 
   useEffect(() => {
@@ -58,11 +75,25 @@ export function PageTransitionProvider({
   }, [visible, router]);
 
   useEffect(() => {
+    if (warping && warpPendingHref.current) {
+      const t = setTimeout(() => {
+        router.push(warpPendingHref.current!);
+        warpPendingHref.current = null;
+      }, WARP_MS);
+      return () => clearTimeout(t);
+    }
+  }, [warping, router]);
+
+  useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
     window.scrollTo(0, 0);
+    // The new page has mounted — safe to drop the warp overlay now (kept
+    // alive until this point so there's never a frame of the destination
+    // page peeking out before its own content is ready).
+    setWarping(false);
     const raf1 = requestAnimationFrame(() => {
       requestAnimationFrame(() => setVisible(true));
     });
@@ -70,9 +101,24 @@ export function PageTransitionProvider({
   }, [pathname]);
 
   return (
-    <TransitionContext.Provider value={{ go, visible }}>
+    <TransitionContext.Provider value={{ go, goWarp, visible }}>
       {children}
+      <WarpOverlay active={warping} />
     </TransitionContext.Provider>
+  );
+}
+
+/** Full-screen LightSpeed shader shown while `goWarp` is pending, in place
+ * of the normal crossfade — same visual language as the homepage intro's
+ * post-tap effect, just compressed to WARP_MS (2.5s) for repeat use when
+ * entering a dimension from its card. */
+function WarpOverlay({ active }: { active: boolean }) {
+  if (!active) return null;
+  return (
+    <div className="fixed inset-0 z-50 overflow-hidden bg-void-black">
+      <LightSpeed className="absolute inset-0 h-full w-full overflow-hidden" />
+      <div className="intro-flash pointer-events-none absolute inset-0" />
+    </div>
   );
 }
 
