@@ -63,7 +63,7 @@ type PathCard = {
    * treatment as the 1House Lanes cards. */
   image?: string;
   /** Short promo callout rendered as a pill badge (e.g. a broker deposit
-   * bonus). Optional — only the GenesisFX card uses this right now. */
+   * bonus). Optional — only the LivvFX card uses this right now. */
   promo?: string;
 };
 
@@ -71,6 +71,16 @@ type PathCard = {
 // as a sequential walkthrough ("Step 1 → Step 5"), not a grid of parallel
 // options — the step number is generated from array position below, so
 // reordering this list is all it takes to renumber the cards.
+//
+// 2026-08-24: Mo sent an updated 7-step onboarding script switching the
+// partnered broker from GenesisFX to LivvFX and adding TradeLocker setup,
+// pre-trade learning links, two more Telegram channels, and updated 1House
+// TV pricing. Folded into the walkthrough below (GenesisFX card replaced
+// outright per Tracy). NOT included: Mo's account-signup instruction to
+// "use a private browser" and select "other" for country — that's telling
+// visitors to work around the broker's own country/KYC screen, which reads
+// as facilitating false information on a financial account application, so
+// it's left out of the public copy. Flagged for Mo — see PROJECT_CHECKLIST.
 const PATHS: PathCard[] = [
   {
     title: "Enter the MØDE Locker Room",
@@ -86,24 +96,43 @@ const PATHS: PathCard[] = [
     image: "/images/path-lockerroom.jpg",
   },
   {
-    title: "Open a Free GenesisFX Account",
+    title: "Open a Free LivvFX Account",
     description:
-      "Open a free individual account with the broker Mo is partnered with and uses within his trading ecosystem. New qualifying accounts can also claim a 200% first-deposit bonus — deposit $1,000 and receive $3,000 in trading margin. Opening an account is free; trading requires funded capital and involves risk.",
+      "Open a free individual account with LivvFX, the broker Mo is partnered with. New qualifying deposits into a Bonus account are matched 100% automatically. Opening an account is free; trading requires funded capital and involves risk.",
     links: [
       {
-        label: "OPEN A FREE ACCOUNT",
-        href: "https://dashboard.genesisfxmarkets.com/auth/register?promo=MO/TRU",
+        label: "OPEN A FREE LIVVFX ACCOUNT",
+        href: "https://members.livvfxtrading.com/client/register/6a6ad5a887709",
       },
     ],
-    promo: "200% FTD BONUS",
+    promo: "100% BONUS MATCH",
     disclosure:
-      "Mo/MØDE has a partnership relationship with GenesisFX and may receive compensation based on qualifying activity. The 200% first-deposit bonus is provided directly by GenesisFX and is subject to their bonus terms, eligibility requirements, and any conditions attached to withdrawing bonus funds. Opening an account does not guarantee trading results. Trading involves substantial risk of loss.",
-    image: "/images/path-genesisfx.jpg",
+      "Mo/MØDE has a partnership relationship with LivvFX and may receive compensation based on qualifying activity. The 100% bonus match is provided directly by LivvFX and is subject to their bonus terms, eligibility requirements, and any conditions attached to withdrawing bonus funds. Opening an account does not guarantee trading results. Trading involves substantial risk of loss.",
+  },
+  {
+    title: "Set Up TradeLocker",
+    description:
+      "Once you're funded, download TradeLocker and connect it to your new account. On login, choose \"Broker/Prop,\" sign in with the same email and password as your LivvFX account, and set the server to LivvFX.",
+    links: [
+      {
+        label: "GET TRADELOCKER",
+        href: "https://tradelocker.com/trading-app/",
+      },
+    ],
+  },
+  {
+    title: "Learn Before You Trade",
+    description:
+      "Walk through pairs, order types, and entry/exit basics before placing a live trade.",
+    links: [
+      { label: "TRADING BASICS — PART 1", href: "https://boards.com/a/WjO5O.g4sOqh" },
+      { label: "TRADING BASICS — PART 2", href: "https://boards.com/a/WjO5O.TDWcFB" },
+    ],
   },
   {
     title: "Join Money Printers",
     description:
-      "Join the trading community Mo is personally plugged into — for free. Connect with other traders, exchange ideas, stay around the market, and learn within the community environment.",
+      "Join the trading community Mo is personally plugged into — for free. Trade ideas, live calls, and direct access to the educators in Mo's corner, Richard \"POPS\" Hall and Arin Long.",
     links: [
       {
         label: "1HOUSE RESULTS — TRADE IDEAS & LIVE CALLS",
@@ -112,6 +141,14 @@ const PATHS: PathCard[] = [
       {
         label: "MONEY PRINTERS TEAM CHAT",
         href: "https://t.me/+aNI4wgxBh2NmNzhh",
+      },
+      {
+        label: "MARKET BULLY CHAT — WITH POPS",
+        href: "https://t.me/+lDDFpv_6goQ5ZTQx",
+      },
+      {
+        label: "ARIN LONG TELEGRAM",
+        href: "http://t.me/amcbyarinlong",
       },
     ],
     image: "/images/path-money-printers.jpg",
@@ -131,7 +168,7 @@ const PATHS: PathCard[] = [
   {
     title: "Learn Alongside Mo",
     description:
-      "Want deeper education? Access the broader educational ecosystem Mo studies within, including experienced traders and educators across multiple markets.",
+      "Want deeper education? 1House TV gets you in-depth training and live sessions with 7-8 figure day traders. Core plan is $99/month. The Partner plan — $199 first month, then $165/month — adds AI trading tools, scanners, and partner program access.",
     links: [
       {
         label: "EXPLORE TRADING EDUCATION",
