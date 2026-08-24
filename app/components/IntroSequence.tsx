@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import ElectricField from "./ElectricField";
 import { LightSpeed } from "./ui/light-speed";
-import { playLightningStrike, unlockAudio } from "../lib/audio";
+import { unlockAudio } from "../lib/audio";
 
 type Phase = "gate" | "boot" | "reveal" | "done";
 
@@ -16,17 +16,6 @@ type Phase = "gate" | "boot" | "reveal" | "done";
 // persists across a manual refresh too, so the intro would only ever play
 // once until the tab was closed — which isn't what we want.
 let hasPlayedIntro = false;
-
-// Matches the brightness-spike beats in the .intro-flicker / .intro-flash
-// CSS keyframes (globals.css power-on-flicker, 2.6s total) — same moments,
-// tapering intensity, so the strike sounds land on the visual flashes.
-const STRIKE_BEATS = [
-  { delay: 156, intensity: 1 },
-  { delay: 416, intensity: 0.75 },
-  { delay: 702, intensity: 0.6 },
-  { delay: 1040, intensity: 0.45 },
-  { delay: 1768, intensity: 0.35 },
-];
 
 export default function IntroSequence({
   children,
@@ -45,11 +34,9 @@ export default function IntroSequence({
     }
   }, []);
 
-  // Requires a real tap/click before the flicker sequence plays. This is
-  // deliberate: browsers block audio until the page has had a user
-  // gesture, so gating the whole intro behind one guarantees the
-  // lightning-strike sounds play in full, rather than only whichever beats
-  // happen to land after an incidental mid-sequence click.
+  // Still requires a real tap/click before the sequence plays — keeps the
+  // audio context unlocked for other sound effects on the site (card hover
+  // tones, etc.) even though the intro itself is silent now.
   const enter = () => {
     if (phase !== "gate") return;
     hasPlayedIntro = true;
@@ -58,9 +45,6 @@ export default function IntroSequence({
 
     setTimeout(() => setPhase("reveal"), 3300);
     setTimeout(() => setPhase("done"), 4000);
-    STRIKE_BEATS.forEach(({ delay, intensity }) =>
-      setTimeout(() => playLightningStrike(intensity), delay),
-    );
   };
 
   const skip = () => setPhase("done");
