@@ -88,16 +88,16 @@ export default function IntroSequence({
         {phase !== "gate" && (
           <div className="intro-flash pointer-events-none absolute inset-0" />
         )}
-        <Image
-          src="/images/mode-logo-primary.png"
-          alt="MØDE"
-          width={1536}
-          height={1024}
-          priority
-          className={`relative z-10 h-[min(66vw,78vh)] w-auto ${
-            phase === "gate" ? "opacity-90" : "intro-flicker"
-          }`}
-        />
+        {phase === "gate" && (
+          <Image
+            src="/images/mode-logo-primary.png"
+            alt="MØDE"
+            width={1536}
+            height={1024}
+            priority
+            className="relative z-10 h-[min(66vw,78vh)] w-auto opacity-90"
+          />
+        )}
         <span
           className={`relative z-10 font-display text-xs font-semibold tracking-[0.4em] text-voltage-gold ${
             phase === "gate" ? "animate-pulse" : "intro-tagline"
