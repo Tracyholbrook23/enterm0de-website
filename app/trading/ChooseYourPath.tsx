@@ -179,19 +179,57 @@ const PATHS: PathCard[] = [
   },
 ];
 
+// 2026-08-24: restyled as a "bento grid" per Tracy — instead of every card
+// being independently rounded, only the true outer corners of the whole
+// grid get the big radius (40px); every interior seam stays at the smaller
+// base radius (20px), so the 7 cards read as one big rounded block with
+// cards cut out of it. Grid shape is 2-up for cards 0–5, then card 6 (the
+// last) spans the full width as its own row — see `ChooseYourPath` below.
+// Top-left corner belongs to card 0 on every layout. Top-right belongs to
+// card 0 on mobile (single stacked column, card 0 owns the whole top edge)
+// but to card 1 on `sm:`+ (two columns, card 1 owns the top-right cell) —
+// that's the one corner that needs a breakpoint-specific class. Bottom-left
+// and bottom-right both belong to the last card on every layout, since it's
+// either the bottom of the stack (mobile) or its own full-width bottom row
+// (`sm:`+).
+function getCornerClasses(i: number, total: number): string {
+  const isFirst = i === 0;
+  const isSecond = i === 1;
+  const isLast = i === total - 1;
+
+  const tl = isFirst ? "rounded-tl-[40px]" : "rounded-tl-[20px]";
+  const bl = isLast ? "rounded-bl-[40px]" : "rounded-bl-[20px]";
+  const br = isLast ? "rounded-br-[40px]" : "rounded-br-[20px]";
+  const tr = isFirst
+    ? "rounded-tr-[40px] sm:rounded-tr-[20px]"
+    : isSecond
+      ? "rounded-tr-[20px] sm:rounded-tr-[40px]"
+      : "rounded-tr-[20px]";
+
+  return `${tl} ${tr} ${bl} ${br}`;
+}
+
 /** Card with the same cursor-tilt + spotlight-glow interaction as the
  * homepage dimension cards (`DimensionCard`): 3D tilt toward the cursor,
  * a radial glow that follows the mouse, an accent top bar that lights up
  * on hover, and a quiet hover tone. Unlike `DimensionCard`, this isn't a
  * single link — each card can hold multiple CTA links — so the tilt/glow
- * lives on a wrapping div instead of the anchor itself. */
+ * lives on a wrapping div instead of the anchor itself.
+ *
+ * Photo cards use a bento-style layered look: a fixed-height photo crop on
+ * top, then a frosted glass content panel pulled up over the bottom of the
+ * photo with a negative margin. The panel's height is intentionally auto
+ * (not fixed) — Money Printers alone has 4 link buttons, so a fixed height
+ * tuned for the shortest card would clip the longest one. */
 function PathCardTile({
   card,
   i,
+  total,
   className,
 }: {
   card: PathCard;
   i: number;
+  total: number;
   className?: string;
 }) {
   const [fx, setFx] = useState({ rx: 0, ry: 0, mx: 150, my: 150, hover: false });
@@ -223,57 +261,117 @@ function PathCardTile({
     playTone(560 + i * 70, 0.06, 0.045);
   };
 
-  // Photo cards: same full-bleed photo + bottom-anchored text treatment as
-  // the 1House Lanes cards (Image `fill` + a mostly-neutral top-to-bottom
-  // gradient that's light at the top so the photo actually reads, dark at
-  // the bottom for text contrast) — plus the cursor-tilt/top-bar interaction
-  // shared with the homepage dimension cards. No accent-colored gradient
-  // wash (2026-08-19: cut per Tracy — flat neutral card instead).
+  // Flat (no-photo) cards keep the neutral gradient-wash background — no
+  // accent-colored gradient wash (2026-08-19: cut per Tracy — flat neutral
+  // card instead).
   const flatBg = `linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)), ${GRAPHITE}`;
+  const hasImage = Boolean(card.image);
+  const cornerClasses = getCornerClasses(i, total);
 
   const cardStyle: CSSProperties = {
     position: "relative",
     display: "flex",
     flexDirection: "column",
-    minHeight: card.image ? "clamp(300px, 34vw, 380px)" : undefined,
     overflow: "hidden",
-    borderRadius: 20,
     border: `1px solid ${fx.hover ? ACCENT : rgba(ACCENT, 0.3)}`,
-    background: card.image ? GRAPHITE : flatBg,
+    background: hasImage ? GRAPHITE : flatBg,
     transform: `perspective(1000px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${fx.hover ? 14 : 0}px) scale(${fx.hover ? 1.015 : 1})`,
     transition:
       "transform 0.2s cubic-bezier(.2,.8,.2,1), background 0.3s ease, border-color 0.3s ease",
   };
+
+  const badgeRow = (
+    <div className="mb-4 inline-flex w-fit items-center gap-3">
+      <div
+        className="flex h-11 w-11 flex-none items-center justify-center rounded-full font-display text-lg font-bold"
+        style={{ background: ACCENT, color: "#050505" }}
+      >
+        {i + 1}
+      </div>
+      <span
+        className="font-display text-sm font-bold tracking-[0.25em]"
+        style={{ color: ACCENT, textShadow: "0 2px 10px rgba(0,0,0,0.85)" }}
+      >
+        STEP {i + 1}
+      </span>
+      {card.promo && (
+        <span
+          className="rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.1em]"
+          style={{ background: ACCENT, color: "#050505" }}
+        >
+          {card.promo}
+        </span>
+      )}
+    </div>
+  );
+
+  const links = (
+    <div className="mt-4 flex flex-col gap-2.5">
+      {card.links.map((link) => (
+        <a
+          key={link.href}
+          href={link.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          onMouseEnter={() => playTone(720, 0.05, 0.035)}
+          className="group/link flex w-full items-center justify-between gap-3 rounded-xl border border-[#22d3ee]/50 bg-[#22d3ee]/10 px-4 py-3 font-display text-[12.5px] font-semibold tracking-[0.06em] text-[#22d3ee] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22d3ee] hover:bg-[#22d3ee] hover:text-[#050505]"
+        >
+          <span>{link.label}</span>
+          <span
+            aria-hidden="true"
+            className="flex-none transition-transform duration-200 group-hover/link:translate-x-1"
+          >
+            →
+          </span>
+        </a>
+      ))}
+    </div>
+  );
+
+  // Photo cards render white/opacity text over the frosted panel; flat
+  // cards keep the site's electric-white token, same as before.
+  const body = hasImage ? (
+    <>
+      {badgeRow}
+      <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
+        {card.title}
+      </h3>
+      <p className="mt-2.5 font-body text-[14.5px] leading-[1.65] text-white/85">
+        {card.description}
+      </p>
+      {links}
+      {card.disclosure && (
+        <p className="mt-4 border-t border-white/10 pt-3 font-body text-[11.5px] leading-relaxed text-white/60">
+          {card.disclosure}
+        </p>
+      )}
+    </>
+  ) : (
+    <>
+      {badgeRow}
+      <h3 className="font-display text-xl font-bold text-electric-white sm:text-2xl">
+        {card.title}
+      </h3>
+      <p className="mt-3 font-body text-[14.5px] leading-[1.65] text-electric-white/80">
+        {card.description}
+      </p>
+      {links}
+      {card.disclosure && (
+        <p className="mt-4 border-t border-white/10 pt-3 font-body text-[11.5px] leading-relaxed text-electric-white/50">
+          {card.disclosure}
+        </p>
+      )}
+    </>
+  );
 
   return (
     <div
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onMouseEnter={handleEnter}
-      className={className}
+      className={`${cornerClasses} ${className ?? ""}`}
       style={cardStyle}
     >
-      {card.image && (
-        <>
-          <Image
-            src={card.image}
-            alt=""
-            fill
-            sizes="(max-width: 640px) 90vw, 45vw"
-            className="object-cover"
-          />
-          <div
-            aria-hidden="true"
-            style={{
-              position: "absolute",
-              inset: 0,
-              background: `linear-gradient(180deg, rgba(5,5,5,${fx.hover ? 0.1 : 0.18}) 0%, rgba(5,5,5,${fx.hover ? 0.55 : 0.65}) 55%, rgba(5,5,5,${fx.hover ? 0.9 : 0.96}) 100%)`,
-              transition: "background 0.3s ease",
-            }}
-          />
-        </>
-      )}
-
       {/* accent top bar — flat solid fill, no gradient or glow shadow
           (2026-08-19: cut per Tracy) */}
       <div
@@ -284,110 +382,55 @@ function PathCardTile({
           left: 0,
           right: 0,
           height: 4,
+          zIndex: 20,
           background: fx.hover ? ACCENT : "rgba(255,255,255,0.1)",
           transition: "background 0.3s ease",
         }}
       />
 
-      <div
-        style={{ position: "relative", zIndex: 1 }}
-        className="flex flex-1 flex-col px-7 py-8 sm:px-9 sm:py-9"
-      >
-        <div className="mb-5 inline-flex w-fit items-center gap-3">
-          <div
-            className="flex h-12 w-12 flex-none items-center justify-center rounded-full font-display text-xl font-bold"
-            style={{ background: ACCENT, color: "#050505" }}
-          >
-            {i + 1}
+      {card.image ? (
+        <>
+          {/* Fixed-height photo crop — the bento "top block." */}
+          <div className="relative h-[220px] w-full shrink-0 overflow-hidden">
+            <Image
+              src={card.image}
+              alt=""
+              fill
+              sizes="(max-width: 640px) 90vw, 45vw"
+              className="object-cover"
+            />
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                background: `linear-gradient(180deg, rgba(5,5,5,${fx.hover ? 0.15 : 0.25}) 0%, rgba(5,5,5,${fx.hover ? 0.55 : 0.65}) 70%, rgba(5,5,5,0.92) 100%)`,
+                transition: "background 0.3s ease",
+              }}
+            />
           </div>
-          <span
-            className="font-display text-sm font-bold tracking-[0.25em]"
-            style={{ color: ACCENT, textShadow: "0 2px 10px rgba(0,0,0,0.85)" }}
-          >
-            STEP {i + 1}
-          </span>
-          {card.promo && (
-            <span
-              className="rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.1em]"
-              style={{ background: ACCENT, color: "#050505" }}
-            >
-              {card.promo}
-            </span>
-          )}
-        </div>
-
-        {/* On photo cards, push title/description down to the dark bottom
-         * third of the gradient where text stays legible — the badge above
-         * sits over the brighter, more-visible part of the photo, same as
-         * the numbers on the Lanes cards. */}
-        {card.image && <div className="flex-1" />}
-
-        {card.image ? (
-          // Frosted panel behind the title/description — the gradient alone
-          // isn't reliably dark enough over busy/light photos (e.g. the
-          // GenesisFX graphic), so this guarantees contrast regardless of
-          // what's in the photo underneath.
-          <div className="rounded-xl bg-black/55 px-4 py-3.5 backdrop-blur-md">
-            <h3 className="font-display text-xl font-bold text-white sm:text-2xl">
-              {card.title}
-            </h3>
-            <p className="mt-2.5 font-body text-[14.5px] leading-[1.65] text-white/90">
-              {card.description}
-            </p>
+          {/* Frosted content panel, pulled up over the bottom of the photo
+              with a negative margin — the defining "bento" layered look.
+              Height is auto, not fixed, so it fits whatever content each
+              step needs (Money Printers' 4 buttons vs. a single CTA). */}
+          <div className="relative z-10 -mt-14 mx-4 mb-4 flex flex-1 flex-col rounded-2xl bg-black/60 px-5 py-5 backdrop-blur-xl sm:mx-5 sm:mb-5 sm:px-6 sm:py-6">
+            {body}
           </div>
-        ) : (
-          <>
-            <h3 className="font-display text-xl font-bold text-electric-white sm:text-2xl">
-              {card.title}
-            </h3>
-            <p className="mt-3 flex-1 font-body text-[14.5px] leading-[1.65] text-electric-white/80">
-              {card.description}
-            </p>
-          </>
-        )}
-
-        <div className="mt-4 flex flex-col gap-2.5">
-          {card.links.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              onMouseEnter={() => playTone(720, 0.05, 0.035)}
-              className="group/link flex w-full items-center justify-between gap-3 rounded-xl border border-[#22d3ee]/50 bg-[#22d3ee]/10 px-4 py-3 font-display text-[12.5px] font-semibold tracking-[0.06em] text-[#22d3ee] backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-[#22d3ee] hover:bg-[#22d3ee] hover:text-[#050505]"
-            >
-              <span>{link.label}</span>
-              <span
-                aria-hidden="true"
-                className="flex-none transition-transform duration-200 group-hover/link:translate-x-1"
-              >
-                →
-              </span>
-            </a>
-          ))}
+        </>
+      ) : (
+        <div className="relative z-10 flex flex-1 flex-col px-7 py-8 sm:px-9 sm:py-9">
+          {body}
         </div>
-
-        {card.disclosure &&
-          (card.image ? (
-            <div className="mt-4 rounded-lg bg-black/50 px-3.5 py-3 backdrop-blur-sm">
-              <p className="font-body text-[11.5px] leading-relaxed text-white/70">
-                {card.disclosure}
-              </p>
-            </div>
-          ) : (
-            <p className="mt-6 font-body text-[11.5px] leading-relaxed text-electric-white/50">
-              {card.disclosure}
-            </p>
-          ))}
-      </div>
+      )}
     </div>
   );
 }
 
 export default function ChooseYourPath() {
+  const total = PATHS.length;
   return (
     <div
-      className="grid w-full grid-cols-1 gap-6 sm:grid-cols-2"
+      className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2"
       style={{ perspective: 800 }}
     >
       {PATHS.map((card, i) => (
@@ -395,7 +438,8 @@ export default function ChooseYourPath() {
           key={card.title}
           card={card}
           i={i}
-          className={i === PATHS.length - 1 ? "sm:col-span-2" : undefined}
+          total={total}
+          className={i === total - 1 ? "sm:col-span-2" : undefined}
         />
       ))}
     </div>
