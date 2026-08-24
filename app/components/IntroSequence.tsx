@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import ElectricField from "./ElectricField";
+import { LightSpeed } from "./ui/light-speed";
 import { playLightningStrike, unlockAudio } from "../lib/audio";
 
 type Phase = "gate" | "boot" | "reveal" | "done";
@@ -79,7 +80,11 @@ export default function IntroSequence({
           phase !== "gate" ? "intro-safety-net" : ""
         } ${phase === "reveal" ? "opacity-0" : "opacity-100"}`}
       >
-        <ElectricField />
+        {phase === "gate" ? (
+          <ElectricField />
+        ) : (
+          <LightSpeed className="pointer-events-none absolute inset-0 -z-10 h-full w-full overflow-hidden" />
+        )}
         {phase !== "gate" && (
           <div className="intro-flash pointer-events-none absolute inset-0" />
         )}
