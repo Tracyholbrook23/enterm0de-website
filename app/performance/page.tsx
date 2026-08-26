@@ -95,8 +95,8 @@ export default function PerformanceEventsPage() {
             </TLink>
             <TLink
               href={EVENTS_LINKS.challenge}
-              className="rounded-full border px-[24px] py-3.5 font-display text-[12px] font-semibold tracking-[0.17em] text-electric-white transition-colors hover:border-[#a855f7]/70 hover:text-[#a855f7]"
-              style={{ borderColor: "rgba(168,85,247,0.5)", background: "rgba(168,85,247,0.08)" }}
+              className="glossy-btn rounded-full px-[24px] py-3.5 font-display text-[12px] font-semibold tracking-[0.17em]"
+              style={{ color: "#050505" }}
             >
               CHALLENGE MØDE HIMSELF
             </TLink>
