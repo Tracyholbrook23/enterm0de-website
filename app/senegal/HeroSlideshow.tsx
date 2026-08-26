@@ -39,7 +39,7 @@ export default function HeroSlideshow({ images }: { images: HeroImage[] }) {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(180deg, rgba(5,5,5,.35) 0%, rgba(5,5,5,.75) 60%, #050505 96%), linear-gradient(90deg, rgba(5,5,5,.8) 0%, rgba(5,5,5,.2) 55%)",
+            "linear-gradient(180deg, rgba(10,8,7,.35) 0%, rgba(10,8,7,.62) 62%, #ffffff 100%), linear-gradient(90deg, rgba(10,8,7,.55) 0%, rgba(10,8,7,.15) 55%)",
         }}
       />
     </div>

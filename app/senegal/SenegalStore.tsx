@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { StorefrontProduct, StoreKey } from "../lib/shopify";
 import { groupByCategory } from "./categorize";
-import { money, rgba } from "./marketplaceUtils";
+import { money, rgba, textAccent, fillTextColor } from "./marketplaceUtils";
 import { useCart } from "./CartContext";
 import { CartButton } from "./CartDrawer";
 
@@ -65,9 +65,9 @@ export default function MarketplaceStore({
 
   return (
     <>
-      <div className="sticky top-[53px] z-30 border-y border-white/10 bg-void-black/90 px-4 py-3 backdrop-blur sm:px-8">
+      <div className="sticky top-[53px] z-30 border-y border-neutral-200 bg-white/90 px-4 py-3 backdrop-blur sm:px-8">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3">
-          <p className="font-body text-[11px] tracking-[0.2em] text-electric-white/55">{tagline}</p>
+          <p className="font-body text-[11px] tracking-[0.2em] text-neutral-500">{tagline}</p>
           <div className="flex flex-1 items-center justify-end gap-3 sm:flex-none">
             {products.length > 1 && (
               <div className="relative w-full max-w-[220px] sm:max-w-[260px]">
@@ -77,7 +77,7 @@ export default function MarketplaceStore({
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Search products…"
                   aria-label="Search products"
-                  className="w-full rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 font-body text-xs text-electric-white placeholder:text-electric-white/35 focus:outline-none"
+                  className="w-full rounded-full border border-neutral-300 bg-neutral-50 px-4 py-2 font-body text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
                   style={{ borderColor: query ? rgba(accent, 0.6) : undefined }}
                 />
               </div>
@@ -93,8 +93,8 @@ export default function MarketplaceStore({
             {groups.map((group) => (
               <div key={group.label}>
                 <div className="mb-6 flex items-center gap-4">
-                  <h3 className="font-display text-lg font-bold tracking-[0.14em] sm:text-xl">{group.label}</h3>
-                  <div className="h-px flex-1" style={{ background: rgba(accent, 0.25) }} />
+                  <h3 className="font-display text-lg font-bold tracking-[0.14em] text-neutral-900 sm:text-xl">{group.label}</h3>
+                  <div className="h-px flex-1" style={{ background: rgba(accent, 0.3) }} />
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
                   {group.products.map((product) => (
@@ -106,8 +106,8 @@ export default function MarketplaceStore({
           </div>
         ) : (
           <p
-            className="mx-auto max-w-xl px-6 py-8 text-center font-body text-sm text-electric-white/70"
-            style={{ border: `1px solid ${rgba(accent, 0.3)}`, background: rgba(accent, 0.1) }}
+            className="mx-auto max-w-xl px-6 py-8 text-center font-body text-sm text-neutral-600"
+            style={{ border: `1px solid ${rgba(accent, 0.3)}`, background: rgba(accent, 0.06) }}
           >
             {products.length ? "No products match your search." : emptyMessage}
           </p>
@@ -135,12 +135,13 @@ function ProductCard({
   const href = `/senegal/product/${product.handle}?store=${store}`;
   const compareAt = variant.compareAtPrice;
   const isOnSale = compareAt && Number(compareAt.amount) > Number(variant.price.amount);
+  const priceColor = textAccent(accent);
 
   return (
-    <article className="group overflow-hidden border border-white/10 bg-white/[0.025]">
+    <article className="group overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-sm transition hover:shadow-md">
       <Link
         href={href}
-        className="relative block aspect-square w-full overflow-hidden bg-[#171717] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+        className="relative block aspect-square w-full overflow-hidden bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         aria-label={`View details for ${product.title}`}
       >
         {product.featuredImage ? (
@@ -152,31 +153,31 @@ function ProductCard({
             className="object-cover transition duration-500 group-hover:scale-105"
           />
         ) : (
-          <div className="flex h-full items-center justify-center font-display text-xl tracking-[0.15em] text-electric-white/25">MØDE</div>
+          <div className="flex h-full items-center justify-center font-display text-xl tracking-[0.15em] text-neutral-300">MØDE</div>
         )}
         {product.images.length > 1 && (
-          <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 font-body text-[10px] tracking-[0.1em] text-electric-white/85">
+          <span className="absolute bottom-2 right-2 rounded-full bg-black/60 px-2.5 py-1 font-body text-[10px] tracking-[0.1em] text-white">
             {product.images.length} PHOTOS
           </span>
         )}
       </Link>
       <div className="p-5">
         <Link href={href} className="text-left focus:outline-none">
-          <p className="font-display text-xl font-bold tracking-[0.08em] transition-colors group-hover:text-white">{product.title}</p>
+          <p className="font-display text-xl font-bold tracking-[0.08em] text-neutral-900 transition-colors group-hover:text-neutral-700">{product.title}</p>
         </Link>
-        {variant.sku && <p className="mt-1 font-body text-[10px] tracking-[0.12em] text-electric-white/35">SKU {variant.sku}</p>}
-        <p className="mt-4 flex items-baseline gap-2 font-body text-sm font-semibold" style={{ color: accent }}>
+        {variant.sku && <p className="mt-1 font-body text-[10px] tracking-[0.12em] text-neutral-400">SKU {variant.sku}</p>}
+        <p className="mt-4 flex items-baseline gap-2 font-body text-sm font-semibold" style={{ color: priceColor }}>
           {money(variant.price.amount, variant.price.currencyCode)}
           {isOnSale && compareAt && (
-            <span className="font-body text-xs font-normal text-electric-white/40 line-through">
+            <span className="font-body text-xs font-normal text-neutral-400 line-through">
               {money(compareAt.amount, compareAt.currencyCode)}
             </span>
           )}
         </p>
         {product.variants.length > 1 && (
-          <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-electric-white/50">
+          <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-neutral-500">
             SELECT OPTION
-            <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-white/20 bg-[#111] px-3 py-2 font-body text-sm text-electric-white">
+            <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-2 font-body text-sm text-neutral-900">
               {product.variants.map((item, index) => <option key={item.id} value={index} disabled={!item.availableForSale}>{item.title}{!item.availableForSale ? " — Sold out" : ""}</option>)}
             </select>
           </label>
@@ -185,26 +186,26 @@ function ProductCard({
           type="button"
           disabled={!variant.availableForSale}
           onClick={() => onAdd(product, variantIndex)}
-          className="mt-5 w-full px-4 py-3 font-body text-xs font-semibold tracking-[0.16em] transition disabled:cursor-not-allowed disabled:border-white/10 disabled:text-electric-white/30"
+          className="mt-5 w-full px-4 py-3 font-body text-xs font-semibold tracking-[0.16em] transition disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300"
           style={
             variant.availableForSale
-              ? { border: `1px solid ${accent}b3`, color: accent }
-              : { border: "1px solid rgba(255,255,255,0.1)" }
+              ? { border: `1px solid ${accent}b3`, color: priceColor }
+              : { border: "1px solid rgba(0,0,0,0.1)" }
           }
           onMouseEnter={(e) => {
             if (!variant.availableForSale) return;
             e.currentTarget.style.backgroundColor = accent;
-            e.currentTarget.style.color = "#050505";
+            e.currentTarget.style.color = fillTextColor(accent);
           }}
           onMouseLeave={(e) => {
             if (!variant.availableForSale) return;
             e.currentTarget.style.backgroundColor = "transparent";
-            e.currentTarget.style.color = accent;
+            e.currentTarget.style.color = priceColor;
           }}
         >
           {variant.availableForSale ? "ADD TO CART" : "SOLD OUT"}
         </button>
-        <Link href={href} className="mt-3 block w-full text-center font-body text-[11px] tracking-[0.15em] text-electric-white/45 underline-offset-4 hover:text-electric-white/75 hover:underline">
+        <Link href={href} className="mt-3 block w-full text-center font-body text-[11px] tracking-[0.15em] text-neutral-500 underline-offset-4 hover:text-neutral-800 hover:underline">
           VIEW DETAILS
         </Link>
       </div>

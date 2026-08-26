@@ -56,14 +56,14 @@ export default async function SenegalPage() {
   const heroImages = buildHeroImages(senegal.products, collectives.products);
 
   return (
-    <main className="relative flex-1 overflow-hidden pt-16">
-      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_0%,rgba(230,72,60,0.24),transparent_30%),linear-gradient(180deg,#0e0909_0%,#050505_42%)]" />
+    <main className="relative flex-1 overflow-hidden pt-16 text-neutral-900">
+      <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_0%,rgba(230,72,60,0.07),transparent_35%),linear-gradient(180deg,#ffffff_0%,#f8f6f2_100%)]" />
       <section className="relative overflow-hidden">
         <HeroSlideshow images={heroImages} />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-24">
-          <p className="font-body text-xs tracking-[0.3em] text-[#ff8279]">04 / THE MARKETPLACE REALM</p>
-          <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[0.9] tracking-[0.04em] sm:text-7xl">MØDE<br />MARKETPLACE</h1>
-          <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-electric-white/70">Two stores, one MØDE. Senegal Marketplace brings authentic culture and craft; MØDE Collectives brings sneakers, streetwear, and jerseys. Shop directly, then complete your purchase through secure Shopify checkout.</p>
+          <p className="font-body text-xs tracking-[0.3em] text-[#ffb3ac]">04 / THE MARKETPLACE REALM</p>
+          <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[0.9] tracking-[0.04em] text-white sm:text-7xl">MØDE<br />MARKETPLACE</h1>
+          <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-white/80">Two stores, one MØDE. Senegal Marketplace brings authentic culture and craft; MØDE Collectives brings sneakers, streetwear, and jerseys. Shop directly, then complete your purchase through secure Shopify checkout.</p>
         </div>
       </section>
 

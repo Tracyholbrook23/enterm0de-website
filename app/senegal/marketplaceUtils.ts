@@ -21,3 +21,26 @@ export function rgba(hex: string, a: number) {
   const [r, g, b] = hexToRgb(hex);
   return `rgba(${r}, ${g}, ${b}, ${a})`;
 }
+
+function relativeLuminance(hex: string): number {
+  const [r, g, b] = hexToRgb(hex).map((c) => c / 255);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+/** For an accent color used as literal text (price, small labels) on the
+ * light marketplace background — darkens colors that are too light to read
+ * as text on white (the Collectives gold, mainly) and leaves an
+ * already-dark accent (the Senegal red) untouched. */
+export function textAccent(hex: string): string {
+  if (relativeLuminance(hex) < 0.6) return hex;
+  const [r, g, b] = hexToRgb(hex);
+  const darken = (c: number) => Math.round(c * 0.55);
+  return `rgb(${darken(r)}, ${darken(g)}, ${darken(b)})`;
+}
+
+/** Readable text color to place on top of a solid accent fill (a filled
+ * button, for example) — white on the darker accents, near-black on
+ * lighter ones like gold. */
+export function fillTextColor(hex: string): string {
+  return relativeLuminance(hex) > 0.6 ? "#111111" : "#ffffff";
+}

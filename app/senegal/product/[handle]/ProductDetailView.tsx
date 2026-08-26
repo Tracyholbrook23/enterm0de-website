@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { StorefrontProduct, StoreKey } from "../../../lib/shopify";
-import { money } from "../../marketplaceUtils";
+import { money, textAccent, fillTextColor } from "../../marketplaceUtils";
 import { useCart } from "../../CartContext";
 
 /** Dedicated page for one product — thumbnail rail + main image on one
@@ -34,6 +34,7 @@ export default function ProductDetailView({
   const currentImage = images[imageIndex];
   const compareAt = variant?.compareAtPrice;
   const isOnSale = compareAt && variant && Number(compareAt.amount) > Number(variant.price.amount);
+  const priceColor = textAccent(accent);
 
   const addToCart = () => {
     if (!variant?.availableForSale) return;
@@ -61,8 +62,8 @@ export default function ProductDetailView({
                   key={image.url + index}
                   type="button"
                   onClick={() => setImageIndex(index)}
-                  className="relative aspect-square w-full overflow-hidden border bg-[#171717] transition"
-                  style={{ borderColor: index === imageIndex ? accent : "rgba(255,255,255,0.12)" }}
+                  className="relative aspect-square w-full overflow-hidden border bg-neutral-100 transition"
+                  style={{ borderColor: index === imageIndex ? accent : "rgba(0,0,0,0.12)" }}
                   aria-label={`Show photo ${index + 1} of ${images.length}`}
                   aria-current={index === imageIndex}
                 >
@@ -72,7 +73,7 @@ export default function ProductDetailView({
             </div>
           )}
 
-          <div className="relative aspect-square flex-1 overflow-hidden border border-white/10 bg-[#171717]">
+          <div className="relative aspect-square flex-1 overflow-hidden border border-neutral-200 bg-neutral-100">
             {currentImage ? (
               <Image
                 src={currentImage.url}
@@ -83,20 +84,20 @@ export default function ProductDetailView({
                 className="object-cover"
               />
             ) : (
-              <div className="flex h-full items-center justify-center font-display text-2xl tracking-[0.15em] text-electric-white/25">MØDE</div>
+              <div className="flex h-full items-center justify-center font-display text-2xl tracking-[0.15em] text-neutral-300">MØDE</div>
             )}
           </div>
         </div>
 
         <div>
-          <p className="font-display text-3xl font-bold tracking-[0.05em] sm:text-4xl">{product.title}</p>
-          {variant?.sku && <p className="mt-2 font-body text-xs tracking-[0.14em] text-electric-white/40">SKU {variant.sku}</p>}
+          <p className="font-display text-3xl font-bold tracking-[0.05em] text-neutral-900 sm:text-4xl">{product.title}</p>
+          {variant?.sku && <p className="mt-2 font-body text-xs tracking-[0.14em] text-neutral-400">SKU {variant.sku}</p>}
 
           {variant && (
-            <p className="mt-5 flex items-baseline gap-3 font-body text-2xl font-semibold" style={{ color: accent }}>
+            <p className="mt-5 flex items-baseline gap-3 font-body text-2xl font-semibold" style={{ color: priceColor }}>
               {money(variant.price.amount, variant.price.currencyCode)}
               {isOnSale && compareAt && (
-                <span className="font-body text-base font-normal text-electric-white/40 line-through">
+                <span className="font-body text-base font-normal text-neutral-400 line-through">
                   {money(compareAt.amount, compareAt.currencyCode)}
                 </span>
               )}
@@ -104,16 +105,16 @@ export default function ProductDetailView({
           )}
 
           {product.description && (
-            <p className="mt-6 whitespace-pre-line font-body text-sm leading-relaxed text-electric-white/65">{product.description}</p>
+            <p className="mt-6 whitespace-pre-line font-body text-sm leading-relaxed text-neutral-600">{product.description}</p>
           )}
 
           {product.variants.length > 1 && (
-            <label className="mt-8 block font-body text-[11px] tracking-[0.15em] text-electric-white/50">
+            <label className="mt-8 block font-body text-[11px] tracking-[0.15em] text-neutral-500">
               SELECT OPTION
               <select
                 value={variantIndex}
                 onChange={(event) => setVariantIndex(Number(event.target.value))}
-                className="mt-2 block w-full border border-white/20 bg-[#111] px-3 py-3 font-body text-sm text-electric-white"
+                className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-3 font-body text-sm text-neutral-900"
               >
                 {product.variants.map((item, index) => (
                   <option key={item.id} value={index} disabled={!item.availableForSale}>
@@ -126,12 +127,12 @@ export default function ProductDetailView({
           )}
 
           <div className="mt-8 flex items-center gap-4">
-            <span className="font-body text-[11px] tracking-[0.15em] text-electric-white/50">QTY</span>
-            <div className="flex items-center border border-white/20">
+            <span className="font-body text-[11px] tracking-[0.15em] text-neutral-500">QTY</span>
+            <div className="flex items-center border border-neutral-300">
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-                className="flex h-11 w-11 items-center justify-center font-body text-lg text-electric-white/80 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center font-body text-lg text-neutral-600 hover:text-neutral-900"
                 aria-label="Decrease quantity"
               >
                 −
@@ -140,7 +141,7 @@ export default function ProductDetailView({
               <button
                 type="button"
                 onClick={() => setQuantity((q) => Math.min(99, q + 1))}
-                className="flex h-11 w-11 items-center justify-center font-body text-lg text-electric-white/80 hover:text-white"
+                className="flex h-11 w-11 items-center justify-center font-body text-lg text-neutral-600 hover:text-neutral-900"
                 aria-label="Increase quantity"
               >
                 +
@@ -153,28 +154,28 @@ export default function ProductDetailView({
               type="button"
               disabled={!variant.availableForSale}
               onClick={addToCart}
-              className="mt-6 w-full px-5 py-4 font-body text-xs font-semibold tracking-[0.18em] transition disabled:cursor-not-allowed disabled:border-white/10 disabled:text-electric-white/30"
+              className="mt-6 w-full px-5 py-4 font-body text-xs font-semibold tracking-[0.18em] transition disabled:cursor-not-allowed disabled:border-neutral-200 disabled:text-neutral-300"
               style={
                 variant.availableForSale
-                  ? { border: `1px solid ${accent}b3`, color: accent }
-                  : { border: "1px solid rgba(255,255,255,0.1)" }
+                  ? { border: `1px solid ${accent}b3`, color: priceColor }
+                  : { border: "1px solid rgba(0,0,0,0.1)" }
               }
               onMouseEnter={(e) => {
                 if (!variant.availableForSale) return;
                 e.currentTarget.style.backgroundColor = accent;
-                e.currentTarget.style.color = "#050505";
+                e.currentTarget.style.color = fillTextColor(accent);
               }}
               onMouseLeave={(e) => {
                 if (!variant.availableForSale) return;
                 e.currentTarget.style.backgroundColor = "transparent";
-                e.currentTarget.style.color = accent;
+                e.currentTarget.style.color = priceColor;
               }}
             >
               {variant.availableForSale ? "ADD TO CART" : "SOLD OUT"}
             </button>
           )}
 
-          <Link href="/senegal" className="mt-8 inline-block font-body text-xs tracking-[0.14em] text-electric-white/45 hover:text-electric-white/75">
+          <Link href="/senegal" className="mt-8 inline-block font-body text-xs tracking-[0.14em] text-neutral-500 hover:text-neutral-800">
             ← BACK TO MARKETPLACE
           </Link>
         </div>
