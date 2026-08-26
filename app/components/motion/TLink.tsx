@@ -7,7 +7,7 @@ import { usePageTransition } from "./PageTransition";
 type TLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "href"> & {
   href: string;
   children: ReactNode;
-  /** Play the ~2.5s full-screen LightSpeed warp effect before navigating,
+  /** Play the ~2s full-screen LightSpeed warp effect before navigating,
    * instead of the default 220ms crossfade. Used for the four homepage
    * dimension cards so entering a realm feels like a distinct event. */
   warp?: boolean;

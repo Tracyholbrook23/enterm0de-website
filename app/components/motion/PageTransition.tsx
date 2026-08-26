@@ -29,8 +29,8 @@ const FADE_MS = 220;
 // Length of the LightSpeed warp transition played when entering one of the
 // four dimensions from the homepage cards (see DimensionCard/TLink `warp`
 // prop) — shortened from the ~4s homepage intro so repeat navigation still
-// feels snappy.
-const WARP_MS = 2500;
+// feels snappy, and capped at 2s so it never runs longer than that intro.
+const WARP_MS = 2000;
 
 /** Provides the crossfade-navigation context to the *whole* app (Nav,
  * routed page content, Footer) so any TLink anywhere — including in Nav,
@@ -110,7 +110,7 @@ export function PageTransitionProvider({
 
 /** Full-screen LightSpeed shader shown while `goWarp` is pending, in place
  * of the normal crossfade — same visual language as the homepage intro's
- * post-tap effect, just compressed to WARP_MS (2.5s) for repeat use when
+ * post-tap effect, just compressed to WARP_MS (2s) for repeat use when
  * entering a dimension from its card. */
 function WarpOverlay({ active }: { active: boolean }) {
   if (!active) return null;
