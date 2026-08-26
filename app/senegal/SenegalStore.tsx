@@ -146,10 +146,17 @@ function ProductCard({
   const compareAt = variant.compareAtPrice;
   const isOnSale = compareAt && Number(compareAt.amount) > Number(variant.price.amount);
   const priceColor = textAccent(accent);
-  // Shopify's featuredImage can come back null even when the product has
-  // photos (e.g. no "featured" image explicitly set) — fall back to the
-  // first image in the gallery so the card doesn't show the MØDE placeholder.
-  const displayImage = product.featuredImage ?? product.images[0] ?? null;
+  // Shopify's featuredImage can come back null (no "featured" image
+  // explicitly set) — or, for a photo that was just uploaded/edited and is
+  // still propagating across Shopify's CDN, come back as an object with an
+  // empty/missing url — even when the product clearly has photos. Fall back
+  // to the first image in the gallery that actually has a url, so a
+  // momentary Shopify-side hiccup shows the real photo instead of getting
+  // stuck on the MØDE placeholder.
+  const displayImage =
+    (product.featuredImage?.url ? product.featuredImage : null) ??
+    product.images.find((img) => img?.url) ??
+    null;
 
   return (
     <article className="group overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-sm transition hover:shadow-md">

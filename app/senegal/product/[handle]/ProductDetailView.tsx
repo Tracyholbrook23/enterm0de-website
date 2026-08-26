@@ -21,7 +21,15 @@ export default function ProductDetailView({
   accent: string;
 }) {
   const { setActiveStore, addItem, open } = useCart();
-  const images = product.images.length ? product.images : product.featuredImage ? [product.featuredImage] : [];
+  // Filter out any image node Shopify returned without a real url (e.g. a
+  // photo still propagating right after upload/edit) so the gallery never
+  // tries to render a broken slot — see the matching guard in SenegalStore.
+  const rawImages = product.images.length
+    ? product.images
+    : product.featuredImage
+      ? [product.featuredImage]
+      : [];
+  const images = rawImages.filter((img) => !!img?.url);
   const [imageIndex, setImageIndex] = useState(0);
   const [variantIndex, setVariantIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
