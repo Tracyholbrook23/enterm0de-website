@@ -58,7 +58,7 @@ export async function shopifyFetch<T>(
   const { domain, token } = getShopifyConfig(store);
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
-    "Shopify-Storefront-Private-Token": token,
+    "X-Shopify-Storefront-Access-Token": token,
   };
   if (buyerIp) {
     headers["Shopify-Storefront-Buyer-IP"] = buyerIp;
