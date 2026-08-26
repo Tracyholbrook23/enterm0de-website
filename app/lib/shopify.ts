@@ -4,6 +4,7 @@ export type StorefrontProduct = {
   title: string;
   description: string;
   featuredImage: { url: string; altText: string | null } | null;
+  images: Array<{ url: string; altText: string | null }>;
   price: { amount: string; currencyCode: string };
   variants: Array<{
     id: string;
@@ -96,6 +97,7 @@ export async function getProducts(store: StoreKey, buyerIp?: string): Promise<St
         title: string;
         description: string;
         featuredImage: StorefrontProduct["featuredImage"];
+        images: { nodes: StorefrontProduct["images"] };
         priceRange: { minVariantPrice: StorefrontProduct["price"] };
         variants: { nodes: StorefrontProduct["variants"] };
       }>;
@@ -111,6 +113,7 @@ export async function getProducts(store: StoreKey, buyerIp?: string): Promise<St
           title
           description
           featuredImage { url altText }
+          images(first: 10) { nodes { url altText } }
           priceRange { minVariantPrice { amount currencyCode } }
           variants(first: 50) {
             nodes { id title availableForSale price { amount currencyCode } }
@@ -127,5 +130,6 @@ export async function getProducts(store: StoreKey, buyerIp?: string): Promise<St
     ...product,
     price: product.priceRange.minVariantPrice,
     variants: product.variants.nodes,
+    images: product.images.nodes,
   }));
 }
