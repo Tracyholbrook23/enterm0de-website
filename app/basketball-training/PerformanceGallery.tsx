@@ -81,8 +81,8 @@ export default function PerformanceGallery() {
 
       {openIndex !== null && (
         <Lightbox
-          src={IMAGES[openIndex].src}
-          alt={IMAGES[openIndex].alt}
+          images={IMAGES.map(({ src, alt }) => ({ src, alt }))}
+          startIndex={openIndex}
           onClose={() => setOpenIndex(null)}
         />
       )}
