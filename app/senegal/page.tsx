@@ -1,8 +1,32 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { headers } from "next/headers";
 import MarketplaceTabs from "./MarketplaceTabs";
+import HeroSlideshow, { type HeroImage } from "./HeroSlideshow";
 import { getProducts, type StorefrontProduct } from "../lib/shopify";
+
+const FALLBACK_HERO_IMAGE: HeroImage = { url: "/images/senegal/IMG_1519.jpeg", alt: "" };
+const MAX_HERO_IMAGES = 8;
+
+/** Pulls a handful of real product photos (both stores, featured image
+ * only, de-duplicated) to cycle through behind the hero copy. Falls back to
+ * the original static photo if Shopify has nothing to show yet. */
+function buildHeroImages(...productLists: StorefrontProduct[][]): HeroImage[] {
+  const seen = new Set<string>();
+  const images: HeroImage[] = [];
+
+  for (const products of productLists) {
+    for (const product of products) {
+      const url = product.featuredImage?.url;
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+      images.push({ url, alt: product.featuredImage?.altText ?? product.title });
+      if (images.length >= MAX_HERO_IMAGES) break;
+    }
+    if (images.length >= MAX_HERO_IMAGES) break;
+  }
+
+  return images.length ? images : [FALLBACK_HERO_IMAGE];
+}
 
 export const metadata: Metadata = {
   title: "MØDE Marketplace",
@@ -29,27 +53,13 @@ export default async function SenegalPage() {
     loadStore("collectives", buyerIp),
   ]);
 
+  const heroImages = buildHeroImages(senegal.products, collectives.products);
+
   return (
     <main className="relative flex-1 overflow-hidden pt-16">
       <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_80%_0%,rgba(230,72,60,0.24),transparent_30%),linear-gradient(180deg,#0e0909_0%,#050505_42%)]" />
       <section className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10">
-          <Image
-            src="/images/senegal/IMG_1519.jpeg"
-            alt=""
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(180deg, rgba(5,5,5,.35) 0%, rgba(5,5,5,.75) 60%, #050505 96%), linear-gradient(90deg, rgba(5,5,5,.8) 0%, rgba(5,5,5,.2) 55%)",
-            }}
-          />
-        </div>
+        <HeroSlideshow images={heroImages} />
         <div className="mx-auto max-w-6xl px-4 pb-12 pt-16 sm:px-8 sm:pb-16 sm:pt-24">
           <p className="font-body text-xs tracking-[0.3em] text-[#ff8279]">04 / THE MARKETPLACE REALM</p>
           <h1 className="mt-4 max-w-3xl font-display text-5xl font-bold leading-[0.9] tracking-[0.04em] sm:text-7xl">MØDE<br />MARKETPLACE</h1>

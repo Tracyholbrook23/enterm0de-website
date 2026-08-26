@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import SenegalGallery from "./SenegalGallery";
 import MarketplaceStore from "./SenegalStore";
 import type { StorefrontProduct } from "../lib/shopify";
 
@@ -63,24 +62,6 @@ export default function MarketplaceTabs({
 
       {tab === "senegal" ? (
         <>
-          <section className="mx-auto max-w-6xl px-4 pb-4 pt-14 sm:px-8 sm:pt-20">
-            <p className="font-body text-xs tracking-[0.3em]" style={{ color: active.accent }}>DIRECT FROM SENEGAL</p>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-[0.06em] sm:text-3xl">Authentic. Sourced with intention.</h2>
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
-              <p className="font-body text-sm leading-relaxed text-electric-white/65">MØDE Senegal Marketplace connects authentic Senegalese products, clothing, and culture to customers in the United States. Every product is sourced directly through family and personal connections in Senegal — traditional clothing, wedding and bridal attire, shea butter, black soap, natural skincare, teas, and cultural accessories.</p>
-              <p className="font-body text-sm leading-relaxed text-electric-white/65">Our mission is to share genuine Senegalese craftsmanship and culture with a global audience, not to replicate or mass-produce it. We do not sell mass-produced imitations of traditional Senegalese garments or goods — product photos reflect the actual item, or a true representative sample for made-to-order pieces (noted on the listing).</p>
-            </div>
-          </section>
-
-          <section className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-8">
-            <p className="font-body text-xs tracking-[0.3em]" style={{ color: active.accent }}>CULTURE &amp; COMMUNITY</p>
-            <h2 className="mt-3 font-display text-2xl font-bold tracking-[0.06em] sm:text-3xl">Rooted in Senegal.</h2>
-            <p className="mt-3 max-w-xl font-body text-sm leading-relaxed text-electric-white/60">A look at the people, places, and pieces behind the marketplace.</p>
-            <div className="mt-8">
-              <SenegalGallery />
-            </div>
-          </section>
-
           {senegal.unavailable ? (
             <ActivatingSoon accent={active.accent} label="SENEGAL MARKETPLACE" />
           ) : (
@@ -89,7 +70,6 @@ export default function MarketplaceTabs({
               products={senegal.products}
               accent={active.accent}
               tagline="SHOP THE CULTURE"
-              fallbackDescription="Limited release from Senegal Marketplace."
               emptyMessage="The marketplace is preparing its first drop. Check back soon."
             />
           )}
@@ -121,7 +101,6 @@ export default function MarketplaceTabs({
               products={collectives.products}
               accent={active.accent}
               tagline="SHOP THE DROP"
-              fallbackDescription="Limited release from MØDE Collectives."
               emptyMessage="The next drop is being prepared. Check back soon."
             />
           )}

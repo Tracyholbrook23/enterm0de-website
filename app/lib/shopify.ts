@@ -3,14 +3,19 @@ export type StorefrontProduct = {
   handle: string;
   title: string;
   description: string;
+  productType: string;
+  category: string | null;
+  tags: string[];
   featuredImage: { url: string; altText: string | null } | null;
   images: Array<{ url: string; altText: string | null }>;
   price: { amount: string; currencyCode: string };
   variants: Array<{
     id: string;
     title: string;
+    sku: string | null;
     availableForSale: boolean;
     price: { amount: string; currencyCode: string };
+    compareAtPrice: { amount: string; currencyCode: string } | null;
   }>;
 };
 
@@ -88,36 +93,63 @@ export async function shopifyFetch<T>(
   return result.data;
 }
 
+/** Shared field selection so the list query and the single-product lookup
+ * stay in sync — both need the same shape for StorefrontProduct. */
+const PRODUCT_FIELDS = `
+  id
+  handle
+  title
+  description
+  productType
+  category { name }
+  tags
+  featuredImage { url altText }
+  images(first: 10) { nodes { url altText } }
+  priceRange { minVariantPrice { amount currencyCode } }
+  variants(first: 50) {
+    nodes {
+      id
+      title
+      availableForSale
+      sku
+      price { amount currencyCode }
+      compareAtPrice { amount currencyCode }
+    }
+  }
+`;
+
+type RawProduct = {
+  id: string;
+  handle: string;
+  title: string;
+  description: string;
+  productType: string;
+  category: { name: string } | null;
+  tags: string[];
+  featuredImage: StorefrontProduct["featuredImage"];
+  images: { nodes: StorefrontProduct["images"] };
+  priceRange: { minVariantPrice: StorefrontProduct["price"] };
+  variants: { nodes: StorefrontProduct["variants"] };
+};
+
+function normalizeProduct(product: RawProduct): StorefrontProduct {
+  return {
+    ...product,
+    price: product.priceRange.minVariantPrice,
+    variants: product.variants.nodes,
+    images: product.images.nodes,
+    category: product.category?.name ?? null,
+  };
+}
+
 export async function getProducts(store: StoreKey, buyerIp?: string): Promise<StorefrontProduct[]> {
-  const data = await shopifyFetch<{
-    products: {
-      nodes: Array<{
-        id: string;
-        handle: string;
-        title: string;
-        description: string;
-        featuredImage: StorefrontProduct["featuredImage"];
-        images: { nodes: StorefrontProduct["images"] };
-        priceRange: { minVariantPrice: StorefrontProduct["price"] };
-        variants: { nodes: StorefrontProduct["variants"] };
-      }>;
-    };
-  }>(
+  const data = await shopifyFetch<{ products: { nodes: RawProduct[] } }>(
     store,
     `
     query MarketplaceProducts {
       products(first: 24, sortKey: CREATED_AT, reverse: true) {
         nodes {
-          id
-          handle
-          title
-          description
-          featuredImage { url altText }
-          images(first: 10) { nodes { url altText } }
-          priceRange { minVariantPrice { amount currencyCode } }
-          variants(first: 50) {
-            nodes { id title availableForSale price { amount currencyCode } }
-          }
+          ${PRODUCT_FIELDS}
         }
       }
     }
@@ -126,10 +158,26 @@ export async function getProducts(store: StoreKey, buyerIp?: string): Promise<St
     buyerIp,
   );
 
-  return data.products.nodes.map((product) => ({
-    ...product,
-    price: product.priceRange.minVariantPrice,
-    variants: product.variants.nodes,
-    images: product.images.nodes,
-  }));
+  return data.products.nodes.map(normalizeProduct);
+}
+
+export async function getProductByHandle(
+  store: StoreKey,
+  handle: string,
+  buyerIp?: string,
+): Promise<StorefrontProduct | null> {
+  const data = await shopifyFetch<{ product: RawProduct | null }>(
+    store,
+    `
+    query MarketplaceProduct($handle: String!) {
+      product(handle: $handle) {
+        ${PRODUCT_FIELDS}
+      }
+    }
+  `,
+    { handle },
+    buyerIp,
+  );
+
+  return data.product ? normalizeProduct(data.product) : null;
 }
