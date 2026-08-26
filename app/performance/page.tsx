@@ -88,8 +88,8 @@ export default function PerformanceEventsPage() {
           <div className="mt-[26px] flex flex-wrap items-center gap-3">
             <TLink
               href={EVENTS_LINKS.apply}
-              className="rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em]"
+              style={{ color: "#050505" }}
             >
               RSVP FREE — WEEKLY RUNS
             </TLink>
@@ -128,8 +128,8 @@ export default function PerformanceEventsPage() {
           <div className="mt-6">
             <TLink
               href={EVENTS_LINKS.apply}
-              className="inline-block rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn inline-block rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em]"
+              style={{ color: "#050505" }}
             >
               APPLY FOR ACCESS
             </TLink>
@@ -182,8 +182,8 @@ export default function PerformanceEventsPage() {
           <div className="mt-6 flex flex-wrap items-center gap-3">
             <TLink
               href={EVENTS_LINKS.tickets}
-              className="rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em]"
+              style={{ color: "#050505" }}
             >
               GET TICKETS
             </TLink>
@@ -219,8 +219,8 @@ export default function PerformanceEventsPage() {
           <div className="mt-6">
             <TLink
               href={EVENTS_LINKS.challenge}
-              className="inline-block rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn inline-block rounded-full px-7 py-3.5 font-display text-[12.5px] font-semibold tracking-[0.18em]"
+              style={{ color: "#050505" }}
             >
               SUBMIT YOUR CHALLENGE
             </TLink>

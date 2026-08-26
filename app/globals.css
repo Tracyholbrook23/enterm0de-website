@@ -233,3 +233,91 @@ body {
     transform: translateX(-50%);
   }
 }
+
+/* --- Glossy "pearl" CTA button (MØDE Events / Performance purple) ---
+   Same layered-gloss construction as a classic pearl/chrome button — inset
+   highlight + shadow rings, a shine ellipse, a top glare strip — recolored
+   to the Events realm's purple accent instead of white, so the primary
+   purple pill CTAs read as a glossy 3D button instead of a flat swatch.
+   Drop-in: add this class to an existing rounded-full button/link and
+   remove any inline `background` it was setting (this class owns the
+   background); everything else (padding, font, text color) stays as-is. */
+.glossy-btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  cursor: pointer;
+  background: linear-gradient(180deg, #cb90fb 0%, #a855f7 45%, #7c34e8 100%);
+  box-shadow:
+    inset 0 0.2rem 0.45rem rgba(255, 255, 255, 0.55),
+    inset 0 -0.15rem 0.35rem rgba(46, 8, 84, 0.55),
+    inset 0 -0.35rem 0.7rem rgba(168, 85, 247, 0.55),
+    0 0.9rem 1.6rem rgba(88, 28, 168, 0.35),
+    0 0.2rem 0.5rem rgba(0, 0, 0, 0.35);
+  transition:
+    box-shadow 0.2s ease,
+    transform 0.2s ease;
+}
+
+.glossy-btn::before,
+.glossy-btn::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+
+.glossy-btn::before {
+  left: -20%;
+  right: -20%;
+  top: -110%;
+  bottom: 40%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.glossy-btn::after {
+  left: 8%;
+  right: 8%;
+  top: 12%;
+  bottom: 48%;
+  border-radius: 999px 999px 0 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(255, 255, 255, 0) 100%);
+  box-shadow: inset 0 8px 6px -8px rgba(255, 255, 255, 0.85);
+}
+
+.glossy-btn:hover {
+  box-shadow:
+    inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.65),
+    inset 0 -0.15rem 0.35rem rgba(46, 8, 84, 0.6),
+    inset 0 -0.35rem 0.8rem rgba(168, 85, 247, 0.7),
+    0 1rem 1.8rem rgba(88, 28, 168, 0.4),
+    0 0.2rem 0.5rem rgba(0, 0, 0, 0.4);
+}
+
+.glossy-btn:hover::before {
+  transform: translateY(-6%);
+}
+
+.glossy-btn:hover::after {
+  opacity: 0.85;
+  transform: translateY(4%);
+}
+
+.glossy-btn:active {
+  transform: translateY(3px);
+  box-shadow:
+    inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.7),
+    inset 0 -0.1rem 0.3rem rgba(46, 8, 84, 0.7),
+    inset 0 -0.3rem 0.7rem rgba(168, 85, 247, 0.5),
+    0 0.6rem 1.2rem rgba(88, 28, 168, 0.3),
+    0 0.15rem 0.3rem rgba(0, 0, 0, 0.4);
+}
+
+.glossy-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+  transform: none;
+}

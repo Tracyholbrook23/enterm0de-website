@@ -298,7 +298,7 @@ export default function EventForm({ kind }: { kind: EventFormKind }) {
         <button
           type="submit"
           disabled={status === "submitting"}
-          className="rounded-full bg-[#a855f7] px-8 py-3.5 font-display text-[13px] font-bold tracking-[0.16em] text-void-black transition-colors hover:bg-electric-white disabled:cursor-not-allowed disabled:opacity-60"
+          className="glossy-btn rounded-full px-8 py-3.5 font-display text-[13px] font-bold tracking-[0.16em] text-void-black"
         >
           {status === "submitting" ? "SENDING…" : copy.button}
         </button>
