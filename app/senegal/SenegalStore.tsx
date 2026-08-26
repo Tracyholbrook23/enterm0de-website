@@ -146,6 +146,10 @@ function ProductCard({
   const compareAt = variant.compareAtPrice;
   const isOnSale = compareAt && Number(compareAt.amount) > Number(variant.price.amount);
   const priceColor = textAccent(accent);
+  // Shopify's featuredImage can come back null even when the product has
+  // photos (e.g. no "featured" image explicitly set) — fall back to the
+  // first image in the gallery so the card doesn't show the MØDE placeholder.
+  const displayImage = product.featuredImage ?? product.images[0] ?? null;
 
   return (
     <article className="group overflow-hidden rounded-sm border border-neutral-200 bg-white shadow-sm transition hover:shadow-md">
@@ -154,10 +158,10 @@ function ProductCard({
         className="relative block aspect-square w-full overflow-hidden bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         aria-label={`View details for ${product.title}`}
       >
-        {product.featuredImage && !imageError ? (
+        {displayImage && !imageError ? (
           <Image
-            src={product.featuredImage.url}
-            alt={product.featuredImage.altText ?? product.title}
+            src={displayImage.url}
+            alt={displayImage.altText ?? product.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition duration-500 group-hover:scale-105"

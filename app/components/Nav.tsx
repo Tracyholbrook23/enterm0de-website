@@ -21,7 +21,7 @@ export default function Nav() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-void-black/60 backdrop-blur-md">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/5 bg-void-black">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-8">
         <TLink href="/" className="flex items-center gap-2" aria-label="MØDE — Home">
           <Image

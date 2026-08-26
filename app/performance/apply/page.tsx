@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function ApplyPage() {
   return (
     <main className="flex min-h-screen flex-1 items-center px-4 py-28 sm:px-8">
-      <div className="mx-auto w-full max-w-3xl rounded-3xl border border-[#a855f7]/25 bg-void-black/90 px-5 py-8 shadow-2xl backdrop-blur-md sm:px-10 sm:py-12">
+      <div className="mx-auto w-full max-w-3xl rounded-3xl border border-white/10 bg-void-black/90 px-5 py-8 shadow-2xl backdrop-blur-md sm:px-10 sm:py-12">
         <span className="font-display text-xs font-semibold tracking-[0.3em] text-[#a855f7]">
           WEEKLY RUNS · APPLY FOR ACCESS
         </span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import Reveal from "../components/motion/Reveal";
 import TLink from "../components/motion/TLink";
@@ -46,10 +47,23 @@ export default function PerformanceEventsPage() {
   return (
     <div className="flex min-h-screen flex-1 flex-col">
       {/* HERO */}
-      <section
-        className="relative flex min-h-[92vh] items-center overflow-hidden"
-        style={{ background: "linear-gradient(160deg, #171717 0%, #050505 100%)" }}
-      >
+      <section className="relative flex min-h-[92vh] items-center overflow-hidden">
+        <Image
+          src="/images/events-hero.jpg"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg, rgba(5,5,5,.35) 0%, rgba(5,5,5,.55) 55%, #050505 96%), linear-gradient(90deg, rgba(5,5,5,.85) 0%, rgba(5,5,5,.25) 55%)",
+          }}
+        />
+
         <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col px-6 py-28 sm:px-[6vw]">
           <span
             className="mb-4 inline-block w-fit rounded-full border px-4 py-2 font-display text-[11px] font-semibold tracking-[0.2em]"
