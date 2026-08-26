@@ -25,6 +25,13 @@ export default function ProductDetailView({
   const [imageIndex, setImageIndex] = useState(0);
   const [variantIndex, setVariantIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  // Shopify can return an image record whose url 404s (deleted asset, failed
+  // upload, etc). Track failed urls here so a broken photo falls back to the
+  // MØDE placeholder instead of the browser's default broken-image icon.
+  const [failedImages, setFailedImages] = useState<Set<string>>(new Set());
+  const markImageFailed = (url: string) => {
+    setFailedImages((prev) => (prev.has(url) ? prev : new Set(prev).add(url)));
+  };
 
   useEffect(() => {
     setActiveStore(store);
@@ -67,14 +74,25 @@ export default function ProductDetailView({
                   aria-label={`Show photo ${index + 1} of ${images.length}`}
                   aria-current={index === imageIndex}
                 >
-                  <Image src={image.url} alt={image.altText ?? product.title} fill sizes="80px" className="object-cover" />
+                  {failedImages.has(image.url) ? (
+                    <div className="flex h-full items-center justify-center font-display text-[9px] tracking-[0.1em] text-neutral-300">MØDE</div>
+                  ) : (
+                    <Image
+                      src={image.url}
+                      alt={image.altText ?? product.title}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                      onError={() => markImageFailed(image.url)}
+                    />
+                  )}
                 </button>
               ))}
             </div>
           )}
 
           <div className="relative aspect-square flex-1 overflow-hidden border border-neutral-200 bg-neutral-100">
-            {currentImage ? (
+            {currentImage && !failedImages.has(currentImage.url) ? (
               <Image
                 src={currentImage.url}
                 alt={currentImage.altText ?? product.title}
@@ -82,6 +100,7 @@ export default function ProductDetailView({
                 priority
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover"
+                onError={() => markImageFailed(currentImage.url)}
               />
             ) : (
               <div className="flex h-full items-center justify-center font-display text-2xl tracking-[0.15em] text-neutral-300">MØDE</div>

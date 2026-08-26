@@ -138,6 +138,7 @@ function ProductCard({
   accent: string;
 }) {
   const [variantIndex, setVariantIndex] = useState(0);
+  const [imageError, setImageError] = useState(false);
   const variant = product.variants[variantIndex];
   if (!variant) return null;
 
@@ -153,13 +154,14 @@ function ProductCard({
         className="relative block aspect-square w-full overflow-hidden bg-neutral-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400"
         aria-label={`View details for ${product.title}`}
       >
-        {product.featuredImage ? (
+        {product.featuredImage && !imageError ? (
           <Image
             src={product.featuredImage.url}
             alt={product.featuredImage.altText ?? product.title}
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition duration-500 group-hover:scale-105"
+            onError={() => setImageError(true)}
           />
         ) : (
           <div className="flex h-full items-center justify-center font-display text-xl tracking-[0.15em] text-neutral-300">MØDE</div>
