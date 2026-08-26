@@ -70,15 +70,24 @@ export default function MarketplaceStore({
           <p className="font-body text-[11px] tracking-[0.2em] text-neutral-500">{tagline}</p>
           <div className="flex flex-1 items-center justify-end gap-3 sm:flex-none">
             {products.length > 1 && (
-              <div className="relative w-full max-w-[220px] sm:max-w-[260px]">
+              <div className="relative w-full max-w-[230px] sm:max-w-[280px]">
+                <svg
+                  aria-hidden
+                  viewBox="0 0 20 20"
+                  fill="none"
+                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-700"
+                >
+                  <circle cx="9" cy="9" r="6.25" stroke="currentColor" strokeWidth="2" />
+                  <path d="M17 17L13.6 13.6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                </svg>
                 <input
                   type="search"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  placeholder="Search products…"
+                  placeholder="Search products"
                   aria-label="Search products"
-                  className="w-full rounded-full border border-neutral-300 bg-neutral-50 px-4 py-2 font-body text-xs text-neutral-900 placeholder:text-neutral-400 focus:outline-none"
-                  style={{ borderColor: query ? rgba(accent, 0.6) : undefined }}
+                  className="w-full rounded-full border-2 bg-white py-2.5 pl-10 pr-4 font-body text-xs font-bold text-neutral-900 placeholder:font-medium placeholder:text-neutral-400 focus:outline-none"
+                  style={{ borderColor: query ? accent : "#171717" }}
                 />
               </div>
             )}
