@@ -23,6 +23,9 @@ export default function Footer() {
         <Link href="/cookies" className="hover:text-electric-white/70">
           COOKIE POLICY
         </Link>
+        <Link href="/shipping-policy" className="hover:text-electric-white/70">
+          SHIPPING POLICY
+        </Link>
         <Link href="/refund-policy" className="hover:text-electric-white/70">
           RETURN &amp; REFUND POLICY
         </Link>
