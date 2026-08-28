@@ -30,6 +30,43 @@ function useCanHover() {
   return canHover;
 }
 
+/** Shared cursor-tilt + spotlight-glow state used by both the walkthrough
+ * step card and the single entry card below (factored out of what used to
+ * be `PathCardTile`-only logic, now that there are two card types). `seed`
+ * just staggers the hover tone per card. */
+function useTiltFx(seed: number) {
+  const [fx, setFx] = useState({ rx: 0, ry: 0, mx: 150, my: 150, hover: false });
+  const { boldness } = useMotion();
+  const canHover = useCanHover();
+
+  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!canHover) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const mx = e.clientX - rect.left;
+    const my = e.clientY - rect.top;
+    const cx = rect.width / 2;
+    const cy = rect.height / 2;
+    const deg = TILT_MAX_DEG * boldness;
+    setFx({
+      rx: -((my - cy) / cy) * deg,
+      ry: ((mx - cx) / cx) * deg,
+      mx,
+      my,
+      hover: true,
+    });
+  };
+  const handleLeave = () => {
+    if (!canHover) return;
+    setFx((prev) => ({ ...prev, rx: 0, ry: 0, hover: false }));
+  };
+  const handleEnter = () => {
+    if (!canHover) return;
+    playTone(560 + seed * 70, 0.06, 0.045);
+  };
+
+  return { fx, handleMove, handleLeave, handleEnter };
+}
+
 function hexToRgb(hex: string): [number, number, number] {
   const h = hex.replace("#", "");
   const n = parseInt(
@@ -81,6 +118,11 @@ type PathCard = {
 // visitors to work around the broker's own country/KYC screen, which reads
 // as facilitating false information on a financial account application, so
 // it's left out of the public copy. Flagged for Mo — see PROJECT_CHECKLIST.
+//
+// 2026-08-28: All 7 of these used to render as a single dumped grid, which
+// read as a wall of cards. Per Tracy, the section now shows one entry card
+// (`PathIntroCard`) and this same list is walked one card at a time inside
+// `PathWalkthroughModal` — content untouched, just the presentation.
 const PATHS: PathCard[] = [
   {
     title: "Enter the MØDE Locker Room",
@@ -184,7 +226,7 @@ const PATHS: PathCard[] = [
 // grid get the big radius (40px); every interior seam stays at the smaller
 // base radius (20px), so the 7 cards read as one big rounded block with
 // cards cut out of it. Grid shape is 2-up for cards 0–5, then card 6 (the
-// last) spans the full width as its own row — see `ChooseYourPath` below.
+// last) spans the full width as its own row.
 // Top-left corner belongs to card 0 on every layout. Top-right belongs to
 // card 0 on mobile (single stacked column, card 0 owns the whole top edge)
 // but to card 1 on `sm:`+ (two columns, card 1 owns the top-right cell) —
@@ -192,6 +234,11 @@ const PATHS: PathCard[] = [
 // and bottom-right both belong to the last card on every layout, since it's
 // either the bottom of the stack (mobile) or its own full-width bottom row
 // (`sm:`+).
+//
+// 2026-08-28: this grid is no longer rendered directly on the page (see
+// `PathIntroCard`/`PathWalkthroughModal` below), but `PathCardTile` still
+// uses it when it's shown one-at-a-time in the modal isn't a grid member —
+// kept for the day this list needs to go back to a grid somewhere.
 function getCornerClasses(i: number, total: number): string {
   const isFirst = i === 0;
   const isSecond = i === 1;
@@ -220,53 +267,33 @@ function getCornerClasses(i: number, total: number): string {
  * top, then a frosted glass content panel pulled up over the bottom of the
  * photo with a negative margin. The panel's height is intentionally auto
  * (not fixed) — Money Printers alone has 4 link buttons, so a fixed height
- * tuned for the shortest card would clip the longest one. */
+ * tuned for the shortest card would clip the longest one.
+ *
+ * `standalone` is used when exactly one of these is shown on its own (the
+ * walkthrough modal) instead of side-by-side in a bento grid — it skips the
+ * grid corner math in `getCornerClasses`, which only makes sense once
+ * several tiles share seams, and rounds all four corners evenly instead. */
 function PathCardTile({
   card,
   i,
   total,
-  className,
+  standalone,
 }: {
   card: PathCard;
   i: number;
   total: number;
-  className?: string;
+  standalone?: boolean;
 }) {
-  const [fx, setFx] = useState({ rx: 0, ry: 0, mx: 150, my: 150, hover: false });
-  const { boldness } = useMotion();
-  const canHover = useCanHover();
-
-  const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!canHover) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-    const mx = e.clientX - rect.left;
-    const my = e.clientY - rect.top;
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-    const deg = TILT_MAX_DEG * boldness;
-    setFx({
-      rx: -((my - cy) / cy) * deg,
-      ry: ((mx - cx) / cx) * deg,
-      mx,
-      my,
-      hover: true,
-    });
-  };
-  const handleLeave = () => {
-    if (!canHover) return;
-    setFx((prev) => ({ ...prev, rx: 0, ry: 0, hover: false }));
-  };
-  const handleEnter = () => {
-    if (!canHover) return;
-    playTone(560 + i * 70, 0.06, 0.045);
-  };
+  const { fx, handleMove, handleLeave, handleEnter } = useTiltFx(i);
 
   // Flat (no-photo) cards keep the neutral gradient-wash background — no
   // accent-colored gradient wash (2026-08-19: cut per Tracy — flat neutral
   // card instead).
   const flatBg = `linear-gradient(160deg, rgba(255,255,255,.035), rgba(255,255,255,0)), ${GRAPHITE}`;
   const hasImage = Boolean(card.image);
-  const cornerClasses = getCornerClasses(i, total);
+  const cornerClasses = standalone
+    ? "rounded-[28px] sm:rounded-[32px]"
+    : getCornerClasses(i, total);
 
   const cardStyle: CSSProperties = {
     position: "relative",
@@ -369,7 +396,7 @@ function PathCardTile({
       onMouseMove={handleMove}
       onMouseLeave={handleLeave}
       onMouseEnter={handleEnter}
-      className={`${cornerClasses} ${className ?? ""}`}
+      className={cornerClasses}
       style={cardStyle}
     >
       {/* accent top bar — flat solid fill, no gradient or glow shadow
@@ -426,22 +453,234 @@ function PathCardTile({
   );
 }
 
-export default function ChooseYourPath() {
-  const total = PATHS.length;
+/** The single entry point for "Choose Your Path" — replaces what used to be
+ * all 7 step cards dumped on the page at once. Same tilt/glow treatment as
+ * the step cards, but the whole card (and the CTA inside it) just opens the
+ * step-through modal at step 1 rather than linking anywhere itself. */
+function PathIntroCard({ onStart }: { onStart: () => void }) {
+  const { fx, handleMove, handleLeave, handleEnter } = useTiltFx(0);
+
+  const cardStyle: CSSProperties = {
+    position: "relative",
+    display: "flex",
+    flexDirection: "column",
+    overflow: "hidden",
+    cursor: "pointer",
+    border: `1px solid ${fx.hover ? ACCENT : rgba(ACCENT, 0.3)}`,
+    background: GRAPHITE,
+    transform: `perspective(1000px) rotateX(${fx.rx}deg) rotateY(${fx.ry}deg) translateZ(${fx.hover ? 14 : 0}px) scale(${fx.hover ? 1.015 : 1})`,
+    transition:
+      "transform 0.2s cubic-bezier(.2,.8,.2,1), background 0.3s ease, border-color 0.3s ease",
+  };
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    if (e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      onStart();
+    }
+  };
+
   return (
     <div
-      className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2"
-      style={{ perspective: 800 }}
+      role="button"
+      tabIndex={0}
+      aria-label="Start the Choose Your Path walkthrough"
+      onClick={onStart}
+      onKeyDown={handleKeyDown}
+      onMouseMove={handleMove}
+      onMouseLeave={handleLeave}
+      onMouseEnter={handleEnter}
+      className="mx-auto w-full max-w-2xl rounded-[28px] sm:rounded-[40px]"
+      style={cardStyle}
     >
-      {PATHS.map((card, i) => (
-        <PathCardTile
-          key={card.title}
-          card={card}
-          i={i}
-          total={total}
-          className={i === total - 1 ? "sm:col-span-2" : undefined}
+      <div
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: 4,
+          zIndex: 20,
+          background: fx.hover ? ACCENT : "rgba(255,255,255,0.1)",
+          transition: "background 0.3s ease",
+        }}
+      />
+
+      <div className="relative h-[240px] w-full shrink-0 overflow-hidden sm:h-[300px]">
+        <Image
+          src="/images/mo-trading-desk.jpg"
+          alt=""
+          fill
+          sizes="(max-width: 640px) 90vw, 672px"
+          className="object-cover"
         />
-      ))}
+        <div
+          aria-hidden="true"
+          style={{
+            position: "absolute",
+            inset: 0,
+            background: `linear-gradient(180deg, rgba(5,5,5,${fx.hover ? 0.2 : 0.3}) 0%, rgba(5,5,5,${fx.hover ? 0.6 : 0.7}) 65%, rgba(5,5,5,0.94) 100%)`,
+            transition: "background 0.3s ease",
+          }}
+        />
+      </div>
+
+      <div className="relative z-10 -mt-16 mx-4 mb-4 flex flex-1 flex-col rounded-2xl bg-black/60 px-6 py-6 backdrop-blur-xl sm:mx-6 sm:mb-6 sm:px-9 sm:py-8">
+        <span
+          className="mb-4 inline-flex w-fit items-center rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.1em]"
+          style={{ background: ACCENT, color: "#050505" }}
+        >
+          {PATHS.length} STEPS · START TO FINISH
+        </span>
+        <h3 className="font-display text-2xl font-bold text-white sm:text-3xl">
+          Your Path to Trading with MØDE
+        </h3>
+        <p className="mt-2.5 max-w-[520px] font-body text-[14.5px] leading-[1.65] text-white/85">
+          From joining the community to placing your first informed trade —
+          one walkthrough, in order. Tap in and we&rsquo;ll guide you through
+          each step.
+        </p>
+        <span
+          className="mt-6 flex w-fit items-center gap-3 rounded-xl border px-5 py-3 font-display text-[12.5px] font-semibold tracking-[0.06em] backdrop-blur-sm transition-all duration-200"
+          style={{
+            borderColor: fx.hover ? ACCENT : rgba(ACCENT, 0.5),
+            background: fx.hover ? ACCENT : rgba(ACCENT, 0.1),
+            color: fx.hover ? "#050505" : ACCENT,
+          }}
+        >
+          START THE WALKTHROUGH
+          <span
+            aria-hidden="true"
+            className="flex-none transition-transform duration-200"
+            style={{ transform: fx.hover ? "translateX(4px)" : undefined }}
+          >
+            →
+          </span>
+        </span>
+      </div>
     </div>
+  );
+}
+
+/** Step-through modal: shows exactly one `PATHS` card at a time with
+ * back/next controls and a dot progress indicator, so the section reads as
+ * a single clean entry point instead of 7 cards dumped on the page. */
+function PathWalkthroughModal({
+  step,
+  onStepChange,
+  onClose,
+}: {
+  step: number;
+  onStepChange: (step: number) => void;
+  onClose: () => void;
+}) {
+  const total = PATHS.length;
+  const isFirst = step === 0;
+  const isLast = step === total - 1;
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, []);
+
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (e.key === "ArrowRight" && step < total - 1) onStepChange(step + 1);
+      if (e.key === "ArrowLeft" && step > 0) onStepChange(step - 1);
+    };
+    window.addEventListener("keydown", handler);
+    return () => window.removeEventListener("keydown", handler);
+  }, [step, total, onStepChange, onClose]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 px-4 py-8 backdrop-blur-sm"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div className="w-full max-w-xl">
+        <div className="mb-4 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span
+              className="font-display text-xs font-bold tracking-[0.25em]"
+              style={{ color: ACCENT }}
+            >
+              {step + 1} / {total}
+            </span>
+            <div className="flex gap-1.5">
+              {PATHS.map((_, dot) => (
+                <button
+                  key={dot}
+                  type="button"
+                  aria-label={`Go to step ${dot + 1}`}
+                  onClick={() => onStepChange(dot)}
+                  className="h-1.5 rounded-full transition-all duration-200"
+                  style={{
+                    width: dot === step ? 18 : 6,
+                    background: dot === step ? ACCENT : "rgba(255,255,255,0.25)",
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+          <button
+            type="button"
+            aria-label="Close walkthrough"
+            onClick={onClose}
+            className="flex h-9 w-9 flex-none items-center justify-center rounded-full border border-white/15 font-display text-lg leading-none text-white/70 transition-colors hover:border-[#22d3ee]/60 hover:text-white"
+          >
+            ×
+          </button>
+        </div>
+
+        <PathCardTile card={PATHS[step]} i={step} total={total} standalone />
+
+        <div className="mt-5 flex items-center justify-between gap-3">
+          <button
+            type="button"
+            onClick={() => onStepChange(step - 1)}
+            disabled={isFirst}
+            className={`rounded-xl border px-5 py-2.5 font-display text-[12.5px] font-semibold tracking-[0.06em] transition-colors ${
+              isFirst
+                ? "cursor-not-allowed border-white/10 text-white/25"
+                : "border-white/15 text-white/70 hover:border-white/40 hover:text-white"
+            }`}
+          >
+            ← BACK
+          </button>
+          <button
+            type="button"
+            onClick={() => (isLast ? onClose() : onStepChange(step + 1))}
+            className="rounded-xl px-6 py-2.5 font-display text-[12.5px] font-semibold tracking-[0.06em] text-[#050505] transition-colors hover:bg-white"
+            style={{ background: ACCENT }}
+          >
+            {isLast ? "DONE" : "NEXT →"}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function ChooseYourPath() {
+  const [step, setStep] = useState<number | null>(null);
+
+  return (
+    <>
+      <PathIntroCard onStart={() => setStep(0)} />
+      {step !== null && (
+        <PathWalkthroughModal
+          step={step}
+          onStepChange={setStep}
+          onClose={() => setStep(null)}
+        />
+      )}
+    </>
   );
 }
