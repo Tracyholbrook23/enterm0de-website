@@ -85,7 +85,19 @@ export default function MarketplaceTabs({
           </section>
 
           <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-8">
-            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 px-6 py-10 sm:px-10 sm:py-12">
+            <div
+              className="rounded-2xl border-2 px-6 py-10 shadow-[0_8px_30px_-12px_rgba(230,72,60,0.25)] sm:px-10 sm:py-12"
+              style={{
+                borderColor: `${active.accent}4d`,
+                background: `linear-gradient(160deg, ${active.accent}17 0%, #ffffff 55%)`,
+              }}
+            >
+              <span
+                className="mb-4 inline-flex w-fit items-center rounded-full px-3 py-1 font-display text-[11px] font-bold tracking-[0.14em] text-white"
+                style={{ background: active.accent }}
+              >
+                CUSTOM ORDERS
+              </span>
               <p className="font-body text-xs tracking-[0.3em]" style={{ color: textAccent(active.accent) }}>
                 MADE TO ORDER &middot; DAKAR TO YOU
               </p>
