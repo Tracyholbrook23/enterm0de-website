@@ -1,4 +1,4 @@
-import type { StoreKey } from "../lib/shopify";
+import type { StoreKey, StorefrontProduct } from "../lib/shopify";
 
 /** Single source of truth for each store's accent color — used by the tab
  * switcher, product cards, product detail pages, and the cart drawer, so
@@ -43,4 +43,23 @@ export function textAccent(hex: string): string {
  * lighter ones like gold. */
 export function fillTextColor(hex: string): string {
   return relativeLuminance(hex) > 0.6 ? "#111111" : "#ffffff";
+}
+/** Matches a product option named "Color"/"Colour" (any case) — the option
+ * we render as clickable photo swatches instead of a plain text dropdown. */
+const COLOR_OPTION_PATTERN = /colou?r/i;
+
+export function findColorOption(
+  options: StorefrontProduct["options"],
+): StorefrontProduct["options"][number] | null {
+  return options.find((option) => COLOR_OPTION_PATTERN.test(option.name)) ?? null;
+}
+
+/** The value a given variant has for a named option, e.g. "Black" for the
+ * "Color" option — falls back to the variant's raw title if the option
+ * wasn't found (shouldn't normally happen, but keeps a label on screen). */
+export function variantOptionValue(
+  variant: StorefrontProduct["variants"][number],
+  optionName: string,
+): string {
+  return variant.selectedOptions.find((selected) => selected.name === optionName)?.value ?? variant.title;
 }

@@ -5,9 +5,10 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import type { StorefrontProduct, StoreKey } from "../lib/shopify";
 import { groupByCategory } from "./categorize";
-import { money, rgba, textAccent, fillTextColor } from "./marketplaceUtils";
+import { money, rgba, textAccent, fillTextColor, findColorOption } from "./marketplaceUtils";
 import { useCart } from "./CartContext";
 import { CartButton } from "./CartDrawer";
+import ColorSwatches from "./ColorSwatches";
 
 // Historical filename (this used to be Senegal-only) — the component itself
 // is now shared by both MØDE Marketplace tabs (Senegal + Collectives), with
@@ -140,6 +141,7 @@ function ProductCard({
   const [variantIndex, setVariantIndex] = useState(0);
   const [imageError, setImageError] = useState(false);
   const variant = product.variants[variantIndex];
+  const colorOption = findColorOption(product.options);
   if (!variant) return null;
 
   const href = `/senegal/product/${product.handle}?store=${store}`;
@@ -152,8 +154,11 @@ function ProductCard({
   // empty/missing url — even when the product clearly has photos. Fall back
   // to the first image in the gallery that actually has a url, so a
   // momentary Shopify-side hiccup shows the real photo instead of getting
-  // stuck on the MØDE placeholder.
+  // stuck on the MØDE placeholder. A selected color variant with its own
+  // assigned photo takes priority over both, so picking "Orange" here shows
+  // the orange one without having to open the product page.
   const displayImage =
+    (variant.image?.url ? variant.image : null) ??
     (product.featuredImage?.url ? product.featuredImage : null) ??
     product.images.find((img) => img?.url) ??
     null;
@@ -197,12 +202,25 @@ function ProductCard({
           )}
         </p>
         {product.variants.length > 1 && (
-          <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-neutral-500">
-            SELECT OPTION
-            <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-2 font-body text-sm text-neutral-900">
-              {product.variants.map((item, index) => <option key={item.id} value={index} disabled={!item.availableForSale}>{item.title}{!item.availableForSale ? " — Sold out" : ""}</option>)}
-            </select>
-          </label>
+          colorOption ? (
+            <div className="mt-4">
+              <ColorSwatches
+                product={product}
+                optionName={colorOption.name}
+                variantIndex={variantIndex}
+                onSelect={setVariantIndex}
+                accent={accent}
+                size="sm"
+              />
+            </div>
+          ) : (
+            <label className="mt-4 block font-body text-[10px] tracking-[0.15em] text-neutral-500">
+              SELECT OPTION
+              <select value={variantIndex} onChange={(event) => setVariantIndex(Number(event.target.value))} className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-2 font-body text-sm text-neutral-900">
+                {product.variants.map((item, index) => <option key={item.id} value={index} disabled={!item.availableForSale}>{item.title}{!item.availableForSale ? " — Sold out" : ""}</option>)}
+              </select>
+            </label>
+          )
         )}
         <button
           type="button"

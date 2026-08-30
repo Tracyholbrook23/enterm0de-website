@@ -4,8 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { StorefrontProduct, StoreKey } from "../../../lib/shopify";
-import { money, textAccent, fillTextColor } from "../../marketplaceUtils";
+import { money, textAccent, fillTextColor, findColorOption } from "../../marketplaceUtils";
 import { useCart } from "../../CartContext";
+import ColorSwatches from "../../ColorSwatches";
 
 /** Dedicated page for one product — thumbnail rail + main image on one
  * side, full (unclamped) details, variant picker, and a quantity stepper on
@@ -30,9 +31,23 @@ export default function ProductDetailView({
       ? [product.featuredImage]
       : [];
   const images = rawImages.filter((img) => !!img?.url);
+  const colorOption = findColorOption(product.options);
   const [imageIndex, setImageIndex] = useState(0);
   const [variantIndex, setVariantIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
+
+  // Picking a variant (via the color swatches, or the plain dropdown for
+  // non-color options) also jumps the main photo to that variant's own
+  // assigned image, when Mo has set one — so choosing "Orange" actually
+  // shows the orange one instead of leaving whatever photo was up before.
+  const selectVariant = (index: number) => {
+    setVariantIndex(index);
+    const nextVariant = product.variants[index];
+    if (nextVariant?.image) {
+      const matchIndex = images.findIndex((img) => img.url === nextVariant.image!.url);
+      if (matchIndex >= 0) setImageIndex(matchIndex);
+    }
+  };
   // Shopify can return an image record whose url 404s (deleted asset, failed
   // upload, etc). Track failed urls here so a broken photo falls back to the
   // MØDE placeholder instead of the browser's default broken-image icon.
@@ -136,21 +151,39 @@ export default function ProductDetailView({
           )}
 
           {product.variants.length > 1 && (
-            <label className="mt-8 block font-body text-[11px] tracking-[0.15em] text-neutral-500">
-              SELECT OPTION
-              <select
-                value={variantIndex}
-                onChange={(event) => setVariantIndex(Number(event.target.value))}
-                className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-3 font-body text-sm text-neutral-900"
-              >
-                {product.variants.map((item, index) => (
-                  <option key={item.id} value={index} disabled={!item.availableForSale}>
-                    {item.title}
-                    {!item.availableForSale ? " — Sold out" : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
+            colorOption ? (
+              <div className="mt-8">
+                <p className="font-body text-[11px] tracking-[0.15em] text-neutral-500">
+                  {colorOption.name.toUpperCase()}
+                </p>
+                <div className="mt-3">
+                  <ColorSwatches
+                    product={product}
+                    optionName={colorOption.name}
+                    variantIndex={variantIndex}
+                    onSelect={selectVariant}
+                    accent={accent}
+                    size="lg"
+                  />
+                </div>
+              </div>
+            ) : (
+              <label className="mt-8 block font-body text-[11px] tracking-[0.15em] text-neutral-500">
+                SELECT OPTION
+                <select
+                  value={variantIndex}
+                  onChange={(event) => selectVariant(Number(event.target.value))}
+                  className="mt-2 block w-full border border-neutral-300 bg-white px-3 py-3 font-body text-sm text-neutral-900"
+                >
+                  {product.variants.map((item, index) => (
+                    <option key={item.id} value={index} disabled={!item.availableForSale}>
+                      {item.title}
+                      {!item.availableForSale ? " — Sold out" : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )
           )}
 
           <div className="mt-8 flex items-center gap-4">

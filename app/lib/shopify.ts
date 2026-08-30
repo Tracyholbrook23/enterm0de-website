@@ -9,6 +9,11 @@ export type StorefrontProduct = {
   featuredImage: { url: string; altText: string | null } | null;
   images: Array<{ url: string; altText: string | null }>;
   price: { amount: string; currencyCode: string };
+  /** Product-level option definitions (e.g. { name: "Color", values: ["Black",
+   * "Orange", "Gold"] }) — used to detect a color-like option so the
+   * storefront can render clickable color swatches instead of a plain
+   * variant dropdown. */
+  options: Array<{ name: string; values: string[] }>;
   variants: Array<{
     id: string;
     title: string;
@@ -16,6 +21,11 @@ export type StorefrontProduct = {
     availableForSale: boolean;
     price: { amount: string; currencyCode: string };
     compareAtPrice: { amount: string; currencyCode: string } | null;
+    /** This variant's own option values, e.g. [{ name: "Color", value: "Black" }]. */
+    selectedOptions: Array<{ name: string; value: string }>;
+    /** The photo assigned to this specific variant in Shopify admin, if any —
+     * lets the gallery jump to the matching photo when a color is picked. */
+    image: { url: string; altText: string | null } | null;
   }>;
 };
 
@@ -106,6 +116,7 @@ const PRODUCT_FIELDS = `
   featuredImage { url altText }
   images(first: 10) { nodes { url altText } }
   priceRange { minVariantPrice { amount currencyCode } }
+  options { name values }
   variants(first: 50) {
     nodes {
       id
@@ -114,6 +125,8 @@ const PRODUCT_FIELDS = `
       sku
       price { amount currencyCode }
       compareAtPrice { amount currencyCode }
+      selectedOptions { name value }
+      image { url altText }
     }
   }
 `;
@@ -129,6 +142,7 @@ type RawProduct = {
   featuredImage: StorefrontProduct["featuredImage"];
   images: { nodes: StorefrontProduct["images"] };
   priceRange: { minVariantPrice: StorefrontProduct["price"] };
+  options: StorefrontProduct["options"];
   variants: { nodes: StorefrontProduct["variants"] };
 };
 
