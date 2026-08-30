@@ -141,6 +141,40 @@ export default function TradingPage() {
           </blockquote>
         </Reveal>
 
+        {/* LIVE WEEKLY SESSIONS CTA */}
+        <Reveal className="w-full text-left">
+          <div className="flex flex-col items-start gap-6 rounded-2xl border border-white/10 bg-white/[0.03] px-7 py-9 sm:flex-row sm:items-center sm:justify-between sm:px-10">
+            <div>
+              <span
+                className="font-display text-xs font-semibold tracking-[0.35em]"
+                style={{ color: ACCENT }}
+              >
+                LIVE EVERY MON &amp; WED &middot; 5PM CST
+              </span>
+              <h2
+                className="mt-2.5 font-display font-bold text-electric-white"
+                style={{ fontSize: "clamp(26px, 4vw, 40px)" }}
+              >
+                Pull up. Trade live. Link up with Mo.
+              </h2>
+              <p className="mt-3 max-w-[560px] font-body text-base leading-[1.7] text-electric-white/70">
+                Mo and PULLUPBOIIZ go live twice a week for real-time trading
+                sessions &mdash; real setups, real questions, real community.
+                Lock in your spot before it fills up.
+              </p>
+            </div>
+            <a
+              href="https://hoop-session-lock.emergent.host/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
+              style={{ background: ACCENT, color: "#050505" }}
+            >
+              RSVP FOR THE SESSION →
+            </a>
+          </div>
+        </Reveal>
+
         {/* THE EDGE — OLYMPUS AI SCANNER */}
         <Reveal className="w-full text-left">
           <span
