@@ -87,8 +87,8 @@ export default function TradingPage() {
           <div className="mt-[30px] flex flex-wrap items-center gap-4">
             <a
               href="#focus"
-              className="rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn glossy-btn-cyan rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em]"
+              style={{ color: "#050505" }}
             >
               AREAS OF FOCUS ↓
             </a>
@@ -167,8 +167,8 @@ export default function TradingPage() {
               href="https://hoop-session-lock.emergent.host/"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex shrink-0 rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
-              style={{ background: ACCENT, color: "#050505" }}
+              className="glossy-btn glossy-btn-cyan inline-flex shrink-0 rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em]"
+              style={{ color: "#050505" }}
             >
               RSVP FOR THE SESSION →
             </a>
@@ -208,8 +208,8 @@ export default function TradingPage() {
             href="https://subscribe.1houseglobal.com/moniang"
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-6 inline-flex rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
-            style={{ background: ACCENT, color: "#050505" }}
+            className="glossy-btn glossy-btn-cyan mt-6 inline-flex rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em]"
+            style={{ color: "#050505" }}
           >
             LEARN OLYMPUS WITH MØDE →
           </a>

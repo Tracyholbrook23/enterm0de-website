@@ -5,6 +5,7 @@ import Link from "next/link";
 import MarketplaceStore from "./SenegalStore";
 import type { StorefrontProduct } from "../lib/shopify";
 import { textAccent } from "./marketplaceUtils";
+import CustomOrderForm from "./CustomOrderForm";
 
 type StoreData = { products: StorefrontProduct[]; unavailable: boolean };
 
@@ -80,6 +81,24 @@ export default function MarketplaceTabs({
               <p><span className="text-neutral-800">Skincare &amp; consumables:</span> Shea butter, black soap, tea, coffee, bissap, baobab, and moringa products are imported and sold as traditionally prepared products. They have not been evaluated by the U.S. Food and Drug Administration. We recommend a patch test for skincare items and consulting a healthcare provider if you have known allergies, are pregnant or nursing, or have a medical condition, before use or consumption.</p>
               <p>MØDE Senegal Marketplace ships worldwide within 3–5 business days of payment confirmation, or per the timeline noted for made-to-order/custom-tailored and wedding attire; international orders may be subject to customs fees or import duties. See our <Link href="/shipping-policy" className="underline" style={{ color: textAccent(active.accent) }}>Shipping Policy</Link> and <Link href="/refund-policy" className="underline" style={{ color: textAccent(active.accent) }}>Return &amp; Refund Policy</Link> for full details.</p>
               <p className="text-neutral-400">MØDE Senegal Marketplace is an independent retailer sourcing authentic products directly from Senegal, West Africa. Product names, cultural terms, and traditional garment styles referenced on this site describe the products offered and are not trademarks of MØDE. Any third-party brand names mentioned are the property of their respective owners.</p>
+            </div>
+          </section>
+
+          <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-8">
+            <div className="rounded-2xl border border-neutral-200 bg-neutral-50 px-6 py-10 sm:px-10 sm:py-12">
+              <p className="font-body text-xs tracking-[0.3em]" style={{ color: textAccent(active.accent) }}>
+                MADE TO ORDER &middot; DAKAR TO YOU
+              </p>
+              <h2 className="mt-3 font-display text-2xl font-bold tracking-[0.04em] text-neutral-900 sm:text-3xl">
+                Design it your way, we&rsquo;ll craft it.
+              </h2>
+              <p className="mt-3 max-w-2xl font-body text-sm leading-relaxed text-neutral-600">
+                Tell us your idea, your size, or a design you love &mdash; our tailors in Senegal will
+                bring it to life. Every custom piece is handmade and shipped worldwide.
+              </p>
+              <div className="mt-8 max-w-2xl">
+                <CustomOrderForm />
+              </div>
             </div>
           </section>
         </>

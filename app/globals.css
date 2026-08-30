@@ -243,19 +243,46 @@ body {
    remove any inline `background` it was setting (this class owns the
    background); everything else (padding, font, text color) stays as-is. */
 .glossy-btn {
+  /* Purple (Events realm) is the default tint. Add .glossy-btn-cyan
+     alongside this class (see below) to recolor for the Trading realm —
+     same layered-gloss construction, different accent. */
+  --glossy-light: #cb90fb;
+  --glossy-mid: #a855f7;
+  --glossy-dark: #7c34e8;
+  --glossy-dark-shadow: rgba(46, 8, 84, 0.55);
+  --glossy-dark-shadow-hover: rgba(46, 8, 84, 0.6);
+  --glossy-dark-shadow-active: rgba(46, 8, 84, 0.7);
+  --glossy-shadow: rgba(168, 85, 247, 0.55);
+  --glossy-shadow-hover: rgba(168, 85, 247, 0.7);
+  --glossy-shadow-active: rgba(168, 85, 247, 0.5);
   position: relative;
   isolation: isolate;
   overflow: hidden;
   border: 0;
   cursor: pointer;
-  background: linear-gradient(180deg, #cb90fb 0%, #a855f7 45%, #7c34e8 100%);
+  background: linear-gradient(180deg, var(--glossy-light) 0%, var(--glossy-mid) 45%, var(--glossy-dark) 100%);
   box-shadow:
     inset 0 0.2rem 0.45rem rgba(255, 255, 255, 0.55),
-    inset 0 -0.15rem 0.35rem rgba(46, 8, 84, 0.55),
-    inset 0 -0.35rem 0.7rem rgba(168, 85, 247, 0.55);
+    inset 0 -0.15rem 0.35rem var(--glossy-dark-shadow),
+    inset 0 -0.35rem 0.7rem var(--glossy-shadow);
   transition:
     box-shadow 0.2s ease,
     transform 0.2s ease;
+}
+
+/* Cyan tint for the Trading realm — same glossy pearl button, recolored to
+   match the Trading page's cyan accent (#22d3ee) instead of Events purple.
+   Usage: className="glossy-btn glossy-btn-cyan ...". */
+.glossy-btn-cyan {
+  --glossy-light: #a8e8f5;
+  --glossy-mid: #22d3ee;
+  --glossy-dark: #0e7490;
+  --glossy-dark-shadow: rgba(8, 51, 68, 0.55);
+  --glossy-dark-shadow-hover: rgba(8, 51, 68, 0.6);
+  --glossy-dark-shadow-active: rgba(8, 51, 68, 0.7);
+  --glossy-shadow: rgba(34, 211, 238, 0.55);
+  --glossy-shadow-hover: rgba(34, 211, 238, 0.7);
+  --glossy-shadow-active: rgba(34, 211, 238, 0.5);
 }
 
 .glossy-btn::before,
@@ -289,8 +316,8 @@ body {
 .glossy-btn:hover {
   box-shadow:
     inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.65),
-    inset 0 -0.15rem 0.35rem rgba(46, 8, 84, 0.6),
-    inset 0 -0.35rem 0.8rem rgba(168, 85, 247, 0.7);
+    inset 0 -0.15rem 0.35rem var(--glossy-dark-shadow-hover),
+    inset 0 -0.35rem 0.8rem var(--glossy-shadow-hover);
 }
 
 .glossy-btn:hover::before {
@@ -306,8 +333,8 @@ body {
   transform: translateY(3px);
   box-shadow:
     inset 0 0.25rem 0.5rem rgba(255, 255, 255, 0.7),
-    inset 0 -0.1rem 0.3rem rgba(46, 8, 84, 0.7),
-    inset 0 -0.3rem 0.7rem rgba(168, 85, 247, 0.5);
+    inset 0 -0.1rem 0.3rem var(--glossy-dark-shadow-active),
+    inset 0 -0.3rem 0.7rem var(--glossy-shadow-active);
 }
 
 .glossy-btn:disabled {
