@@ -45,8 +45,18 @@ export default function ProductDetailView({
     const nextVariant = product.variants[index];
     if (nextVariant?.image) {
       const matchIndex = images.findIndex((img) => img.url === nextVariant.image!.url);
-      if (matchIndex >= 0) setImageIndex(matchIndex);
+      if (matchIndex >= 0) {
+        setImageIndex(matchIndex);
+        return;
+      }
     }
+    // No dedicated variant image yet (Mo hasn't assigned one to this variant
+    // in Shopify) — fall back to matching this color's position in the
+    // variant list to the same position in the photo gallery. Works
+    // automatically as long as photos were uploaded in the same order as
+    // the color variants, and beats leaving the same photo up for every
+    // color.
+    if (index < images.length) setImageIndex(index);
   };
   // Shopify can return an image record whose url 404s (deleted asset, failed
   // upload, etc). Track failed urls here so a broken photo falls back to the

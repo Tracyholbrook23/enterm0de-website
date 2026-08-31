@@ -34,7 +34,13 @@ export default function ColorSwatches({
       <div className="flex flex-wrap gap-2.5">
         {product.variants.map((variant, index) => {
           const label = variantOptionValue(variant, optionName);
-          const thumb = variant.image?.url ?? product.featuredImage?.url ?? null;
+          // Prefer the photo Mo explicitly assigned to this variant in
+          // Shopify. If he hasn't done that yet, fall back to this color's
+          // position in the photo gallery (works automatically as long as
+          // photos were uploaded in the same order as the color variants —
+          // the common case) instead of falling all the way back to one
+          // shared photo for every color.
+          const thumb = variant.image?.url ?? product.images[index]?.url ?? product.featuredImage?.url ?? null;
           const isSelected = index === variantIndex;
           const soldOut = !variant.availableForSale;
 

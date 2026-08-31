@@ -159,6 +159,7 @@ function ProductCard({
   // the orange one without having to open the product page.
   const displayImage =
     (variant.image?.url ? variant.image : null) ??
+    (product.images[variantIndex]?.url ? product.images[variantIndex] : null) ??
     (product.featuredImage?.url ? product.featuredImage : null) ??
     product.images.find((img) => img?.url) ??
     null;
