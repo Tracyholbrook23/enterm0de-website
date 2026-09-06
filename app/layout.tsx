@@ -44,6 +44,19 @@ export const metadata: Metadata = {
   },
 };
 
+// A light Organization schema for the brand as a whole. The individual
+// lanes (Senegal marketplace products, performance/tickets events) would
+// each benefit from their own Product/Event schema too, but that's a
+// bigger, content-specific pass — flagging rather than guessing at it here.
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  name: "MØDE",
+  url: "https://enterm0de.com",
+  description:
+    "MØDE: More Opportunities Determine Everything. One realm. Multiple lanes. Choose your dimension.",
+};
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -58,6 +71,11 @@ export default function RootLayout({
         className="min-h-full flex flex-col bg-void-black text-electric-white"
         suppressHydrationWarning
       >
+        <script
+          type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        />
         <Analytics />
         <MotionProvider>
           <ElectricField fixed />
