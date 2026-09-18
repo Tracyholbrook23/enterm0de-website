@@ -14,7 +14,7 @@ const TABS = [
   { key: "collectives", label: "MØDE COLLECTIVES", accent: "#F5D90A" },
 ] as const;
 
-type TabKey = (typeof TABS)[number]["key"];
+export type TabKey = (typeof TABS)[number]["key"];
 
 function ActivatingSoon({ accent, label }: { accent: string; label: string }) {
   return (
@@ -30,11 +30,16 @@ function ActivatingSoon({ accent, label }: { accent: string; label: string }) {
 export default function MarketplaceTabs({
   senegal,
   collectives,
+  initialTab = "senegal",
 }: {
   senegal: StoreData;
   collectives: StoreData;
+  /** Which tab is active on first render — lets /senegal and /collectives
+   * link straight to their own store (e.g. from separate Instagram bios)
+   * while sharing this one component. */
+  initialTab?: TabKey;
 }) {
-  const [tab, setTab] = useState<TabKey>("senegal");
+  const [tab, setTab] = useState<TabKey>(initialTab);
   const active = TABS.find((t) => t.key === tab)!;
 
   return (
