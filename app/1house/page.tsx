@@ -46,6 +46,19 @@ const MODE_SAFEHOUSE_TOPICS = [
   "Behind-the-scenes MØDE",
 ];
 
+const STREAMS = [
+  {
+    title: "Huddle Up",
+    url: "https://www.1house.tv/safe/huddle-up-m0de",
+    image: "/images/huddle-up-flyer.jpg",
+    days: ["MON", "TUE", "THU"],
+    time: "8PM CST",
+    description:
+      "Reacting to NBA and college games and highlights while giving trade ideas and talking about the hottest hoops topics. Pull up and join the conversation live.",
+    topics: ["NBA highlights", "College games", "Trade ideas", "Hottest hoops topics"],
+  },
+];
+
 const PRICING = [
   {
     price: "$99",
@@ -192,6 +205,12 @@ export default function OneHousePage() {
             >
               SEE MEMBERSHIP
             </a>
+            <a
+              href="#streams"
+              className="rounded-full border border-white/25 px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] text-electric-white transition-colors hover:border-white/60"
+            >
+              WATCH LIVE
+            </a>
           </div>
         </div>
 
@@ -331,13 +350,118 @@ export default function OneHousePage() {
           </div>
         </Reveal>
 
+        {/* STREAMS */}
+        <Reveal id="streams" className="w-full scroll-mt-24 text-left">
+          <span
+            className="font-display text-xs font-semibold tracking-[0.35em]"
+            style={{ color: ACCENT }}
+          >
+            04 / STREAMS
+          </span>
+          <h2
+            className="mt-2.5 font-display font-bold text-electric-white"
+            style={{ fontSize: "clamp(32px, 5.5vw, 58px)" }}
+          >
+            Catch MØDE live.
+          </h2>
+          <p className="mt-2.5 font-body text-sm text-electric-white/45">
+            Live on SafeHouse, powered by 1HOUSE.TV.
+          </p>
+
+          <div className="mt-11 flex flex-col gap-8">
+            {STREAMS.map((stream) => (
+              <div
+                key={stream.url}
+                className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-white/15 bg-white/[0.02] lg:grid-cols-[1.15fr_1fr]"
+              >
+                <a
+                  href={stream.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group relative block aspect-[3/2] overflow-hidden"
+                >
+                  <Image
+                    src={stream.image}
+                    alt={`${stream.title} stream flyer`}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 55vw"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </a>
+                <div className="flex flex-col justify-center p-7 sm:p-10">
+                  <div className="mb-3 flex items-center gap-2">
+                    <span
+                      className="h-2 w-2 animate-pulse rounded-full"
+                      style={{ background: ACCENT }}
+                    />
+                    <span
+                      className="font-display text-[11px] font-semibold tracking-[0.3em]"
+                      style={{ color: ACCENT }}
+                    >
+                      WEEKLY LIVE STREAM
+                    </span>
+                  </div>
+                  <h3
+                    className="font-display font-bold leading-none text-electric-white"
+                    style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
+                  >
+                    {stream.title}
+                  </h3>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-2">
+                    {stream.days.map((day) => (
+                      <span
+                        key={day}
+                        className="rounded-full border border-white/20 px-3 py-1 font-display text-xs font-semibold tracking-[0.15em] text-electric-white"
+                      >
+                        {day}
+                      </span>
+                    ))}
+                    <span
+                      className="ml-1 font-display text-lg font-bold tracking-[0.05em]"
+                      style={{ color: ACCENT }}
+                    >
+                      {stream.time}
+                    </span>
+                  </div>
+
+                  <p className="mt-5 font-body text-[15px] leading-[1.7] text-electric-white/70">
+                    {stream.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-2">
+                    {stream.topics.map((topic) => (
+                      <span
+                        key={topic}
+                        className="rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 font-display text-xs font-medium tracking-[0.03em] text-electric-white"
+                      >
+                        {topic}
+                      </span>
+                    ))}
+                  </div>
+
+                  <a
+                    href={stream.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-8 self-start rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
+                    style={{ background: ACCENT, color: "#050505" }}
+                  >
+                    JOIN THE STREAM →
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </Reveal>
+
         {/* MEMBERSHIP */}
         <Reveal id="membership" className="w-full scroll-mt-24 text-left">
           <span
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            04 / MEMBERSHIP
+            05 / MEMBERSHIP
           </span>
           <h2
             className="mt-2.5 font-display font-bold text-electric-white"
@@ -446,7 +570,7 @@ export default function OneHousePage() {
             className="font-display text-xs font-semibold tracking-[0.35em]"
             style={{ color: ACCENT }}
           >
-            05 / FAQ
+            06 / FAQ
           </span>
           <h2
             className="mb-9 mt-2.5 font-display font-bold text-electric-white"
