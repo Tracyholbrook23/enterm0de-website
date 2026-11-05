@@ -372,83 +372,84 @@ export default function OneHousePage() {
             {STREAMS.map((stream) => (
               <div
                 key={stream.url}
-                className="grid grid-cols-1 overflow-hidden rounded-[20px] border border-white/15 bg-white/[0.02] lg:grid-cols-[1.15fr_1fr]"
+                className="overflow-hidden rounded-[20px] border border-white/15 bg-white/[0.02]"
               >
                 <a
                   href={stream.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group relative block aspect-[3/2] overflow-hidden"
+                  className="group relative block aspect-[1175/783] w-full overflow-hidden"
                 >
                   <Image
                     src={stream.image}
                     alt={`${stream.title} stream flyer`}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 55vw"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(max-width: 1200px) 100vw, 1100px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
                   />
                 </a>
-                <div className="flex flex-col justify-center p-7 sm:p-10">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span
-                      className="h-2 w-2 animate-pulse rounded-full"
-                      style={{ background: ACCENT }}
-                    />
-                    <span
-                      className="font-display text-[11px] font-semibold tracking-[0.3em]"
-                      style={{ color: ACCENT }}
-                    >
-                      WEEKLY LIVE STREAM
-                    </span>
-                  </div>
-                  <h3
-                    className="font-display font-bold leading-none text-electric-white"
-                    style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
-                  >
-                    {stream.title}
-                  </h3>
-
-                  <div className="mt-5 flex flex-wrap items-center gap-2">
-                    {stream.days.map((day) => (
+                <div className="grid grid-cols-1 gap-6 p-6 sm:p-10 lg:grid-cols-[1fr_1.3fr] lg:gap-12">
+                  <div>
+                    <div className="mb-3 flex items-center gap-2">
                       <span
-                        key={day}
-                        className="rounded-full border border-white/20 px-3 py-1 font-display text-xs font-semibold tracking-[0.15em] text-electric-white"
-                      >
-                        {day}
-                      </span>
-                    ))}
-                    <span
-                      className="ml-1 font-display text-lg font-bold tracking-[0.05em]"
-                      style={{ color: ACCENT }}
-                    >
-                      {stream.time}
-                    </span>
-                  </div>
-
-                  <p className="mt-5 font-body text-[15px] leading-[1.7] text-electric-white/70">
-                    {stream.description}
-                  </p>
-
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {stream.topics.map((topic) => (
+                        className="h-2 w-2 animate-pulse rounded-full"
+                        style={{ background: ACCENT }}
+                      />
                       <span
-                        key={topic}
-                        className="rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 font-display text-xs font-medium tracking-[0.03em] text-electric-white"
+                        className="font-display text-[11px] font-semibold tracking-[0.3em]"
+                        style={{ color: ACCENT }}
                       >
-                        {topic}
+                        WEEKLY LIVE STREAM
                       </span>
-                    ))}
+                    </div>
+                    <h3
+                      className="font-display font-bold leading-none text-electric-white"
+                      style={{ fontSize: "clamp(34px, 5vw, 52px)" }}
+                    >
+                      {stream.title}
+                    </h3>
+                    <div className="mt-5 flex flex-wrap items-center gap-2">
+                      {stream.days.map((day) => (
+                        <span
+                          key={day}
+                          className="rounded-full border border-white/20 px-3 py-1 font-display text-xs font-semibold tracking-[0.15em] text-electric-white"
+                        >
+                          {day}
+                        </span>
+                      ))}
+                      <span
+                        className="ml-1 font-display text-lg font-bold tracking-[0.05em]"
+                        style={{ color: ACCENT }}
+                      >
+                        {stream.time}
+                      </span>
+                    </div>
                   </div>
 
-                  <a
-                    href={stream.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-8 self-start rounded-full px-[30px] py-3.5 font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white"
-                    style={{ background: ACCENT, color: "#050505" }}
-                  >
-                    JOIN THE STREAM →
-                  </a>
+                  <div>
+                    <p className="font-body text-[15px] leading-[1.7] text-electric-white/70">
+                      {stream.description}
+                    </p>
+                    <div className="mt-5 flex flex-wrap gap-2">
+                      {stream.topics.map((topic) => (
+                        <span
+                          key={topic}
+                          className="rounded-full border border-white/20 bg-white/[0.06] px-3.5 py-1.5 font-display text-xs font-medium tracking-[0.03em] text-electric-white"
+                        >
+                          {topic}
+                        </span>
+                      ))}
+                    </div>
+                    <a
+                      href={stream.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-7 block w-full rounded-full px-[30px] py-3.5 text-center font-display text-[13px] font-semibold tracking-[0.2em] transition-colors hover:bg-electric-white sm:inline-block sm:w-auto"
+                      style={{ background: ACCENT, color: "#050505" }}
+                    >
+                      JOIN THE STREAM →
+                    </a>
+                  </div>
                 </div>
               </div>
             ))}
